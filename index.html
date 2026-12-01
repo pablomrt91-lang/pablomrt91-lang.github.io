@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pablo Martín — Visual & Brand Designer</title>
+  <meta name="description" content="Portfolio de Pablo Martín, Visual & Brand Designer. Identidad de marca, cartelería, packaging y merchandising.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header class="site-header">
+    <a href="#" class="site-name logo" id="logo" aria-label="Pablo Martín, inicio">
+      <span class="logo-first" aria-hidden="true">P</span><span class="logo-rest" aria-hidden="true">ablo</span><span class="logo-dash" aria-hidden="true"></span><span class="logo-first" aria-hidden="true">M</span><span class="logo-rest" aria-hidden="true">artín</span>
+    </a>
+    <span class="site-role">Visual &amp; Brand Designer</span>
+    <nav class="site-nav" aria-label="Principal">
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- INTRO -->
+    <section class="intro">
+      <p class="intro-text">Diseño identidades de marca, carteles y packaging con carácter propio.</p>
+    </section>
+
+    <!-- TRABAJOS -->
+    <section class="work" aria-label="Trabajos">
+      <div class="work-grid" id="projectsGrid">
+
+        <a href="#" class="project" data-id="p1">
+          <div class="project-media">
+            <img src="images/lavara.png" alt="Lavara, aceite de oliva virgen extra D.O.P. Priego de Córdoba" loading="lazy">
+          </div>
+          <h2 class="project-title">Lavara</h2>
+          <p class="project-tags">Branding, Packaging</p>
+        </a>
+
+        <a href="#" class="project" data-id="p2">
+          <div class="project-media">
+            <img src="images/boton-rojo.png" alt="Cartel del cortometraje Botón Rojo" loading="lazy">
+          </div>
+          <h2 class="project-title">Botón Rojo</h2>
+          <p class="project-tags">Cartel de cine</p>
+        </a>
+
+        <a href="#" class="project" data-id="p3">
+          <div class="project-media">
+            <img src="images/la-despensa.jpg" alt="Vaso de café con el logo de La Despensa de Victoria" loading="lazy">
+          </div>
+          <h2 class="project-title">La Despensa de Victoria</h2>
+          <p class="project-tags">Branding, Identidad</p>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <h2 class="section-label">About</h2>
+      <div class="about-body">
+        <p class="about-lead">Soy Pablo Martín, diseñador visual y de marca. Llevo año y medio creando identidades, carteles, portadas, packaging y merchandising para marcas, proyectos culturales y negocios locales.</p>
+        <div class="about-cols">
+          <div>
+            <h3>Qué hago</h3>
+            <ul>
+              <li>Identidad de marca y naming</li>
+              <li>Carteles y cartelería</li>
+              <li>Portadas y editorial</li>
+              <li>Packaging y merchandising</li>
+              <li>Dirección de arte</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Clientes</h3>
+            <ul>
+              <li>Lavara Olivos</li>
+              <li>La Despensa de Victoria</li>
+              <li>Virginia de Luna</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE / CONTACTO -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-mail">
+      <!-- TODO: confirmar email -->
+      <a href="mailto:hola@pablomartin.design" class="mail-link" id="mailLink">hola@pablomartin.design</a>
+      <button type="button" class="copy-btn" id="copyEmailBtn">Copiar</button>
+    </div>
+    <p class="footer-status"><span class="dot" aria-hidden="true"></span>Disponible para proyectos</p>
+    <ul class="footer-links">
+      <!-- TODO: poner enlaces reales -->
+      <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://behance.net" target="_blank" rel="noopener">Behance</a></li>
+    </ul>
+    <p class="footer-copy">©2026</p>
+  </footer>
+
+  <!-- VISTA DE PROYECTO -->
+  <div class="project-view" id="projectView" aria-hidden="true" role="dialog" aria-labelledby="pvTitle">
+    <aside class="pv-info">
+      <button type="button" class="pv-close" id="pvClose">← Volver</button>
+      <div class="pv-text">
+        <h2 class="pv-title" id="pvTitle"></h2>
+        <p class="pv-subtitle" id="pvSubtitle"></p>
+        <p class="pv-desc" id="pvDesc"></p>
+        <dl class="pv-meta">
+          <div><dt>Cliente</dt><dd id="pvClient"></dd></div>
+          <div><dt>Disciplina</dt><dd id="pvCategory"></dd></div>
+          <div><dt>Año</dt><dd id="pvYear"></dd></div>
+        </dl>
+      </div>
+    </aside>
+    <div class="pv-media" id="pvMedia"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status">Email copiado</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

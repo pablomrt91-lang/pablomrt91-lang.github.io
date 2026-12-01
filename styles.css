@@ -1,0 +1,346 @@
+/* ==========================================================================
+   PABLO MARTÍN — PORTFOLIO
+   Cabecera mínima, rejilla de 3 columnas con pie de foto debajo, mucho blanco.
+   ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --ink: #141414;
+  --muted: #8a8a86;
+  --line: #e8e8e4;
+  --accent: #e3122b;   /* rojo de la marca, solo en detalles */
+  --ok: #2fa05a;
+
+  /* Una sola familia: Manrope. --serif se mantiene como nombre del rol "titulares". */
+  --serif: 'Manrope', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --gap: clamp(10px, 1vw, 14px);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Cabecera ---------- */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: baseline;
+  gap: 24px;
+  padding-block: 20px;
+  background: var(--bg);
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.site-name { font-weight: 700; }
+
+/* ---------- Logo animado: Pablo — Martín  ⇄  P—M ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  justify-self: start;
+  --ease: cubic-bezier(.65, 0, .35, 1);
+}
+
+.logo-rest {
+  display: inline-block;
+  overflow: hidden;
+  max-width: var(--w, 4em);
+  opacity: 1;
+  transition: max-width .55s var(--ease), opacity .35s ease .1s;
+}
+
+.logo-dash {
+  display: inline-block;
+  width: 1.1em;
+  height: 0.075em;
+  margin: 0 0.28em;
+  background: currentColor;
+  transition: width .55s var(--ease), margin .55s var(--ease);
+}
+
+.logo.is-collapsed .logo-rest {
+  max-width: 0;
+  opacity: 0;
+  transition: max-width .55s var(--ease), opacity .2s ease;
+}
+
+.logo.is-collapsed .logo-dash {
+  width: 0.9em;
+  margin: 0 0.06em;
+}
+.site-role { color: var(--muted); }
+
+.site-nav { display: flex; gap: clamp(24px, 5vw, 96px); }
+.site-nav a, .site-name { transition: color .2s ease; }
+.site-nav a:hover, .site-name:hover { color: var(--muted); }
+
+/* ---------- Intro ---------- */
+.intro {
+  padding-block: clamp(80px, 16vh, 200px) clamp(48px, 8vh, 96px);
+}
+
+.intro-text {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3.4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+/* ---------- Rejilla de trabajos ---------- */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px var(--gap);
+}
+
+.project { display: block; min-width: 0; }
+
+.project-media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #f2f2ef;
+  margin-bottom: 12px;
+}
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+
+.project:hover .project-media img { transform: scale(1.03); }
+
+.project-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.project-tags {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- About ---------- */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--gap);
+  padding-block: clamp(96px, 16vh, 180px);
+  scroll-margin-top: 60px;
+}
+
+.section-label {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  color: var(--muted);
+}
+
+.about-lead {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  max-width: 32ch;
+  text-wrap: pretty;
+  margin-bottom: 48px;
+}
+
+.about-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px var(--gap);
+  max-width: 640px;
+}
+
+.about-cols h3 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.about-cols li { color: var(--muted); }
+
+/* ---------- Pie ---------- */
+.site-footer {
+  display: grid;
+  grid-template-columns: 2fr 1.4fr 1fr auto;
+  align-items: end;
+  gap: 16px 24px;
+  padding-block: 32px max(28px, env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.footer-mail { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+
+.mail-link {
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  user-select: all;
+}
+
+.copy-btn { color: var(--muted); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.copy-btn:hover { color: var(--ink); }
+
+.footer-status { display: flex; align-items: center; gap: 8px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+
+.footer-links { display: flex; gap: 32px; }
+.footer-links a:hover { color: var(--muted); }
+
+.footer-copy { color: var(--muted); }
+
+/* ---------- Vista de proyecto ---------- */
+.project-view {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 2fr;
+  background: var(--bg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility .3s;
+}
+
+.project-view.active { opacity: 1; visibility: visible; }
+
+.pv-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: max(24px, env(safe-area-inset-top, 0px)) var(--gutter) 32px max(var(--gutter), env(safe-area-inset-left, 0px));
+  overflow-y: auto;
+}
+
+.pv-close {
+  align-self: flex-start;
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+}
+.pv-close:hover { color: var(--muted); }
+
+.pv-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-bottom: 8px;
+}
+
+.pv-subtitle { color: var(--muted); margin-bottom: 28px; max-width: 40ch; }
+.pv-desc { max-width: 44ch; margin-bottom: 32px; }
+
+.pv-meta { display: grid; gap: 10px; font-size: 0.85rem; }
+.pv-meta div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.pv-meta dt { color: var(--muted); }
+
+.pv-media {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: max(24px, env(safe-area-inset-top, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px)) 48px 0;
+  overflow-y: auto;
+}
+
+.pv-media figure {
+  background: #f2f2ef;
+  display: flex;
+  justify-content: center;
+}
+
+.pv-media img { width: 100%; height: auto; max-height: 88vh; object-fit: contain; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 12px);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.85rem;
+  padding: 10px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  z-index: 200;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .site-footer { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 760px) {
+  .site-header { grid-template-columns: 1fr auto; gap: 4px 16px; }
+  .site-role { grid-row: 2; font-size: 0.95rem; }
+  .site-nav { grid-row: 1; grid-column: 2; gap: 20px; }
+
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gap); }
+
+  .about { grid-template-columns: 1fr; gap: 20px; }
+
+  .project-view { grid-template-columns: 1fr; overflow-y: auto; }
+  .pv-info, .pv-media { overflow: visible; }
+  .pv-media { padding: 0 max(var(--gutter), env(safe-area-inset-right, 0px)) 40px max(var(--gutter), env(safe-area-inset-left, 0px)); }
+}
+
+@media (max-width: 480px) {
+  .work-grid { grid-template-columns: 1fr; }
+  .about-cols { grid-template-columns: 1fr; }
+  .site-footer { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}
