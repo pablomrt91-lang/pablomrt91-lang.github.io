@@ -323,7 +323,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   height: clamp(200px, 24vw, 320px);
   max-height: none;
   backface-visibility: hidden;
-  will-change: transform;
+  will-change: transform, opacity;
+}
+/* El logotipo LAVARA es apaisado: mismo alto de caja, pero se ajusta al ancho */
+.pv-media figure.is-flip .flip-logo.is-wordmark {
+  width: min(80%, 620px);
+  object-fit: contain;
 }
 
 /* Vídeo del logo: en escritorio, al 70 % del ancho sobre blanco (logo un 30 % más pequeño) */

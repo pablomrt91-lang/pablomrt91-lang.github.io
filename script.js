@@ -10,8 +10,9 @@ const PROJECTS = {
     category: 'Branding, Packaging',
     client: 'Lavara Olivos',
     year: '2025',
-    // 'flip:' = animación de logos que giran sobre su eje (cada giro descubre el siguiente)
-    images: ['flip:images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg', 'images/lavara.png', 'images/lavara-lujo.jpg', 'images/lavara-etiqueta.jpg'],
+    // 'flip:' = animación de logos que giran sobre su eje (cada giro descubre el siguiente).
+    // Un logo con '~' delante no gira: aparece y desaparece con un fundido.
+    images: ['flip:~images/lavara/lavara.svg|images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg', 'images/lavara.png', 'images/lavara-lujo.jpg', 'images/lavara-etiqueta.jpg'],
     desc: 'Identidad de marca, envase y etiquetado para un aceite de oliva virgen extra de alta montaña acogido a la Denominación de Origen Protegida Priego de Córdoba. Un estilo contemporáneo con raíz artesanal.'
   },
   p2: {
@@ -43,6 +44,7 @@ const isFlip = (src) => src.startsWith('flip:');
 // Logos que giran sobre su eje vertical: al quedar de canto (90°) se cambia al siguiente.
 const FLIP_HOLD = 1600;   // tiempo que se ve cada logo (ms)
 const FLIP_TURN = 380;    // duración de cada medio giro (ms)
+const FADE = 450;         // duración de cada fundido del logotipo LAVARA (ms)
 let flipTimers = [];
 
 function stopFlips() {
@@ -51,35 +53,54 @@ function stopFlips() {
 }
 
 function buildFlip(fig, src, title) {
-  const logos = src.slice(5).split('|');
-  logos.forEach((l) => { new Image().src = l; });
+  const logos = src.slice(5).split('|').map((l) => ({ src: l.replace(/^~/, ''), fade: l.startsWith('~') }));
+  logos.forEach((l) => { new Image().src = l.src; });
   fig.classList.add('is-flip');
   const img = document.createElement('img');
   img.className = 'flip-logo';
-  img.src = logos[0];
   img.alt = `${title}, logotipos`;
   fig.appendChild(img);
 
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let i = 0;
   const later = (fn, ms) => flipTimers.push(setTimeout(fn, ms));
+  const show = (l) => {
+    img.src = l.src;
+    img.classList.toggle('is-wordmark', l.fade);
+  };
+  show(logos[0]);
 
-  const turn = () => {
+  const next = () => {
+    const from = logos[i];
     i = (i + 1) % logos.length;
-    if (still) { img.src = logos[i]; later(turn, FLIP_HOLD + FLIP_TURN * 2); return; }
+    const to = logos[i];
+    if (still) { show(to); later(next, FLIP_HOLD + FLIP_TURN * 2); return; }
+
+    if (from.fade || to.fade) {
+      // Fundido: el logotipo LAVARA no gira, se desvanece y vuelve a aparecer.
+      img.style.transition = `opacity ${FADE}ms ease`;
+      img.style.opacity = '0';
+      later(() => {
+        show(to);
+        img.style.opacity = '1';
+        later(next, FADE + FLIP_HOLD);
+      }, FADE);
+      return;
+    }
+
     img.style.transition = `transform ${FLIP_TURN}ms cubic-bezier(.55,0,.9,.4)`;
     img.style.transform = 'rotateY(90deg)';
     later(() => {
-      img.src = logos[i];
+      show(to);
       img.style.transition = 'none';
       img.style.transform = 'rotateY(-90deg)';
       void img.offsetWidth; // aplica el -90° antes de volver a girar
       img.style.transition = `transform ${FLIP_TURN}ms cubic-bezier(.1,.6,.45,1)`;
       img.style.transform = 'rotateY(0deg)';
-      later(turn, FLIP_TURN + FLIP_HOLD);
+      later(next, FLIP_TURN + FLIP_HOLD);
     }, FLIP_TURN);
   };
-  later(turn, FLIP_HOLD);
+  later(next, FLIP_HOLD);
 }
 
 // Empareja las fotos verticales seguidas de dos en dos (escritorio: dos a lo ancho).
