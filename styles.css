@@ -306,6 +306,45 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .pv-media img { width: 100%; height: auto; max-height: 88vh; object-fit: contain; }
 
+/* ---------- Botón fijo "Háblame de tu proyecto" (solo móvil) ---------- */
+.sticky-cta { display: none; }
+
+@media (max-width: 760px) {
+  .sticky-cta {
+    position: fixed;
+    left: max(16px, env(safe-area-inset-left, 0px));
+    right: max(16px, env(safe-area-inset-right, 0px));
+    bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 20px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.95rem;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    transform: translateY(calc(100% + 24px));
+    pointer-events: none;
+    transition: transform .4s cubic-bezier(.2, .8, .2, 1), opacity .3s ease;
+  }
+
+  .sticky-cta.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .sticky-cta:active { transform: scale(0.98); }
+
+  /* Que el último contenido no quede tapado por el botón */
+  .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+}
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed;

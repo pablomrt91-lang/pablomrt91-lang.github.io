@@ -169,6 +169,28 @@ document.addEventListener('DOMContentLoaded', () => {
   update();
 
   // Copiar email
+  // Botón fijo en móvil: visible a partir de 1/4 de la página, oculto cuando el pie ya se ve
+  const cta = $('stickyCta');
+  const footer = document.querySelector('.site-footer');
+  let footerVisible = false;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      footerVisible = entry.isIntersecting;
+      updateCta();
+    }).observe(footer);
+  }
+  function updateCta() {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const show = window.scrollY > scrollable * 0.25 && !footerVisible
+      && !view.classList.contains('active');
+    cta.classList.toggle('is-visible', show);
+    cta.setAttribute('aria-hidden', show ? 'false' : 'true');
+    cta.tabIndex = show ? 0 : -1;
+  }
+  window.addEventListener('scroll', updateCta, { passive: true });
+  window.addEventListener('resize', updateCta);
+  updateCta();
+
   const toast = $('toast');
   $('copyEmailBtn').addEventListener('click', () => {
     const show = (msg) => {
