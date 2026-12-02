@@ -304,7 +304,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   justify-content: center;
 }
 
-.pv-media img { width: 100%; height: auto; max-height: 88vh; object-fit: contain; }
+.pv-media img,
+.pv-media video { display: block; width: 100%; height: auto; max-height: 88vh; object-fit: contain; }
 
 /* ---------- Botón fijo "Háblame de tu proyecto" (solo móvil) ---------- */
 .sticky-cta { display: none; }

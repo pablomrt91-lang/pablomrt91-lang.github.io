@@ -28,12 +28,15 @@ const PROJECTS = {
     category: 'Branding, Identidad',
     client: 'La Despensa de Victoria',
     year: '2025',
-    images: ['images/la-despensa-logo.jpg', 'images/la-despensa.jpg'],
+    // Los .mp4 se muestran como vídeo dentro del proyecto (no entran en el cambio de fotos de la home)
+    images: ['images/la-despensa-video.mp4', 'images/la-despensa-logo.jpg', 'images/la-despensa.jpg'],
     desc: 'Identidad de marca para un colmado pensado para disfrutar del producto local y el tardeo en pleno centro de Málaga. Un concepto visual cálido y auténtico.'
   }
 };
 
 const EMAIL = 'hola@pablomartin.design';
+
+const isVideo = (src) => /\.mp4$/i.test(src);
 
 document.addEventListener('DOMContentLoaded', () => {
   const view = document.getElementById('projectView');
@@ -53,10 +56,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const media = $('pvMedia');
     media.replaceChildren(...p.images.map((src, i) => {
       const fig = document.createElement('figure');
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = `${p.title}, imagen ${i + 1}`;
-      fig.appendChild(img);
+      if (isVideo(src)) {
+        const video = document.createElement('video');
+        video.src = src;
+        video.poster = src.replace(/\.mp4$/, '-poster.jpg');
+        video.muted = true;
+        video.loop = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.setAttribute('aria-label', `${p.title}, vídeo`);
+        fig.appendChild(video);
+        video.play().catch(() => {});
+      } else {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `${p.title}, imagen ${i + 1}`;
+        fig.appendChild(img);
+      }
       return fig;
     }));
     media.scrollTop = 0;
@@ -70,6 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closeProject() {
+    view.querySelectorAll('video').forEach((v) => v.pause());
     view.classList.remove('active');
     view.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -97,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!p || !img || reduceMotion) return;
 
     const cover = img.getAttribute('src');
-    const frames = [cover, ...p.images.filter((src) => src !== cover)];
+    const frames = [cover, ...p.images.filter((src) => src !== cover && !isVideo(src))];
     if (frames.length < 2) return;
 
     let timer = null;
