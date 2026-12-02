@@ -19,7 +19,7 @@ const PROJECTS = {
     category: 'Cartel de cine',
     client: 'Virginia de Luna',
     year: '2025',
-    images: ['images/boton-rojo.png'],
+    images: ['images/boton-rojo-cine-1.webp', 'images/boton-rojo-cine-2.webp', 'images/boton-rojo.png'],
     desc: 'Cartel oficial del cortometraje "Botón Rojo", escrito y dirigido por Virginia de Luna. Composición tipográfica expresiva y dirección de arte con un contraste cinematográfico de aire vintage.'
   },
   p3: {
