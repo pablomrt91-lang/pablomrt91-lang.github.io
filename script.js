@@ -29,7 +29,7 @@ const PROJECTS = {
     client: 'La Despensa de Victoria',
     year: '2025',
     // Los .mp4 se muestran como vídeo dentro del proyecto (no entran en el cambio de fotos de la home)
-    images: ['images/la-despensa-video.mp4', 'images/la-despensa-logo.jpg', 'images/la-despensa.jpg'],
+    images: ['images/la-despensa-video.mp4', 'images/la-despensa.jpg'],
     desc: 'Identidad de marca para un colmado pensado para disfrutar del producto local y el tardeo en pleno centro de Málaga. Un concepto visual cálido y auténtico.'
   }
 };
