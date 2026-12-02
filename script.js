@@ -87,15 +87,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const noHover = window.matchMedia('(hover: none)').matches;
 
-  // Franja central de la pantalla (el 20 % del medio). La card que la cruza, alterna.
-  const centerObserver = (noHover && 'IntersectionObserver' in window)
-    ? new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target._startCycle();
-          else entry.target._stopCycle();
-        });
-      }, { rootMargin: '-40% 0px -40% 0px', threshold: 0 })
-    : null;
+  // Móvil: cards que alternan solo cuando su centro está a ±50 px del centro de la pantalla
+  const CENTER_MARGIN = 50;
+  const mobileCards = [];
+
   document.querySelectorAll('.project').forEach((el) => {
     const p = PROJECTS[el.dataset.id];
     const img = el.querySelector('.project-media img');
@@ -133,12 +128,29 @@ document.addEventListener('DOMContentLoaded', () => {
     el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') stop(); });
 
     // Móvil (pantallas sin ratón): alterna mientras la card está en el centro de la pantalla
-    if (centerObserver) {
-      el._startCycle = start;
-      el._stopCycle = stop;
-      centerObserver.observe(el);
-    }
+    if (noHover) mobileCards.push({ el, start, stop, running: false });
   });
+
+  if (mobileCards.length) {
+    let ticking = false;
+    const checkCenter = () => {
+      ticking = false;
+      const mid = window.innerHeight / 2;
+      mobileCards.forEach((c) => {
+        const media = c.el.querySelector('.project-media');
+        const r = media.getBoundingClientRect();
+        const inside = Math.abs(r.top + r.height / 2 - mid) <= CENTER_MARGIN;
+        if (inside && !c.running) { c.running = true; c.start(); }
+        else if (!inside && c.running) { c.running = false; c.stop(); }
+      });
+    };
+    const onScroll = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(checkCenter); }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    checkCenter();
+  }
 
   $('pvClose').addEventListener('click', closeProject);
   document.addEventListener('keydown', (e) => {
