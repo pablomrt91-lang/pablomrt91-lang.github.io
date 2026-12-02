@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Hover en las cards: si el proyecto tiene varias fotos, van alternando cada 500 ms
+  // Hover en las cards: si el proyecto tiene varias fotos, van alternando cada 800 ms
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const noHover = window.matchMedia('(hover: none)').matches;
 
@@ -110,13 +110,13 @@ document.addEventListener('DOMContentLoaded', () => {
         preloaded = true;
       }
       clearInterval(timer);
-      // Primer salto al instante, después cada 500 ms
+      // Primer salto al instante, después cada 800 ms
       i = 1;
       img.src = frames[i];
       timer = setInterval(() => {
         i = (i + 1) % frames.length;
         img.src = frames[i];
-      }, 500);
+      }, 800);
     };
 
     const stop = () => {
