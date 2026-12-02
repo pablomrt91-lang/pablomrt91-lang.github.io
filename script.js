@@ -85,6 +85,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Hover en las cards: si el proyecto tiene varias fotos, van alternando cada 500 ms
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const noHover = window.matchMedia('(hover: none)').matches;
+
+  // Franja central de la pantalla (el 20 % del medio). La card que la cruza, alterna.
+  const centerObserver = (noHover && 'IntersectionObserver' in window)
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target._startCycle();
+          else entry.target._stopCycle();
+        });
+      }, { rootMargin: '-40% 0px -40% 0px', threshold: 0 })
+    : null;
   document.querySelectorAll('.project').forEach((el) => {
     const p = PROJECTS[el.dataset.id];
     const img = el.querySelector('.project-media img');
@@ -121,40 +132,12 @@ document.addEventListener('DOMContentLoaded', () => {
     el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') start(); });
     el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') stop(); });
 
-    // Móvil: mantener pulsado alterna las fotos; un toque corto abre el proyecto
-    let pressTimer = null;
-    let longPress = false;
-
-    el.addEventListener('touchstart', () => {
-      longPress = false;
-      clearTimeout(pressTimer);
-      pressTimer = setTimeout(() => {
-        longPress = true;
-        start();
-      }, 250);
-    }, { passive: true });
-
-    const endTouch = () => {
-      clearTimeout(pressTimer);
-      if (longPress) stop();
-    };
-    el.addEventListener('touchend', endTouch);
-    el.addEventListener('touchcancel', endTouch);
-    el.addEventListener('touchmove', () => {
-      // Si el dedo se mueve es un scroll: no alternar ni abrir
-      clearTimeout(pressTimer);
-      if (longPress) { stop(); }
-    }, { passive: true });
-
-    // Tras mantener pulsado no se abre el proyecto
-    el.addEventListener('click', (e) => {
-      if (longPress) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        longPress = false;
-      }
-    }, true);
-    el.addEventListener('contextmenu', (e) => { if (longPress) e.preventDefault(); });
+    // Móvil (pantallas sin ratón): alterna mientras la card está en el centro de la pantalla
+    if (centerObserver) {
+      el._startCycle = start;
+      el._stopCycle = stop;
+      centerObserver.observe(el);
+    }
   });
 
   $('pvClose').addEventListener('click', closeProject);
