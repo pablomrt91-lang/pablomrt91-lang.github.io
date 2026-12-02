@@ -83,6 +83,41 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Hover en las cards: si el proyecto tiene varias fotos, van alternando cada 500 ms
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.project').forEach((el) => {
+    const p = PROJECTS[el.dataset.id];
+    const img = el.querySelector('.project-media img');
+    if (!p || !img || reduceMotion) return;
+
+    const cover = img.getAttribute('src');
+    const frames = [cover, ...p.images.filter((src) => src !== cover)];
+    if (frames.length < 2) return;
+
+    let timer = null;
+    let i = 0;
+    let preloaded = false;
+
+    el.addEventListener('mouseenter', () => {
+      if (!preloaded) {
+        frames.forEach((src) => { new Image().src = src; });
+        preloaded = true;
+      }
+      clearInterval(timer);
+      i = 0;
+      timer = setInterval(() => {
+        i = (i + 1) % frames.length;
+        img.src = frames[i];
+      }, 500);
+    });
+
+    el.addEventListener('mouseleave', () => {
+      clearInterval(timer);
+      timer = null;
+      img.src = cover;
+    });
+  });
+
   $('pvClose').addEventListener('click', closeProject);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && view.classList.contains('active')) closeProject();
