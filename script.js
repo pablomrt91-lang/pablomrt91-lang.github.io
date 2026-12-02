@@ -110,7 +110,9 @@ document.addEventListener('DOMContentLoaded', () => {
         preloaded = true;
       }
       clearInterval(timer);
-      i = 0;
+      // Primer salto al instante, después cada 500 ms
+      i = 1;
+      img.src = frames[i];
       timer = setInterval(() => {
         i = (i + 1) % frames.length;
         img.src = frames[i];
