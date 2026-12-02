@@ -11,7 +11,7 @@ const PROJECTS = {
     client: 'Lavara Olivos',
     year: '2025',
     // 'flip:' = animación de logos que giran sobre su eje (cada giro descubre el siguiente)
-    images: ['flip:images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg', 'images/lavara.png'],
+    images: ['flip:images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg', 'images/lavara.png', 'images/lavara-lujo.jpg'],
     desc: 'Identidad de marca, envase y etiquetado para un aceite de oliva virgen extra de alta montaña acogido a la Denominación de Origen Protegida Priego de Córdoba. Un estilo contemporáneo con raíz artesanal.'
   },
   p2: {
