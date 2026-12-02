@@ -311,6 +311,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .pv-media figure.is-half { grid-column: auto; }
 
+/* Vídeo del logo: en escritorio, al 70 % del ancho sobre blanco (logo un 30 % más pequeño) */
+.pv-media figure.is-video { background: var(--bg); }
+.pv-media figure.is-video video { width: 70%; }
+
 .pv-media figure.is-half img {
   aspect-ratio: 4 / 5;
   height: auto;
@@ -395,6 +399,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .pv-info, .pv-media { overflow: visible; }
   .pv-media { grid-template-columns: 1fr; padding: 0 max(var(--gutter), env(safe-area-inset-right, 0px)) 40px max(var(--gutter), env(safe-area-inset-left, 0px)); }
   .pv-media figure.is-half { grid-column: 1 / -1; }
+  .pv-media figure.is-video video { width: 100%; }
   .pv-media figure.is-half img { aspect-ratio: auto; object-fit: contain; max-height: 88vh; }
 }
 

@@ -71,6 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     media.replaceChildren(...p.images.map((src, i) => {
       const fig = document.createElement('figure');
       if (isVideo(src)) {
+        fig.classList.add('is-video');
         const video = document.createElement('video');
         video.src = src;
         video.poster = src.replace(/\.mp4$/, '-poster.jpg');
