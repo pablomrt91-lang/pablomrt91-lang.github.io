@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let i = 0;
     let preloaded = false;
 
-    el.addEventListener('mouseenter', () => {
+    const start = () => {
       if (!preloaded) {
         frames.forEach((src) => { new Image().src = src; });
         preloaded = true;
@@ -109,13 +109,52 @@ document.addEventListener('DOMContentLoaded', () => {
         i = (i + 1) % frames.length;
         img.src = frames[i];
       }, 500);
-    });
+    };
 
-    el.addEventListener('mouseleave', () => {
+    const stop = () => {
       clearInterval(timer);
       timer = null;
       img.src = cover;
-    });
+    };
+
+    // Ratón: al pasar por encima
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') start(); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') stop(); });
+
+    // Móvil: mantener pulsado alterna las fotos; un toque corto abre el proyecto
+    let pressTimer = null;
+    let longPress = false;
+
+    el.addEventListener('touchstart', () => {
+      longPress = false;
+      clearTimeout(pressTimer);
+      pressTimer = setTimeout(() => {
+        longPress = true;
+        start();
+      }, 250);
+    }, { passive: true });
+
+    const endTouch = () => {
+      clearTimeout(pressTimer);
+      if (longPress) stop();
+    };
+    el.addEventListener('touchend', endTouch);
+    el.addEventListener('touchcancel', endTouch);
+    el.addEventListener('touchmove', () => {
+      // Si el dedo se mueve es un scroll: no alternar ni abrir
+      clearTimeout(pressTimer);
+      if (longPress) { stop(); }
+    }, { passive: true });
+
+    // Tras mantener pulsado no se abre el proyecto
+    el.addEventListener('click', (e) => {
+      if (longPress) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        longPress = false;
+      }
+    }, true);
+    el.addEventListener('contextmenu', (e) => { if (longPress) e.preventDefault(); });
   });
 
   $('pvClose').addEventListener('click', closeProject);
