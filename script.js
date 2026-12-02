@@ -10,7 +10,8 @@ const PROJECTS = {
     category: 'Branding, Packaging',
     client: 'Lavara Olivos',
     year: '2025',
-    images: ['images/lavara.png'],
+    // 'flip:' = animación de logos que giran sobre su eje (cada giro descubre el siguiente)
+    images: ['flip:images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg', 'images/lavara.png'],
     desc: 'Identidad de marca, envase y etiquetado para un aceite de oliva virgen extra de alta montaña acogido a la Denominación de Origen Protegida Priego de Córdoba. Un estilo contemporáneo con raíz artesanal.'
   },
   p2: {
@@ -37,6 +38,49 @@ const PROJECTS = {
 const EMAIL = 'hola@pablomartin.design';
 
 const isVideo = (src) => /\.mp4$/i.test(src);
+const isFlip = (src) => src.startsWith('flip:');
+
+// Logos que giran sobre su eje vertical: al quedar de canto (90°) se cambia al siguiente.
+const FLIP_HOLD = 1600;   // tiempo que se ve cada logo (ms)
+const FLIP_TURN = 380;    // duración de cada medio giro (ms)
+let flipTimers = [];
+
+function stopFlips() {
+  flipTimers.forEach(clearTimeout);
+  flipTimers = [];
+}
+
+function buildFlip(fig, src, title) {
+  const logos = src.slice(5).split('|');
+  logos.forEach((l) => { new Image().src = l; });
+  fig.classList.add('is-flip');
+  const img = document.createElement('img');
+  img.className = 'flip-logo';
+  img.src = logos[0];
+  img.alt = `${title}, logotipos`;
+  fig.appendChild(img);
+
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0;
+  const later = (fn, ms) => flipTimers.push(setTimeout(fn, ms));
+
+  const turn = () => {
+    i = (i + 1) % logos.length;
+    if (still) { img.src = logos[i]; later(turn, FLIP_HOLD + FLIP_TURN * 2); return; }
+    img.style.transition = `transform ${FLIP_TURN}ms cubic-bezier(.55,0,.9,.4)`;
+    img.style.transform = 'rotateY(90deg)';
+    later(() => {
+      img.src = logos[i];
+      img.style.transition = 'none';
+      img.style.transform = 'rotateY(-90deg)';
+      void img.offsetWidth; // aplica el -90° antes de volver a girar
+      img.style.transition = `transform ${FLIP_TURN}ms cubic-bezier(.1,.6,.45,1)`;
+      img.style.transform = 'rotateY(0deg)';
+      later(turn, FLIP_TURN + FLIP_HOLD);
+    }, FLIP_TURN);
+  };
+  later(turn, FLIP_HOLD);
+}
 
 // Empareja las fotos verticales seguidas de dos en dos (escritorio: dos a lo ancho).
 // Una vertical sin pareja, las horizontales y los vídeos van a todo el ancho.
@@ -68,9 +112,12 @@ document.addEventListener('DOMContentLoaded', () => {
     $('pvYear').textContent = p.year;
 
     const media = $('pvMedia');
+    stopFlips();
     media.replaceChildren(...p.images.map((src, i) => {
       const fig = document.createElement('figure');
-      if (isVideo(src)) {
+      if (isFlip(src)) {
+        buildFlip(fig, src, p.title);
+      } else if (isVideo(src)) {
         fig.classList.add('is-video');
         const video = document.createElement('video');
         video.src = src;
@@ -106,6 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closeProject() {
+    stopFlips();
     view.querySelectorAll('video').forEach((v) => v.pause());
     view.classList.remove('active');
     view.setAttribute('aria-hidden', 'true');
@@ -134,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!p || !img || reduceMotion) return;
 
     const cover = img.getAttribute('src');
-    const frames = [cover, ...p.images.filter((src) => src !== cover && !isVideo(src))];
+    const frames = [cover, ...p.images.filter((src) => src !== cover && !isVideo(src) && !isFlip(src))];
     if (frames.length < 2) return;
 
     let timer = null;

@@ -311,6 +311,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .pv-media figure.is-half { grid-column: auto; }
 
+/* Logos de Lavara girando sobre su eje */
+.pv-media figure.is-flip {
+  background: var(--bg);
+  align-items: center;
+  padding-block: clamp(40px, 7vw, 96px);
+  perspective: 900px;
+}
+.pv-media figure.is-flip .flip-logo {
+  width: auto;
+  height: clamp(200px, 24vw, 320px);
+  max-height: none;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
 /* Vídeo del logo: en escritorio, al 70 % del ancho sobre blanco (logo un 30 % más pequeño) */
 .pv-media figure.is-video { background: var(--bg); }
 .pv-media figure.is-video video { width: 70%; }
