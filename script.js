@@ -38,6 +38,20 @@ const EMAIL = 'hola@pablomartin.design';
 
 const isVideo = (src) => /\.mp4$/i.test(src);
 
+// Empareja las fotos verticales seguidas de dos en dos (escritorio: dos a lo ancho).
+// Una vertical sin pareja, las horizontales y los vídeos van a todo el ancho.
+function pairVerticals(container) {
+  const figs = [...container.children];
+  figs.forEach((f) => f.classList.remove('is-half'));
+  for (let i = 0; i < figs.length - 1; i++) {
+    if (figs[i].dataset.orient === 'v' && figs[i + 1].dataset.orient === 'v') {
+      figs[i].classList.add('is-half');
+      figs[i + 1].classList.add('is-half');
+      i++;
+    }
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const view = document.getElementById('projectView');
   const $ = (id) => document.getElementById(id);
@@ -70,8 +84,12 @@ document.addEventListener('DOMContentLoaded', () => {
         video.play().catch(() => {});
       } else {
         const img = document.createElement('img');
-        img.src = src;
         img.alt = `${p.title}, imagen ${i + 1}`;
+        img.addEventListener('load', () => {
+          fig.dataset.orient = img.naturalHeight > img.naturalWidth ? 'v' : 'h';
+          pairVerticals(media);
+        });
+        img.src = src;
         fig.appendChild(img);
       }
       return fig;
