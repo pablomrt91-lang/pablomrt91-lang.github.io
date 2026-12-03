@@ -31,7 +31,7 @@ const PROJECTS = {
     client: 'La Despensa de Victoria',
     year: '2025',
     // Los .mp4 se muestran como vídeo dentro del proyecto (no entran en el cambio de fotos de la home)
-    images: ['images/la-despensa-video.mp4', 'plain:images/la-despensa-cartel-plano.jpg', 'images/la-despensa-cartel.jpg', 'images/la-despensa-entrada.jpg', 'images/la-despensa.jpg', 'images/la-despensa-fachada.jpg', 'images/la-despensa-cafe.jpg', 'images/la-despensa-packaging.jpg'],
+    images: ['images/la-despensa-video.mp4', 'images/la-despensa.jpg', 'images/la-despensa-fachada.jpg', 'plain:images/la-despensa-cartel-plano.jpg', 'images/la-despensa-cartel.jpg', 'images/la-despensa-entrada.jpg', 'images/la-despensa-cafe.jpg', 'images/la-despensa-packaging.jpg'],
     desc: 'Identidad de marca para un colmado pensado para disfrutar del producto local y el tardeo en pleno centro de Málaga. Un concepto visual cálido y auténtico.'
   }
 };
@@ -230,6 +230,11 @@ document.addEventListener('DOMContentLoaded', () => {
         fig.classList.add('is-plain');
         const img = document.createElement('img');
         img.alt = `${p.title}, diseño`;
+        // vertical: se empareja con la foto siguiente (su mockup), a su izquierda
+        img.addEventListener('load', () => {
+          fig.dataset.orient = img.naturalHeight > img.naturalWidth ? 'v' : 'h';
+          pairVerticals(media);
+        });
         img.src = src.slice(6);
         fig.appendChild(img);
       } else if (isVideo(src)) {

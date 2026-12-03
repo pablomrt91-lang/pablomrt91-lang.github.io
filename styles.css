@@ -326,6 +326,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 .pv-media figure.is-half { grid-column: auto; }
+/* Vertical sin pareja: centrada sobre blanco en lugar de sobre gris */
+.pv-media figure[data-orient="v"]:not(.is-half) { background: var(--bg); }
 
 /* Logos de Lavara girando sobre su eje */
 .pv-media figure.is-flip {
@@ -350,6 +352,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Diseño plano (cartel de La Despensa): sobre blanco y entero, como la animación del logo */
 .pv-media figure.is-plain { background: var(--bg); padding-block: clamp(24px, 4vw, 56px); }
 .pv-media figure.is-plain img { width: auto; max-width: 100%; height: min(80vh, 760px); max-height: none; object-fit: contain; }
+/* Emparejado con su mockup: misma caja 4/5 que la foto de al lado, diseño entero dentro */
+.pv-media figure.is-plain.is-half { aspect-ratio: 4 / 5; padding: 0; align-items: center; }
+.pv-media figure.is-plain.is-half img { aspect-ratio: auto; height: 90%; width: auto; object-fit: contain; }
 
 /* Fila de fotos a la misma altura (cada una con su proporción) */
 .pv-media figure.is-row { background: none; gap: var(--gap); align-items: flex-start; }
