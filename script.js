@@ -109,7 +109,7 @@ function buildFlip(fig, src, title) {
 const CARD_SKIP = ['images/lavara-etiqueta.jpg'];
 const CARD_ALT = { 'images/lavara-campo.webp': 'images/lavara-campo-card.jpg' };
 // Fotos que solo salen en la card (no dentro del proyecto)
-const CARD_EXTRA = { p1: ['images/lavara-botella.jpg'] };
+const CARD_EXTRA = {};
 
 // Imágenes con un trazo a mano que se dibuja al verlas: se enseña la foto sin el trazo
 // y encima el trazo (PNG transparente) se va descubriendo siguiendo el recorrido 'd'.
