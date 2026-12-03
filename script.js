@@ -42,6 +42,10 @@ const isVideo = (src) => /\.mp4$/i.test(src);
 const isFlip = (src) => src.startsWith('flip:');
 // 'row:a|b' = varias fotos en una misma fila, a la misma altura (cada una con su proporción)
 const isRow = (src) => src.startsWith('row:');
+// Punto de anclaje del recorte cuando la foto va en pareja (por defecto, el centro)
+const IMG_POS = { 'images/la-despensa-cartel.jpg': '50% 15%' };
+// Proporción de la pareja en escritorio (por defecto 4/5): el cartel con su lámpara necesita más alto
+const IMG_RATIO = { 'images/la-despensa-cartel.jpg': '2 / 3', 'images/la-despensa-entrada.jpg': '2 / 3' };
 // 'plain:' = diseño plano: sobre blanco y sin recortar, como la animación del logo
 const isPlain = (src) => src.startsWith('plain:');
 
@@ -267,6 +271,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         if (DRAWN[src]) buildDrawn(fig, img, DRAWN[src]);
         else { img.src = src; fig.appendChild(img); }
+        if (IMG_POS[src]) img.style.objectPosition = IMG_POS[src];
+        if (IMG_RATIO[src]) img.style.setProperty('--ar', IMG_RATIO[src]);
       }
       return fig;
     }));

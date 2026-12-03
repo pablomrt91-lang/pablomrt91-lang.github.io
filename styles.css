@@ -372,7 +372,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pv-media figure.is-video.is-tall.is-half video { aspect-ratio: 4 / 5; height: auto; max-height: none; object-fit: cover; }
 
 .pv-media figure.is-half img {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: var(--ar, 4 / 5);
   height: auto;
   max-height: none;
   object-fit: cover;
