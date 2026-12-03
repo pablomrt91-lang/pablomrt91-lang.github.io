@@ -31,7 +31,7 @@ const PROJECTS = {
     client: 'La Despensa de Victoria',
     year: '2025',
     // Los .mp4 se muestran como vídeo dentro del proyecto (no entran en el cambio de fotos de la home)
-    images: ['images/la-despensa-video.mp4', 'images/la-despensa.jpg', 'images/la-despensa-fachada.jpg', 'images/la-despensa-cafe.jpg', 'images/la-despensa-packaging.jpg'],
+    images: ['images/la-despensa-video.mp4', 'plain:images/la-despensa-cartel-plano.jpg', 'images/la-despensa-cartel.jpg', 'images/la-despensa-entrada.jpg', 'images/la-despensa.jpg', 'images/la-despensa-fachada.jpg', 'images/la-despensa-cafe.jpg', 'images/la-despensa-packaging.jpg'],
     desc: 'Identidad de marca para un colmado pensado para disfrutar del producto local y el tardeo en pleno centro de Málaga. Un concepto visual cálido y auténtico.'
   }
 };
@@ -42,6 +42,8 @@ const isVideo = (src) => /\.mp4$/i.test(src);
 const isFlip = (src) => src.startsWith('flip:');
 // 'row:a|b' = varias fotos en una misma fila, a la misma altura (cada una con su proporción)
 const isRow = (src) => src.startsWith('row:');
+// 'plain:' = diseño plano: sobre blanco y sin recortar, como la animación del logo
+const isPlain = (src) => src.startsWith('plain:');
 
 // Logos que giran sobre su eje vertical: al quedar de canto (90°) se cambia al siguiente.
 const FLIP_HOLD = 1200;   // tiempo que se ve cada logo (ms)
@@ -224,6 +226,12 @@ document.addEventListener('DOMContentLoaded', () => {
           img.src = s;
           fig.appendChild(img);
         });
+      } else if (isPlain(src)) {
+        fig.classList.add('is-plain');
+        const img = document.createElement('img');
+        img.alt = `${p.title}, diseño`;
+        img.src = src.slice(6);
+        fig.appendChild(img);
       } else if (isVideo(src)) {
         fig.classList.add('is-video');
         const video = document.createElement('video');
@@ -299,7 +307,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const cover = img.getAttribute('src');
     const frames = [cover, ...p.images.flatMap((src) => (isRow(src) ? src.slice(4).split('|') : [src]))
-      .filter((src) => src !== cover && !isVideo(src) && !isFlip(src) && !CARD_SKIP.includes(src))
+      .filter((src) => src !== cover && !isVideo(src) && !isFlip(src) && !isPlain(src) && !CARD_SKIP.includes(src))
       .map((src) => CARD_ALT[src] || src), ...(CARD_EXTRA[el.dataset.id] || [])];
     if (frames.length < 2) return;
 
