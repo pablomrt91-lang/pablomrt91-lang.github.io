@@ -119,6 +119,26 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   text-wrap: balance;
 }
 
+/* Foto detrás del titular: cae desde arriba al cargar */
+.intro-wrap { position: relative; display: inline-block; isolation: isolate; }
+.intro-photo {
+  position: absolute; z-index: -1;
+  width: clamp(115px, 14vw, 220px); height: auto;
+  object-fit: cover;
+  left: 50%;
+  bottom: 8%;   /* el titular cruza la mitad inferior de la foto */
+  pointer-events: none;
+}
+html.anim .intro-photo { opacity: 0; transform: translateY(-110vh) rotate(-10deg); }
+html.anim.is-loaded .intro-photo { animation: photo-drop 1.25s cubic-bezier(.3, 0, .2, 1) .35s both; }
+@keyframes photo-drop {
+  0%   { opacity: 1; transform: translateY(-110vh) rotate(-10deg); }
+  62%  { transform: translateY(10px) rotate(3deg); }
+  78%  { transform: translateY(-6px) rotate(-1.5deg); }
+  90%  { transform: translateY(2px) rotate(.5deg); }
+  100% { opacity: 1; transform: none; }
+}
+
 /* ---------- Rejilla de trabajos ---------- */
 .work-grid {
   display: grid;
