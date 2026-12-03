@@ -464,12 +464,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 /* =========================================================
-   Puntero: plumilla (la punta es el punto de clic)
+   Puntero: plumilla hacia arriba (negra); sobre enlaces y botones, inclinada y en blanco
    ========================================================= */
-html, body, a, button, label, summary, [role="button"] {
-  cursor: url('images/cursor-pluma.png') 4 27, auto;
-  cursor: -webkit-image-set(url('images/cursor-pluma.png') 1x, url('images/cursor-pluma@2x.png') 2x) 4 27, auto;
-  cursor: image-set(url('images/cursor-pluma.png') 1x, url('images/cursor-pluma@2x.png') 2x) 4 27, auto;
+html, body {
+  cursor: url('images/cursor-pluma.png') 15 3, auto;
+  cursor: -webkit-image-set(url('images/cursor-pluma.png') 1x, url('images/cursor-pluma@2x.png') 2x) 15 3, auto;
+  cursor: image-set(url('images/cursor-pluma.png') 1x, url('images/cursor-pluma@2x.png') 2x) 15 3, auto;
+}
+a, button, label, summary, [role="button"], .project, .project * {
+  cursor: url('images/cursor-pluma-hover.png') 4 27, pointer;
+  cursor: -webkit-image-set(url('images/cursor-pluma-hover.png') 1x, url('images/cursor-pluma-hover@2x.png') 2x) 4 27, pointer;
+  cursor: image-set(url('images/cursor-pluma-hover.png') 1x, url('images/cursor-pluma-hover@2x.png') 2x) 4 27, pointer;
 }
 
 /* =========================================================
