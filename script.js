@@ -241,6 +241,103 @@ function renderSite(c) {
   }));
 }
 
+// ---------- Foto de la home: cae con gravedad y se puede arrastrar y lanzar ----------
+function initPhoto({ drop = true } = {}) {
+  const img = document.getElementById('introPhoto');
+  const box = img && img.closest('.intro');
+  if (!img || !box) return;
+  const G = 2600;            // gravedad (px/s²)
+  const BOUNCE = 0.38;       // rebote contra el suelo
+  const WALL = 0.5;          // rebote contra los lados
+  const FRICTION = 0.86;     // rozamiento al tocar el suelo
+  let size = 0, floor = 0, maxX = 0, minY = 0;
+  let x = 0, y = 0, vx = 0, vy = 0, a = 0, va = 0;
+  let dragging = false, raf = 0, last = 0;
+  let grab = { dx: 0, dy: 0 }, hist = [];
+
+  const measure = () => {
+    size = img.offsetWidth;
+    floor = box.offsetHeight - size;              // apoyada justo encima de las fotos de los proyectos
+    maxX = box.clientWidth - size;
+    minY = -box.getBoundingClientRect().top - window.scrollY - size;   // como mucho, hasta arriba del todo
+  };
+  const draw = () => { img.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${a}deg)`; };
+
+  const step = (t) => {
+    const dt = Math.min(0.032, (t - last) / 1000 || 0.016);
+    last = t;
+    if (!dragging) {
+      vy += G * dt;
+      x += vx * dt; y += vy * dt; a += va * dt;
+      if (x < 0) { x = 0; vx = -vx * WALL; }
+      if (x > maxX) { x = maxX; vx = -vx * WALL; }
+      if (y < minY) { y = minY; vy = 0; }
+      if (y >= floor) {
+        y = floor;
+        vy = Math.abs(vy) > 120 ? -vy * BOUNCE : 0;
+        vx *= FRICTION;
+        // al tocar el suelo se va enderezando
+        va = va * 0.6 - a * 9;
+      }
+      if (y === floor && vy === 0) va += (-a * 30 - va * 6) * dt;
+      draw();
+      const still = y === floor && vy === 0 && Math.abs(vx) < 4 && Math.abs(va) < 2 && Math.abs(a) < 0.3;
+      if (still) { a = 0; vx = 0; va = 0; draw(); raf = 0; return; }
+    }
+    raf = requestAnimationFrame(step);
+  };
+  const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+
+  // Posición inicial: bajo el final del titular
+  measure();
+  const h1 = document.getElementById('introText');
+  const hr = h1.getBoundingClientRect(), br = box.getBoundingClientRect();
+  x = Math.max(0, Math.min(maxX, hr.right - br.left - size * 0.75));
+  if (drop) { y = minY; a = -12; va = 30; } else { y = floor; }
+  draw();
+  img.classList.add('is-ready');
+  if (drop) run();
+
+  // Arrastrar y lanzar
+  img.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    img.setPointerCapture(e.pointerId);
+    measure();
+    dragging = true;
+    img.classList.add('is-dragging');
+    const r = box.getBoundingClientRect();
+    grab = { dx: e.clientX - r.left - x, dy: e.clientY - r.top - y };
+    hist = [{ t: performance.now(), x, y }];
+    vx = vy = 0;
+    run();
+  });
+  img.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const r = box.getBoundingClientRect();
+    const nx = Math.max(0, Math.min(maxX, e.clientX - r.left - grab.dx));
+    const ny = Math.max(minY, Math.min(floor, e.clientY - r.top - grab.dy));
+    a += ((nx - x) * 0.25 - a) * 0.2;   // se inclina un poco hacia donde la mueves
+    x = nx; y = ny;
+    hist.push({ t: performance.now(), x, y });
+    if (hist.length > 6) hist.shift();
+    draw();
+  });
+  const release = () => {
+    if (!dragging) return;
+    dragging = false;
+    img.classList.remove('is-dragging');
+    const h0 = hist[0], h1p = hist[hist.length - 1];
+    const dt = Math.max(0.016, (h1p.t - h0.t) / 1000);
+    vx = Math.max(-2500, Math.min(2500, (h1p.x - h0.x) / dt));
+    vy = Math.max(-2500, Math.min(2500, (h1p.y - h0.y) / dt));
+    va = vx * 0.08;
+    run();
+  };
+  img.addEventListener('pointerup', release);
+  img.addEventListener('pointercancel', release);
+  window.addEventListener('resize', () => { measure(); x = Math.min(x, maxX); if (y > floor) y = floor; draw(); run(); });
+}
+
 // ---------- Animación de entrada ----------
 const ANIM = document.documentElement.classList.contains('anim');
 const T0 = performance.now();
@@ -294,12 +391,13 @@ document.addEventListener('DOMContentLoaded', () => {
       pageReady = true;
       document.documentElement.classList.add('is-loaded');
       setupReveal();
+      setTimeout(() => initPhoto(), 350);   // la foto cae cuando aparece el titular
       // las cards empiezan a abrirse justo cuando la cabecera aparece
       setTimeout(() => cards.forEach((card) => revealIO && revealIO.observe(card)), 250);
       // al terminar, se quitan los retrasos para que los hover respondan al instante
       setTimeout(() => document.querySelectorAll('.project.in').forEach((card) => { card.style.removeProperty('--rv-d'); card.querySelector('.project-media').style.removeProperty('--rv-d'); }), 3000);
     };
-    if (!ANIM) { document.documentElement.classList.add('is-loaded'); return; }
+    if (!ANIM) { document.documentElement.classList.add('is-loaded'); initPhoto({ drop: false }); return; }
     setTimeout(start, Math.max(0, LOADER_MS - (performance.now() - T0)));
   }).catch((err) => {
     document.documentElement.classList.add('is-loaded');

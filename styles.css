@@ -119,25 +119,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   text-wrap: balance;
 }
 
-/* Foto detrás del titular: cae desde arriba al cargar */
-.intro-wrap { position: relative; display: inline-block; isolation: isolate; }
+/* Foto que cae con gravedad hasta las fotos de los proyectos; se puede arrastrar y lanzar */
+.intro { position: relative; }
+.intro-text { position: relative; z-index: 1; pointer-events: none; }
 .intro-photo {
-  position: absolute; z-index: -1;
-  width: clamp(115px, 14vw, 220px); height: auto;
+  position: absolute; left: 0; top: 0; z-index: 0;
+  width: clamp(130px, 15vw, 230px); height: auto; aspect-ratio: 1;
   object-fit: cover;
-  left: 50%;
-  bottom: 8%;   /* el titular cruza la mitad inferior de la foto */
-  pointer-events: none;
+  touch-action: none;
+  user-select: none; -webkit-user-select: none; -webkit-user-drag: none;
+  will-change: transform;
+  visibility: hidden;   /* se muestra cuando el script la coloca */
 }
-html.anim .intro-photo { opacity: 0; transform: translateY(-110vh) rotate(-10deg); }
-html.anim.is-loaded .intro-photo { animation: photo-drop 1.25s cubic-bezier(.3, 0, .2, 1) .35s both; }
-@keyframes photo-drop {
-  0%   { opacity: 1; transform: translateY(-110vh) rotate(-10deg); }
-  62%  { transform: translateY(10px) rotate(3deg); }
-  78%  { transform: translateY(-6px) rotate(-1.5deg); }
-  90%  { transform: translateY(2px) rotate(.5deg); }
-  100% { opacity: 1; transform: none; }
-}
+.intro-photo.is-ready { visibility: visible; }
+.intro-photo.is-dragging { z-index: 60; box-shadow: 0 18px 40px rgba(0, 0, 0, .18); }
 
 /* ---------- Rejilla de trabajos ---------- */
 .work-grid {
@@ -491,7 +486,7 @@ html, body {
   cursor: -webkit-image-set(url('images/cursor-pluma.png') 1x, url('images/cursor-pluma@2x.png') 2x) 15 3, auto;
   cursor: image-set(url('images/cursor-pluma.png') 1x, url('images/cursor-pluma@2x.png') 2x) 15 3, auto;
 }
-a, button, label, summary, [role="button"], .project, .project * {
+a, button, label, summary, [role="button"], .project, .project *, .intro-photo {
   cursor: url('images/cursor-pluma-hover.png') 4 27, pointer;
   cursor: -webkit-image-set(url('images/cursor-pluma-hover.png') 1x, url('images/cursor-pluma-hover@2x.png') 2x) 4 27, pointer;
   cursor: image-set(url('images/cursor-pluma-hover.png') 1x, url('images/cursor-pluma-hover@2x.png') 2x) 4 27, pointer;
