@@ -12,7 +12,7 @@ const PROJECTS = {
     year: '2025',
     // 'flip:' = animación de logos que giran sobre su eje (cada giro descubre el siguiente).
     // Un logo con '~' delante no gira: aparece y desaparece con un fundido.
-    images: ['flip:~images/lavara/lavara.svg|images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg', 'images/lavara.png', 'images/lavara-lujo.jpg', 'row:images/lavara-campo.webp|images/lavara-olivo.webp', 'images/lavara-botella.jpg', 'images/lavara-etiqueta.jpg'],
+    images: ['flip:~images/lavara/lavara.svg|images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg', 'images/lavara-botella-giro.mp4', 'images/lavara-lujo.jpg', 'row:images/lavara-campo.webp|images/lavara-olivo.webp', 'images/lavara-botella.jpg', 'images/lavara-etiqueta.jpg'],
     desc: 'Identidad de marca, envase y etiquetado para un aceite de oliva virgen extra de alta montaña acogido a la Denominación de Origen Protegida Priego de Córdoba. Un estilo contemporáneo con raíz artesanal.'
   },
   p2: {
@@ -233,6 +233,14 @@ document.addEventListener('DOMContentLoaded', () => {
         video.playsInline = true;
         video.setAttribute('playsinline', '');
         video.setAttribute('aria-label', `${p.title}, vídeo`);
+        // Vídeo vertical: se empareja con otra foto vertical igual que las imágenes
+        video.addEventListener('loadedmetadata', () => {
+          if (video.videoHeight > video.videoWidth) {
+            fig.dataset.orient = 'v';
+            fig.classList.add('is-tall');
+            pairVerticals(media);
+          }
+        });
         fig.appendChild(video);
         video.play().catch(() => {});
       } else {
