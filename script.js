@@ -417,8 +417,10 @@ function initSite() {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const noHover = window.matchMedia('(hover: none)').matches;
 
-  // Móvil: cards que alternan solo cuando su centro está a ±50 px del centro de la pantalla
-  const CENTER_MARGIN = 50;
+  // Móvil: las cards alternan cuando su centro se acerca al centro de la pantalla
+  // y siguen alternando hasta que se salen un poco por arriba o por abajo (margen amplio, con histéresis)
+  const START_MARGIN = 0.22;   // empieza a ±22 % de la altura de la pantalla
+  const STOP_MARGIN = 0.42;    // para a ±42 % (la card ya asoma un poco fuera)
   const mobileCards = [];
 
   document.querySelectorAll('.project').forEach((el) => {
@@ -475,9 +477,9 @@ function initSite() {
       mobileCards.forEach((c) => {
         const media = c.el.querySelector('.project-media');
         const r = media.getBoundingClientRect();
-        const inside = Math.abs(r.top + r.height / 2 - mid) <= CENTER_MARGIN;
-        if (inside && !c.running) { c.running = true; c.start(); }
-        else if (!inside && c.running) { c.running = false; c.stop(); }
+        const off = Math.abs(r.top + r.height / 2 - mid);
+        if (!c.running && off <= window.innerHeight * START_MARGIN) { c.running = true; c.start(); }
+        else if (c.running && off > window.innerHeight * STOP_MARGIN) { c.running = false; c.stop(); }
       });
     };
     const onScroll = () => {
