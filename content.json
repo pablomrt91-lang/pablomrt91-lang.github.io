@@ -92,6 +92,22 @@
         "images/la-despensa-packaging.jpg"
       ],
       "cardSkip": []
+    },
+    {
+      "id": "p4",
+      "title": "Josema Trujillo",
+      "tags": "Branding, Papelería",
+      "cover": "images/jt-tarjeta-pinza.jpg",
+      "coverAlt": "Tarjeta de visita negra de Josema Trujillo Hair Salon sujeta con una pinza",
+      "subtitle": "Identidad para un salón de peluquería en Cártama",
+      "category": "Branding, Papelería",
+      "client": "Josema Trujillo Hair Salon",
+      "year": "2025",
+      "desc": "Identidad y tarjetas de visita para un salón de peluquería. Un monograma JT de carácter clásico, aplicado en relieve sobre papel negro y blanco, que contrasta con una tipografía de palo limpia y actual.",
+      "media": [
+        "row:images/jt-tarjeta-pinza.jpg|images/jt-tarjetas.jpg"
+      ],
+      "cardSkip": []
     }
   ]
 }
