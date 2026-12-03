@@ -250,28 +250,47 @@ function initPhoto({ drop = true } = {}) {
   const BOUNCE = 0.38;       // rebote contra el suelo
   const WALL = 0.5;          // rebote contra los lados
   const FRICTION = 0.86;     // rozamiento al tocar el suelo
-  let size = 0, floor = 0, maxX = 0, minY = 0;
+  const GAP = 10;             // hueco entre la foto y el titular
+  const h1 = document.getElementById('introText');
+  let size = 0, floor = 0, bottom = 0, ledge = 0, tL = 0, tR = 0, maxX = 0, minY = 0;
   let x = 0, y = 0, vx = 0, vy = 0, a = 0, va = 0;
   let dragging = false, raf = 0, last = 0;
   let grab = { dx: 0, dy: 0 }, hist = [];
 
   const measure = () => {
     size = img.offsetWidth;
-    floor = box.offsetHeight - size;              // apoyada justo encima de las fotos de los proyectos
+    const br = box.getBoundingClientRect();
+    const rg = document.createRange(); rg.selectNodeContents(h1);
+    const tr = rg.getBoundingClientRect();          // caja real del texto (no la del h1 entero)
+    tL = tr.left - br.left; tR = tr.right - br.left;
+    const fs = parseFloat(getComputedStyle(h1).fontSize);
+    // parte alta real de las letras (sin el interlineado), medida a distintos tamaños del titular
+    const cap = tr.top + fs * Math.min(0.2, Math.max(0.035, 0.035 + (fs - 25.6) * 0.00656));
+    ledge = cap - br.top - GAP - size;              // encima del titular, a 10 px de las letras
+    bottom = box.offsetHeight - size;               // encima de las fotos de los proyectos
     maxX = box.clientWidth - size;
     minY = -box.getBoundingClientRect().top - window.scrollY - size;   // como mucho, hasta arriba del todo
   };
+  // Suelo: el titular hace de repisa (solo si la foto viene desde arriba); fuera de él, los proyectos
+  const floorAt = (py) => ((x + size > tL && x < tR && py <= ledge + 1) ? ledge : bottom);
   const draw = () => { img.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${a}deg)`; };
 
   const step = (t) => {
     const dt = Math.min(0.032, (t - last) / 1000 || 0.016);
     last = t;
     if (!dragging) {
+      const py = y, px = x;
       vy += G * dt;
       x += vx * dt; y += vy * dt; a += va * dt;
       if (x < 0) { x = 0; vx = -vx * WALL; }
       if (x > maxX) { x = maxX; vx = -vx * WALL; }
       if (y < minY) { y = minY; vy = 0; }
+      // por debajo de la repisa, el bloque de texto hace de pared: no se mete delante del titular
+      if (py > ledge + 1 && x + size > tL && x < tR) {
+        if (px >= tR - 1) { x = tR; vx = Math.abs(vx) * WALL; }
+        else if (px + size <= tL + 1) { x = tL - size; vx = -Math.abs(vx) * WALL; }
+      }
+      floor = floorAt(py);
       if (y >= floor) {
         y = floor;
         vy = Math.abs(vy) > 120 ? -vy * BOUNCE : 0;
@@ -288,12 +307,10 @@ function initPhoto({ drop = true } = {}) {
   };
   const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
 
-  // Posición inicial: a la derecha del titular para no tapar el texto (si no cabe, pegada al borde derecho)
+  // Posición inicial: encima del final del titular
   measure();
-  const h1 = document.getElementById('introText');
-  const hr = h1.getBoundingClientRect(), br = box.getBoundingClientRect();
-  x = Math.max(0, Math.min(maxX, hr.right - br.left + 32));
-  if (drop) { y = minY; a = -12; va = 30; } else { y = floor; }
+  x = Math.max(0, Math.min(maxX, tR - size));
+  if (drop) { y = minY; a = -12; va = 30; } else { y = ledge; }
   draw();
   img.classList.add('is-ready');
   if (drop) run();
@@ -315,7 +332,7 @@ function initPhoto({ drop = true } = {}) {
     if (!dragging) return;
     const r = box.getBoundingClientRect();
     const nx = Math.max(0, Math.min(maxX, e.clientX - r.left - grab.dx));
-    const ny = Math.max(minY, Math.min(floor, e.clientY - r.top - grab.dy));
+    const ny = Math.max(minY, Math.min(bottom, e.clientY - r.top - grab.dy));
     a += ((nx - x) * 0.25 - a) * 0.2;   // se inclina un poco hacia donde la mueves
     x = nx; y = ny;
     hist.push({ t: performance.now(), x, y });
@@ -335,7 +352,12 @@ function initPhoto({ drop = true } = {}) {
   };
   img.addEventListener('pointerup', release);
   img.addEventListener('pointercancel', release);
-  window.addEventListener('resize', () => { measure(); x = Math.min(x, maxX); if (y > floor) y = floor; draw(); run(); });
+  window.addEventListener('resize', () => {
+    const wasOnLedge = Math.abs(y - ledge) < 2;
+    measure(); x = Math.min(x, maxX);
+    y = wasOnLedge ? ledge : Math.min(y, bottom);
+    draw(); run();
+  });
 }
 
 // ---------- Animación de entrada ----------
