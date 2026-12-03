@@ -103,6 +103,71 @@ function buildFlip(fig, src, title) {
   later(next, FLIP_HOLD);
 }
 
+// Imágenes con un trazo a mano que se dibuja al verlas: se enseña la foto sin el trazo
+// y encima el trazo (PNG transparente) se va descubriendo siguiendo el recorrido 'd'.
+// En la home se sigue usando la imagen original, con el trazo ya hecho.
+const DRAWN = {
+  'images/lavara-lujo.jpg': {
+    base: 'images/lavara-lujo-base.jpg',
+    ink: 'images/lavara-lujo-trazo.png',
+    size: [1113, 1169],
+    box: [397, 386, 292, 158],
+    d: 'M627 503 L624 503 L621 504 L617 505 L613 507 L609 508 L605 509 L599 511 L593 513 L586 515 L577 518 L568 521 L560 523 L553 525 L546 527 L540 528 L533 529 L527 530 L520 531 L513 531 L507 531 L500 530 L493 530 L487 529 L480 528 L473 527 L466 526 L460 525 L453 523 L447 521 L441 519 L435 516 L430 513 L426 510 L422 507 L419 504 L417 500 L414 496 L412 492 L411 488 L410 483 L410 478 L411 473 L412 468 L413 463 L415 459 L418 455 L420 451 L423 447 L427 442 L431 438 L435 434 L440 430 L445 426 L451 423 L457 420 L463 417 L471 414 L478 411 L486 409 L493 407 L500 405 L505 403 L511 401 L517 400 L522 399 L528 397 L533 396 L540 395 L547 394 L556 393 L564 392 L573 392 L583 392 L593 392 L604 393 L613 394 L622 395 L631 397 L639 399 L647 402 L653 405 L660 408 L665 413 L670 417 L674 421 L677 426 L680 430 L682 435 L682 440 L682 444 L681 449 L680 453 L678 458 L676 462 L673 466 L670 470 L666 474 L662 478 L658 482 L653 485 L649 488 L644 490 L638 493 L633 495 L628 497 L623 499 L618 501 L613 503 L608 506 L604 508 L599 510 L593 513 L587 515 L580 517 L574 519 L570 520',
+  },
+};
+const DRAW_TIME = 1500;   // duración del trazo (ms)
+let drawObservers = [];
+
+function stopDraws() {
+  drawObservers.forEach((o) => o.disconnect());
+  drawObservers = [];
+}
+
+function buildDrawn(fig, img, cfg) {
+  const [w, h] = cfg.size;
+  const id = `ink${Math.random().toString(36).slice(2, 8)}`;
+  const wrap = document.createElement('span');
+  wrap.className = 'drawn';
+  img.src = cfg.base;
+  wrap.appendChild(img);
+  wrap.insertAdjacentHTML('beforeend',
+    `<svg class="drawn-ink" viewBox="0 0 ${w} ${h}" aria-hidden="true">` +
+    `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}">` +
+    `<path d="${cfg.d}" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `</mask></defs>` +
+    `<image href="${cfg.ink}" x="${cfg.box[0]}" y="${cfg.box[1]}" width="${cfg.box[2]}" height="${cfg.box[3]}" mask="url(#${id})"/></svg>`);
+  fig.appendChild(wrap);
+
+  const svg = wrap.querySelector('svg');
+  const path = svg.querySelector('path');
+  const len = Math.ceil(path.getTotalLength()) + 2;
+  // Mismo encuadre que la foto (recortada en escritorio, entera en móvil)
+  const fit = () => svg.setAttribute('preserveAspectRatio',
+    getComputedStyle(img).objectFit === 'cover' ? 'xMidYMid slice' : 'xMidYMid meet');
+  fit();
+  img.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+
+  path.style.strokeDasharray = `${len} ${len}`;
+  const reset = () => { path.style.transition = 'none'; path.style.strokeDashoffset = len; };
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    path.style.strokeDashoffset = 0;
+    return;
+  }
+  reset();
+  const io = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && e.intersectionRatio >= 0.85) {
+      fit();
+      path.style.transition = `stroke-dashoffset ${DRAW_TIME}ms cubic-bezier(.55,.05,.35,1) 250ms`;
+      path.style.strokeDashoffset = 0;
+    } else if (!e.isIntersecting) {
+      reset(); // al salir de pantalla se borra, para volver a dibujarse
+    }
+  }, { threshold: [0, 0.85] });
+  io.observe(wrap);
+  drawObservers.push(io);
+}
+
 // Empareja las fotos verticales seguidas de dos en dos (escritorio: dos a lo ancho).
 // Una vertical sin pareja, las horizontales y los vídeos van a todo el ancho.
 function pairVerticals(container) {
@@ -134,6 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const media = $('pvMedia');
     stopFlips();
+    stopDraws();
     media.replaceChildren(...p.images.map((src, i) => {
       const fig = document.createElement('figure');
       if (isFlip(src)) {
@@ -158,8 +224,8 @@ document.addEventListener('DOMContentLoaded', () => {
           fig.dataset.orient = img.naturalHeight > img.naturalWidth ? 'v' : 'h';
           pairVerticals(media);
         });
-        img.src = src;
-        fig.appendChild(img);
+        if (DRAWN[src]) buildDrawn(fig, img, DRAWN[src]);
+        else { img.src = src; fig.appendChild(img); }
       }
       return fig;
     }));
@@ -175,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeProject() {
     stopFlips();
+    stopDraws();
     view.querySelectorAll('video').forEach((v) => v.pause());
     view.classList.remove('active');
     view.setAttribute('aria-hidden', 'true');
