@@ -241,9 +241,70 @@ function renderSite(c) {
   }));
 }
 
+// ---------- Animación de entrada ----------
+const ANIM = document.documentElement.classList.contains('anim');
+const T0 = performance.now();
+const LOADER_MS = 1150;   // lo que tarda la línea en cruzar
+let revealIO = null;
+let pageReady = false;
+
+// Marca un elemento para que se revele (como una línea que se abre) al entrar en pantalla
+function reveal(el, target = el) {
+  if (!ANIM) return;
+  target.classList.add('rv');
+  el._rvTarget = target;
+  if (revealIO) revealIO.observe(el);
+}
+function setupReveal() {
+  if (!ANIM || !('IntersectionObserver' in window)) {
+    document.querySelectorAll('.rv').forEach((x) => x.classList.add('in'));
+    return;
+  }
+  let batch = 0;
+  let batchTimer = null;
+  revealIO = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting).forEach((e) => {
+      const el = e.target;
+      // escalonado entre los que entran a la vez
+      el._rvTarget.style.setProperty('--rv-d', `${Math.min(batch++, 6) * 0.09}s`);
+      el.style.setProperty('--rv-d', el._rvTarget.style.getPropertyValue('--rv-d'));
+      el.classList.add('in');
+      el._rvTarget.classList.add('in');
+      revealIO.unobserve(el);
+    });
+    clearTimeout(batchTimer);
+    batchTimer = setTimeout(() => { batch = 0; }, 120);
+  }, { rootMargin: '0px 0px -6% 0px' });
+}
+
+function positionLoaderLine() {
+  const h = document.querySelector('.site-header');
+  const line = document.querySelector('.loader-line');
+  if (h && line) line.style.setProperty('--loader-y', `${Math.round(h.getBoundingClientRect().bottom) - 1}px`);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  loadContent().then((c) => { renderSite(c); initSite(); })
-    .catch((err) => console.error('No se pudo cargar content.json', err));
+  positionLoaderLine();
+  loadContent().then((c) => {
+    renderSite(c);
+    initSite();
+    const cards = [...document.querySelectorAll('.project')];
+    cards.forEach((card) => reveal(card, card.querySelector('.project-media')));   // quedan cerradas (como una línea) hasta que les toque
+    const start = () => {
+      pageReady = true;
+      document.documentElement.classList.add('is-loaded');
+      setupReveal();
+      // las cards empiezan a abrirse justo cuando la cabecera aparece
+      setTimeout(() => cards.forEach((card) => revealIO && revealIO.observe(card)), 250);
+      // al terminar, se quitan los retrasos para que los hover respondan al instante
+      setTimeout(() => document.querySelectorAll('.project.in').forEach((card) => { card.style.removeProperty('--rv-d'); card.querySelector('.project-media').style.removeProperty('--rv-d'); }), 3000);
+    };
+    if (!ANIM) { document.documentElement.classList.add('is-loaded'); return; }
+    setTimeout(start, Math.max(0, LOADER_MS - (performance.now() - T0)));
+  }).catch((err) => {
+    document.documentElement.classList.add('is-loaded');
+    console.error('No se pudo cargar content.json', err);
+  });
 });
 
 function initSite() {
@@ -326,6 +387,7 @@ function initSite() {
     }));
     media.scrollTop = 0;
     view.scrollTop = 0;
+    if (pageReady) media.querySelectorAll(':scope > figure').forEach((fig) => reveal(fig));
 
     lastTrigger = trigger;
     view.classList.add('active');
