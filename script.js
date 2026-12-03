@@ -31,7 +31,7 @@ const PROJECTS = {
     client: 'La Despensa de Victoria',
     year: '2025',
     // Los .mp4 se muestran como vídeo dentro del proyecto (no entran en el cambio de fotos de la home)
-    images: ['images/la-despensa-video.mp4', 'images/la-despensa.jpg', 'images/la-despensa-fachada.jpg', 'images/la-despensa-cartel.jpg', 'images/la-despensa-entrada.jpg', 'images/la-despensa-cafe.jpg', 'images/la-despensa-packaging.jpg'],
+    images: ['images/la-despensa-video.mp4', 'images/la-despensa.jpg', 'images/la-despensa-fachada.jpg', 'row:images/la-despensa-cartel.jpg|images/la-despensa-entrada.jpg', 'images/la-despensa-cafe.jpg', 'images/la-despensa-packaging.jpg'],
     desc: 'Identidad de marca para un colmado pensado para disfrutar del producto local y el tardeo en pleno centro de Málaga. Un concepto visual cálido y auténtico.'
   }
 };
@@ -43,9 +43,9 @@ const isFlip = (src) => src.startsWith('flip:');
 // 'row:a|b' = varias fotos en una misma fila, a la misma altura (cada una con su proporción)
 const isRow = (src) => src.startsWith('row:');
 // Punto de anclaje del recorte cuando la foto va en pareja (por defecto, el centro)
-const IMG_POS = { 'images/la-despensa-cartel.jpg': '50% 15%' };
+const IMG_POS = {};
 // Proporción de la pareja en escritorio (por defecto 4/5): el cartel con su lámpara necesita más alto
-const IMG_RATIO = { 'images/la-despensa-cartel.jpg': '2 / 3', 'images/la-despensa-entrada.jpg': '2 / 3' };
+const IMG_RATIO = {};
 // 'plain:' = diseño plano: sobre blanco y sin recortar, como la animación del logo
 const isPlain = (src) => src.startsWith('plain:');
 
