@@ -105,6 +105,10 @@ function buildFlip(fig, src, title) {
   later(next, FLIP_HOLD);
 }
 
+// Card de inicio: fotos que no salen al pasar por encima, y fotos con un encuadre propio para la card
+const CARD_SKIP = ['images/lavara-etiqueta.jpg'];
+const CARD_ALT = { 'images/lavara-campo.webp': 'images/lavara-campo-card.jpg' };
+
 // Imágenes con un trazo a mano que se dibuja al verlas: se enseña la foto sin el trazo
 // y encima el trazo (PNG transparente) se va descubriendo siguiendo el recorrido 'd'.
 // En la home se sigue usando la imagen original, con el trazo ya hecho.
@@ -285,7 +289,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const cover = img.getAttribute('src');
     const frames = [cover, ...p.images.flatMap((src) => (isRow(src) ? src.slice(4).split('|') : [src]))
-      .filter((src) => src !== cover && !isVideo(src) && !isFlip(src))];
+      .filter((src) => src !== cover && !isVideo(src) && !isFlip(src) && !CARD_SKIP.includes(src))
+      .map((src) => CARD_ALT[src] || src)];
     if (frames.length < 2) return;
 
     let timer = null;
