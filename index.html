@@ -19,7 +19,7 @@
     <a href="#" class="site-name logo" id="logo" aria-label="Pablo Martín, inicio">
       <span class="logo-first" aria-hidden="true">P</span><span class="logo-rest" aria-hidden="true">ablo</span><span class="logo-dash" aria-hidden="true"></span><span class="logo-first" aria-hidden="true">M</span><span class="logo-rest" aria-hidden="true">artín</span>
     </a>
-    <span class="site-role">Visual &amp; Brand Designer</span>
+    <span class="site-role" id="siteRole">Visual &amp; Brand Designer</span>
     <nav class="site-nav" aria-label="Principal">
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -30,37 +30,13 @@
 
     <!-- INTRO -->
     <section class="intro">
-      <p class="intro-text">Diseño identidades de marca con carácter propio.</p>
+      <p class="intro-text" id="introText"></p>
     </section>
 
     <!-- TRABAJOS -->
     <section class="work" aria-label="Trabajos">
       <div class="work-grid" id="projectsGrid">
-
-        <a href="#" class="project" data-id="p1">
-          <div class="project-media">
-            <img src="images/lavara-botella.jpg" alt="Botella de aceite Lavara, aceite de oliva virgen extra D.O.P. Priego de Córdoba" loading="lazy">
-          </div>
-          <h2 class="project-title">Lavara</h2>
-          <p class="project-tags">Branding, Packaging</p>
-        </a>
-
-        <a href="#" class="project" data-id="p2">
-          <div class="project-media">
-            <img src="images/boton-rojo-cine-1.webp" alt="Cartel de Botón Rojo expuesto en la fachada de un cine" loading="lazy">
-          </div>
-          <h2 class="project-title">Botón Rojo</h2>
-          <p class="project-tags">Cartel de cine</p>
-        </a>
-
-        <a href="#" class="project" data-id="p3">
-          <div class="project-media">
-            <img src="images/la-despensa.jpg" alt="Vaso de café con el logo de La Despensa de Victoria" loading="lazy">
-          </div>
-          <h2 class="project-title">La Despensa de Victoria</h2>
-          <p class="project-tags">Branding, Identidad</p>
-        </a>
-
+        <!-- Las cards se crean desde content.json (se editan en /admin) -->
       </div>
     </section>
 
@@ -68,25 +44,15 @@
     <section class="about" id="about">
       <h2 class="section-label">About</h2>
       <div class="about-body">
-        <p class="about-lead">Soy Pablo Martín, diseñador visual y de marca. Llevo año y medio creando identidades, carteles, portadas, packaging y merchandising para marcas, proyectos culturales y negocios locales.</p>
+        <p class="about-lead" id="aboutLead"></p>
         <div class="about-cols">
           <div>
-            <h3>Qué hago</h3>
-            <ul>
-              <li>Identidad de marca y naming</li>
-              <li>Carteles y cartelería</li>
-              <li>Portadas y editorial</li>
-              <li>Packaging y merchandising</li>
-              <li>Dirección de arte</li>
-            </ul>
+            <h3 id="aboutServicesTitle"></h3>
+            <ul id="aboutServices"></ul>
           </div>
           <div>
-            <h3>Clientes</h3>
-            <ul>
-              <li>Lavara Olivos</li>
-              <li>La Despensa de Victoria</li>
-              <li>Virginia de Luna</li>
-            </ul>
+            <h3 id="aboutClientsTitle"></h3>
+            <ul id="aboutClients"></ul>
           </div>
         </div>
       </div>
@@ -97,17 +63,12 @@
   <!-- PIE / CONTACTO -->
   <footer class="site-footer" id="contact">
     <div class="footer-mail">
-      <!-- TODO: confirmar email -->
-      <a href="mailto:hola@pablomartin.design" class="mail-link" id="mailLink">hola@pablomartin.design</a>
+      <a href="#" class="mail-link" id="mailLink"></a>
       <button type="button" class="copy-btn" id="copyEmailBtn">Copiar</button>
     </div>
-    <a href="mailto:hola@pablomartin.design" class="footer-cta"><span class="dot" aria-hidden="true"></span>Háblame de tu proyecto</a>
-    <ul class="footer-links">
-      <!-- TODO: poner enlaces reales -->
-      <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
-      <li><a href="https://behance.net" target="_blank" rel="noopener">Behance</a></li>
-    </ul>
-    <p class="footer-copy">©2026</p>
+    <a href="#" class="footer-cta" id="footerCta"><span class="dot" aria-hidden="true"></span><span id="footerCtaText"></span></a>
+    <ul class="footer-links" id="footerLinks"></ul>
+    <p class="footer-copy" id="footerCopy"></p>
   </footer>
 
   <!-- VISTA DE PROYECTO -->
@@ -129,8 +90,8 @@
   </div>
 
   <!-- Botón fijo en móvil: aparece al bajar 1/4 de la página -->
-  <a href="mailto:hola@pablomartin.design" class="sticky-cta" id="stickyCta" aria-hidden="true" tabindex="-1">
-    <span class="dot" aria-hidden="true"></span>Háblame de tu proyecto
+  <a href="#" class="sticky-cta" id="stickyCta" aria-hidden="true" tabindex="-1">
+    <span class="dot" aria-hidden="true"></span><span id="stickyCtaText"></span>
   </a>
 
   <div class="toast" id="toast" role="status">Email copiado</div>

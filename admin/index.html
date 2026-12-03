@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CMS — Pablo Martín</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- CONECTAR -->
+  <section class="login" id="login" hidden>
+    <div class="login-box">
+      <h1>CMS · Pablo Martín</h1>
+      <p class="muted">Para guardar cambios en la web, el panel necesita una clave de GitHub (token) con permiso solo sobre este repositorio. Se guarda en este navegador.</p>
+      <label>Clave de GitHub (token)
+        <input type="password" id="tokenInput" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+      </label>
+      <details>
+        <summary>Repositorio</summary>
+        <label>Repositorio <input type="text" id="repoInput" spellcheck="false"></label>
+        <label>Rama <input type="text" id="branchInput" spellcheck="false"></label>
+      </details>
+      <button type="button" class="btn btn-dark" id="connectBtn">Entrar</button>
+      <p class="error" id="loginError" role="alert"></p>
+      <details class="help">
+        <summary>Cómo crear la clave</summary>
+        <ol>
+          <li>En GitHub: <em>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</em>.</li>
+          <li><strong>Repository access:</strong> <em>Only select repositories</em> → este repositorio.</li>
+          <li><strong>Permissions → Repository permissions → Contents:</strong> <em>Read and write</em>. Nada más.</li>
+          <li>Elige una caducidad, genera la clave, cópiala y pégala aquí.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <!-- PANEL -->
+  <div class="app" id="app" hidden>
+    <header class="topbar">
+      <strong>CMS · Pablo Martín</strong>
+      <span class="status" id="status" role="status"></span>
+      <div class="topbar-actions">
+        <a class="btn" href="../" target="_blank" rel="noopener">Ver web</a>
+        <button type="button" class="btn" id="previewBtn">Vista previa</button>
+        <button type="button" class="btn btn-dark" id="publishBtn" disabled>Publicar</button>
+        <button type="button" class="btn btn-ghost" id="logoutBtn" title="Olvidar la clave en este navegador">Salir</button>
+      </div>
+    </header>
+
+    <nav class="sidebar" aria-label="Secciones">
+      <button type="button" class="nav-item" data-view="site">Textos de la web</button>
+      <p class="nav-label">Proyectos <span class="muted">(orden de la home)</span></p>
+      <ul class="nav-projects" id="navProjects"></ul>
+      <button type="button" class="btn btn-small" id="addProjectBtn">+ Nuevo proyecto</button>
+    </nav>
+
+    <main class="editor" id="editor"></main>
+  </div>
+
+  <!-- VISTA PREVIA -->
+  <div class="preview" id="preview" hidden>
+    <div class="preview-bar">
+      <strong>Vista previa</strong>
+      <span class="muted">sin publicar</span>
+      <div class="preview-modes">
+        <button type="button" class="btn btn-small is-on" data-mode="desktop">Ordenador</button>
+        <button type="button" class="btn btn-small" data-mode="mobile">Móvil</button>
+      </div>
+      <button type="button" class="btn btn-small" id="previewClose">Cerrar</button>
+    </div>
+    <div class="preview-stage"><iframe id="previewFrame" title="Vista previa de la web"></iframe></div>
+  </div>
+
+  <input type="file" id="filePicker" accept="image/jpeg,image/png,image/webp,video/mp4" multiple hidden>
+
+  <script src="admin.js"></script>
+</body>
+</html>

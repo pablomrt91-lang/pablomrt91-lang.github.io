@@ -1,0 +1,97 @@
+{
+  "site": {
+    "role": "Visual & Brand Designer",
+    "intro": "Diseño identidades de marca con carácter propio.",
+    "aboutLead": "Soy Pablo Martín, diseñador visual y de marca. Llevo año y medio creando identidades, carteles, portadas, packaging y merchandising para marcas, proyectos culturales y negocios locales.",
+    "aboutServicesTitle": "Qué hago",
+    "aboutServices": [
+      "Identidad de marca y naming",
+      "Carteles y cartelería",
+      "Portadas y editorial",
+      "Packaging y merchandising",
+      "Dirección de arte"
+    ],
+    "aboutClientsTitle": "Clientes",
+    "aboutClients": [
+      "Lavara Olivos",
+      "La Despensa de Victoria",
+      "Virginia de Luna"
+    ],
+    "email": "hola@pablomartin.design",
+    "cta": "Háblame de tu proyecto",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://instagram.com"
+      },
+      {
+        "label": "Behance",
+        "url": "https://behance.net"
+      }
+    ],
+    "copyright": "©2026"
+  },
+  "projects": [
+    {
+      "id": "p1",
+      "title": "Lavara",
+      "tags": "Branding, Packaging",
+      "cover": "images/lavara-botella.jpg",
+      "coverAlt": "Botella de aceite Lavara, aceite de oliva virgen extra D.O.P. Priego de Córdoba",
+      "subtitle": "Aceite de oliva virgen extra de alta montaña, D.O.P. Priego de Córdoba",
+      "category": "Branding, Packaging",
+      "client": "Lavara Olivos",
+      "year": "2025",
+      "desc": "Identidad de marca, envase y etiquetado para un aceite de oliva virgen extra de alta montaña acogido a la Denominación de Origen Protegida Priego de Córdoba. Un estilo contemporáneo con raíz artesanal.",
+      "media": [
+        "flip:~images/lavara/lavara.svg|images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg",
+        "images/lavara-botella-giro.mp4",
+        "images/lavara-lujo.jpg",
+        "row:images/lavara-campo.webp|images/lavara-olivo.webp",
+        "images/lavara-etiqueta.jpg"
+      ],
+      "cardSkip": [
+        "images/lavara-etiqueta.jpg"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Botón Rojo",
+      "tags": "Cartel de cine",
+      "cover": "images/boton-rojo-cine-1.webp",
+      "coverAlt": "Cartel de Botón Rojo expuesto en la fachada de un cine",
+      "subtitle": "Cartel oficial del cortometraje",
+      "category": "Cartel de cine",
+      "client": "Virginia de Luna",
+      "year": "2025",
+      "desc": "Cartel oficial del cortometraje \"Botón Rojo\", escrito y dirigido por Virginia de Luna. Composición tipográfica expresiva y dirección de arte con un contraste cinematográfico de aire vintage.",
+      "media": [
+        "images/boton-rojo-cine-1.webp",
+        "images/boton-rojo-cine-2.webp",
+        "images/boton-rojo.png"
+      ],
+      "cardSkip": []
+    },
+    {
+      "id": "p3",
+      "title": "La Despensa de Victoria",
+      "tags": "Branding, Identidad",
+      "cover": "images/la-despensa.jpg",
+      "coverAlt": "Vaso de café con el logo de La Despensa de Victoria",
+      "subtitle": "Colmado y tardeo en el centro de Málaga",
+      "category": "Branding, Identidad",
+      "client": "La Despensa de Victoria",
+      "year": "2025",
+      "desc": "Identidad de marca para un colmado pensado para disfrutar del producto local y el tardeo en pleno centro de Málaga. Un concepto visual cálido y auténtico.",
+      "media": [
+        "images/la-despensa-video.mp4",
+        "images/la-despensa.jpg",
+        "images/la-despensa-fachada.jpg",
+        "row:images/la-despensa-cartel.jpg|images/la-despensa-entrada.jpg",
+        "images/la-despensa-cafe.jpg",
+        "images/la-despensa-packaging.jpg"
+      ],
+      "cardSkip": []
+    }
+  ]
+}

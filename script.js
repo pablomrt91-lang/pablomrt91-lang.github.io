@@ -1,53 +1,27 @@
 /**
  * PABLO MARTÍN — PORTFOLIO
- * Para añadir un proyecto: añade una entrada aquí y un <a class="project" data-id="..."> en index.html.
+ * Los textos y los proyectos están en content.json y se editan desde /admin.
+ * Aquí solo queda cómo se pinta todo (y los efectos especiales: giro de logos, trazo dibujado...).
+ *
+ * Fotos de un proyecto ("media" en content.json), una por elemento:
+ *   'images/foto.jpg'        automático: dos verticales seguidas van en pareja; las horizontales, a todo el ancho
+ *   'full:images/foto.jpg'   siempre sola, a todo el ancho
+ *   'row:a.jpg|b.jpg'        varias en una fila, a la misma altura (cada una con su proporción)
+ *   'images/video.mp4'       vídeo en bucle
+ *   'flip:...'               animación de logos girando (ver buildFlip)
  */
 
-const PROJECTS = {
-  p1: {
-    title: 'Lavara',
-    subtitle: 'Aceite de oliva virgen extra de alta montaña, D.O.P. Priego de Córdoba',
-    category: 'Branding, Packaging',
-    client: 'Lavara Olivos',
-    year: '2025',
-    // 'flip:' = animación de logos que giran sobre su eje (cada giro descubre el siguiente).
-    // Un logo con '~' delante no gira: aparece y desaparece con un fundido.
-    images: ['flip:~images/lavara/lavara.svg|images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg', 'images/lavara-botella-giro.mp4', 'images/lavara-lujo.jpg', 'row:images/lavara-campo.webp|images/lavara-olivo.webp', 'images/lavara-etiqueta.jpg'],
-    desc: 'Identidad de marca, envase y etiquetado para un aceite de oliva virgen extra de alta montaña acogido a la Denominación de Origen Protegida Priego de Córdoba. Un estilo contemporáneo con raíz artesanal.'
-  },
-  p2: {
-    title: 'Botón Rojo',
-    subtitle: 'Cartel oficial del cortometraje',
-    category: 'Cartel de cine',
-    client: 'Virginia de Luna',
-    year: '2025',
-    images: ['images/boton-rojo-cine-1.webp', 'images/boton-rojo-cine-2.webp', 'images/boton-rojo.png'],
-    desc: 'Cartel oficial del cortometraje "Botón Rojo", escrito y dirigido por Virginia de Luna. Composición tipográfica expresiva y dirección de arte con un contraste cinematográfico de aire vintage.'
-  },
-  p3: {
-    title: 'La Despensa de Victoria',
-    subtitle: 'Colmado y tardeo en el centro de Málaga',
-    category: 'Branding, Identidad',
-    client: 'La Despensa de Victoria',
-    year: '2025',
-    // Los .mp4 se muestran como vídeo dentro del proyecto (no entran en el cambio de fotos de la home)
-    images: ['images/la-despensa-video.mp4', 'images/la-despensa.jpg', 'images/la-despensa-fachada.jpg', 'row:images/la-despensa-cartel.jpg|images/la-despensa-entrada.jpg', 'images/la-despensa-cafe.jpg', 'images/la-despensa-packaging.jpg'],
-    desc: 'Identidad de marca para un colmado pensado para disfrutar del producto local y el tardeo en pleno centro de Málaga. Un concepto visual cálido y auténtico.'
-  }
-};
-
-const EMAIL = 'hola@pablomartin.design';
+let PROJECTS = {};
+let EMAIL = '';
+// En la vista previa del admin, las fotos aún sin publicar llegan como blob: (ruta → url temporal)
+let PREVIEW_MAP = {};
+const R = (src) => PREVIEW_MAP[src] || src;
 
 const isVideo = (src) => /\.mp4$/i.test(src);
 const isFlip = (src) => src.startsWith('flip:');
+const isFull = (src) => src.startsWith('full:');
 // 'row:a|b' = varias fotos en una misma fila, a la misma altura (cada una con su proporción)
 const isRow = (src) => src.startsWith('row:');
-// Punto de anclaje del recorte cuando la foto va en pareja (por defecto, el centro)
-const IMG_POS = {};
-// Proporción de la pareja en escritorio (por defecto 4/5): el cartel con su lámpara necesita más alto
-const IMG_RATIO = {};
-// 'plain:' = diseño plano: sobre blanco y sin recortar, como la animación del logo
-const isPlain = (src) => src.startsWith('plain:');
 
 // Logos que giran sobre su eje vertical: al quedar de canto (90°) se cambia al siguiente.
 const FLIP_HOLD = 1200;   // tiempo que se ve cada logo (ms)
@@ -62,7 +36,7 @@ function stopFlips() {
 
 function buildFlip(fig, src, title) {
   const logos = src.slice(5).split('|').map((l) => ({ src: l.replace(/^~/, ''), fade: l.startsWith('~') }));
-  logos.forEach((l) => { new Image().src = l.src; });
+  logos.forEach((l) => { new Image().src = R(l.src); });
   fig.classList.add('is-flip');
   const img = document.createElement('img');
   img.className = 'flip-logo';
@@ -73,7 +47,7 @@ function buildFlip(fig, src, title) {
   let i = 0;
   const later = (fn, ms) => flipTimers.push(setTimeout(fn, ms));
   const show = (l) => {
-    img.src = l.src;
+    img.src = R(l.src);
     img.classList.toggle('is-wordmark', l.fade);
   };
   show(logos[0]);
@@ -111,8 +85,7 @@ function buildFlip(fig, src, title) {
   later(next, FLIP_HOLD);
 }
 
-// Card de inicio: fotos que no salen al pasar por encima, y fotos con un encuadre propio para la card
-const CARD_SKIP = ['images/lavara-etiqueta.jpg'];
+// Card de inicio: fotos con un encuadre propio para la card (las que no salen se marcan en content.json)
 const CARD_ALT = { 'images/lavara-campo.webp': 'images/lavara-campo-card.jpg' };
 // Fotos que solo salen en la card (no dentro del proyecto)
 const CARD_EXTRA = {};
@@ -188,7 +161,8 @@ function pairVerticals(container) {
   const figs = [...container.children];
   figs.forEach((f) => f.classList.remove('is-half'));
   for (let i = 0; i < figs.length - 1; i++) {
-    if (figs[i].dataset.orient === 'v' && figs[i + 1].dataset.orient === 'v') {
+    if (figs[i].dataset.orient === 'v' && figs[i + 1].dataset.orient === 'v'
+      && !figs[i].dataset.solo && !figs[i + 1].dataset.solo) {
       figs[i].classList.add('is-half');
       figs[i + 1].classList.add('is-half');
       i++;
@@ -196,7 +170,83 @@ function pairVerticals(container) {
   }
 }
 
+// ---------- Contenido (content.json) ----------
+function loadContent() {
+  // Vista previa del admin: espera el borrador que le manda la ventana del admin
+  if (new URLSearchParams(location.search).has('preview') && window.parent !== window) {
+    return new Promise((resolve) => {
+      window.addEventListener('message', (e) => {
+        if (e.origin !== location.origin || !e.data || e.data.type !== 'cms-preview') return;
+        PREVIEW_MAP = e.data.files || {};
+        resolve(e.data.content);
+      });
+      window.parent.postMessage({ type: 'cms-ready' }, location.origin);
+    });
+  }
+  return fetch('content.json', { cache: 'no-cache' }).then((r) => r.json());
+}
+
+function renderSite(c) {
+  const $ = (id) => document.getElementById(id);
+  const site = c.site;
+  EMAIL = site.email;
+  PROJECTS = {};
+  c.projects.forEach((p) => { PROJECTS[p.id] = p; });
+
+  $('siteRole').textContent = site.role;
+  $('introText').textContent = site.intro;
+  $('aboutLead').textContent = site.aboutLead;
+  $('aboutServicesTitle').textContent = site.aboutServicesTitle;
+  $('aboutClientsTitle').textContent = site.aboutClientsTitle;
+  const li = (t) => { const el = document.createElement('li'); el.textContent = t; return el; };
+  $('aboutServices').replaceChildren(...site.aboutServices.map(li));
+  $('aboutClients').replaceChildren(...site.aboutClients.map(li));
+
+  const mail = `mailto:${site.email}`;
+  $('mailLink').textContent = site.email;
+  $('mailLink').href = mail;
+  $('footerCta').href = mail;
+  $('stickyCta').href = mail;
+  $('footerCtaText').textContent = site.cta;
+  $('stickyCtaText').textContent = site.cta;
+  $('footerLinks').replaceChildren(...site.links.map((l) => {
+    const item = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = l.label;
+    item.appendChild(a);
+    return item;
+  }));
+  $('footerCopy').textContent = site.copyright;
+
+  $('projectsGrid').replaceChildren(...c.projects.map((p) => {
+    const a = document.createElement('a');
+    a.href = '#';
+    a.className = 'project';
+    a.dataset.id = p.id;
+    const m = document.createElement('div');
+    m.className = 'project-media';
+    const img = document.createElement('img');
+    img.src = R(p.cover);
+    img.alt = p.coverAlt || p.title;
+    img.loading = 'lazy';
+    m.appendChild(img);
+    const h = document.createElement('h2');
+    h.className = 'project-title';
+    h.textContent = p.title;
+    const t = document.createElement('p');
+    t.className = 'project-tags';
+    t.textContent = p.tags;
+    a.append(m, h, t);
+    return a;
+  }));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  loadContent().then((c) => { renderSite(c); initSite(); })
+    .catch((err) => console.error('No se pudo cargar content.json', err));
+});
+
+function initSite() {
   const view = document.getElementById('projectView');
   const $ = (id) => document.getElementById(id);
   let lastTrigger = null;
@@ -214,7 +264,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const media = $('pvMedia');
     stopFlips();
     stopDraws();
-    media.replaceChildren(...p.images.map((src, i) => {
+    media.replaceChildren(...p.media.map((src, i) => {
       const fig = document.createElement('figure');
       if (isFlip(src)) {
         buildFlip(fig, src, p.title);
@@ -227,25 +277,14 @@ document.addEventListener('DOMContentLoaded', () => {
           img.addEventListener('load', () => {
             img.style.flex = `${img.naturalWidth / img.naturalHeight} 1 0`;
           });
-          img.src = s;
+          img.src = R(s);
           fig.appendChild(img);
         });
-      } else if (isPlain(src)) {
-        fig.classList.add('is-plain');
-        const img = document.createElement('img');
-        img.alt = `${p.title}, diseño`;
-        // vertical: se empareja con la foto siguiente (su mockup), a su izquierda
-        img.addEventListener('load', () => {
-          fig.dataset.orient = img.naturalHeight > img.naturalWidth ? 'v' : 'h';
-          pairVerticals(media);
-        });
-        img.src = src.slice(6);
-        fig.appendChild(img);
       } else if (isVideo(src)) {
         fig.classList.add('is-video');
         const video = document.createElement('video');
-        video.src = src;
-        video.poster = src.replace(/\.mp4$/, '-poster.jpg');
+        video.src = R(src);
+        if (!PREVIEW_MAP[src]) video.poster = src.replace(/\.mp4$/, '-poster.jpg');
         video.muted = true;
         video.loop = true;
         video.autoplay = true;
@@ -262,6 +301,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         fig.appendChild(video);
         video.play().catch(() => {});
+      } else if (isFull(src)) {
+        // Sola a todo el ancho (no se empareja aunque sea vertical)
+        const img = document.createElement('img');
+        img.alt = `${p.title}, imagen ${i + 1}`;
+        img.addEventListener('load', () => {
+          fig.dataset.orient = img.naturalHeight > img.naturalWidth ? 'v' : 'h';
+          fig.dataset.solo = '1';
+          pairVerticals(media);
+        });
+        img.src = R(src.slice(5));
+        fig.appendChild(img);
       } else {
         const img = document.createElement('img');
         img.alt = `${p.title}, imagen ${i + 1}`;
@@ -270,9 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
           pairVerticals(media);
         });
         if (DRAWN[src]) buildDrawn(fig, img, DRAWN[src]);
-        else { img.src = src; fig.appendChild(img); }
-        if (IMG_POS[src]) img.style.objectPosition = IMG_POS[src];
-        if (IMG_RATIO[src]) img.style.setProperty('--ar', IMG_RATIO[src]);
+        else { img.src = R(src); fig.appendChild(img); }
       }
       return fig;
     }));
@@ -317,9 +365,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!p || !img || reduceMotion) return;
 
     const cover = img.getAttribute('src');
-    const frames = [cover, ...p.images.flatMap((src) => (isRow(src) ? src.slice(4).split('|') : [src]))
-      .filter((src) => src !== cover && !isVideo(src) && !isFlip(src) && !isPlain(src) && !CARD_SKIP.includes(src))
-      .map((src) => CARD_ALT[src] || src), ...(CARD_EXTRA[el.dataset.id] || [])];
+    const skip = p.cardSkip || [];
+    const frames = [cover, ...p.media.flatMap((src) => (isRow(src) ? src.slice(4).split('|') : [src]))
+      .map((src) => src.replace(/^full:/, ''))
+      .filter((src) => src !== p.cover && !isVideo(src) && !isFlip(src) && !skip.includes(src))
+      .map((src) => R(CARD_ALT[src] || src)), ...(CARD_EXTRA[el.dataset.id] || [])];
     if (frames.length < 2) return;
 
     let timer = null;
@@ -451,4 +501,4 @@ document.addEventListener('DOMContentLoaded', () => {
     sel.addRange(range);
     show('Selecciona y copia el email');
   }
-});
+}

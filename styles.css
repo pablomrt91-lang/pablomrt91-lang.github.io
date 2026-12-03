@@ -349,13 +349,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   object-fit: contain;
 }
 
-/* Diseño plano (cartel de La Despensa): sobre blanco y entero, como la animación del logo */
-.pv-media figure.is-plain { background: var(--bg); padding-block: clamp(24px, 4vw, 56px); }
-.pv-media figure.is-plain img { width: auto; max-width: 100%; height: min(80vh, 760px); max-height: none; object-fit: contain; }
-/* Emparejado con su mockup: misma caja 4/5 que la foto de al lado, diseño entero dentro */
-.pv-media figure.is-plain.is-half { aspect-ratio: 4 / 5; padding: 0; align-items: center; }
-.pv-media figure.is-plain.is-half img { aspect-ratio: auto; height: 90%; width: auto; object-fit: contain; }
-
 /* Fila de fotos a la misma altura (cada una con su proporción) */
 .pv-media figure.is-row { background: none; gap: var(--gap); align-items: flex-start; }
 .pv-media figure.is-row img { min-width: 0; width: 0; height: auto; max-height: none; }
@@ -372,7 +365,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pv-media figure.is-video.is-tall.is-half video { aspect-ratio: 4 / 5; height: auto; max-height: none; object-fit: cover; }
 
 .pv-media figure.is-half img {
-  aspect-ratio: var(--ar, 4 / 5);
+  aspect-ratio: 4 / 5;
   height: auto;
   max-height: none;
   object-fit: cover;
@@ -456,7 +449,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .pv-media { grid-template-columns: 1fr; padding: 0 max(var(--gutter), env(safe-area-inset-right, 0px)) 40px max(var(--gutter), env(safe-area-inset-left, 0px)); }
   .pv-media figure.is-half { grid-column: 1 / -1; }
   .pv-media figure.is-video video { width: 100%; }
-  .pv-media figure.is-plain img { width: 78%; height: auto; }
   .pv-media figure.is-half img { aspect-ratio: auto; object-fit: contain; max-height: 88vh; }
 }
 
