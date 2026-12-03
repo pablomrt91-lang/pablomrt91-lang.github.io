@@ -12,7 +12,7 @@ const PROJECTS = {
     year: '2025',
     // 'flip:' = animación de logos que giran sobre su eje (cada giro descubre el siguiente).
     // Un logo con '~' delante no gira: aparece y desaparece con un fundido.
-    images: ['flip:~images/lavara/lavara.svg|images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg', 'images/lavara-botella-giro.mp4', 'images/lavara-lujo.jpg', 'row:images/lavara-campo.webp|images/lavara-olivo.webp', 'images/lavara-botella.jpg', 'images/lavara-etiqueta.jpg'],
+    images: ['flip:~images/lavara/lavara.svg|images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg', 'images/lavara-botella-giro.mp4', 'images/lavara-lujo.jpg', 'row:images/lavara-campo.webp|images/lavara-olivo.webp', 'images/lavara-etiqueta.jpg'],
     desc: 'Identidad de marca, envase y etiquetado para un aceite de oliva virgen extra de alta montaña acogido a la Denominación de Origen Protegida Priego de Córdoba. Un estilo contemporáneo con raíz artesanal.'
   },
   p2: {
@@ -108,6 +108,8 @@ function buildFlip(fig, src, title) {
 // Card de inicio: fotos que no salen al pasar por encima, y fotos con un encuadre propio para la card
 const CARD_SKIP = ['images/lavara-etiqueta.jpg'];
 const CARD_ALT = { 'images/lavara-campo.webp': 'images/lavara-campo-card.jpg' };
+// Fotos que solo salen en la card (no dentro del proyecto)
+const CARD_EXTRA = { p1: ['images/lavara-botella.jpg'] };
 
 // Imágenes con un trazo a mano que se dibuja al verlas: se enseña la foto sin el trazo
 // y encima el trazo (PNG transparente) se va descubriendo siguiendo el recorrido 'd'.
@@ -298,7 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cover = img.getAttribute('src');
     const frames = [cover, ...p.images.flatMap((src) => (isRow(src) ? src.slice(4).split('|') : [src]))
       .filter((src) => src !== cover && !isVideo(src) && !isFlip(src) && !CARD_SKIP.includes(src))
-      .map((src) => CARD_ALT[src] || src)];
+      .map((src) => CARD_ALT[src] || src), ...(CARD_EXTRA[el.dataset.id] || [])];
     if (frames.length < 2) return;
 
     let timer = null;
