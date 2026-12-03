@@ -12,7 +12,7 @@ const PROJECTS = {
     year: '2025',
     // 'flip:' = animación de logos que giran sobre su eje (cada giro descubre el siguiente).
     // Un logo con '~' delante no gira: aparece y desaparece con un fundido.
-    images: ['flip:~images/lavara/lavara.svg|images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg', 'images/lavara.png', 'images/lavara-lujo.jpg', 'images/lavara-campo.webp', 'images/lavara-olivo.webp', 'images/lavara-etiqueta.jpg'],
+    images: ['flip:~images/lavara/lavara.svg|images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg', 'images/lavara.png', 'images/lavara-lujo.jpg', 'row:images/lavara-campo.webp|images/lavara-olivo.webp', 'images/lavara-etiqueta.jpg'],
     desc: 'Identidad de marca, envase y etiquetado para un aceite de oliva virgen extra de alta montaña acogido a la Denominación de Origen Protegida Priego de Córdoba. Un estilo contemporáneo con raíz artesanal.'
   },
   p2: {
@@ -40,6 +40,8 @@ const EMAIL = 'hola@pablomartin.design';
 
 const isVideo = (src) => /\.mp4$/i.test(src);
 const isFlip = (src) => src.startsWith('flip:');
+// 'row:a|b' = varias fotos en una misma fila, a la misma altura (cada una con su proporción)
+const isRow = (src) => src.startsWith('row:');
 
 // Logos que giran sobre su eje vertical: al quedar de canto (90°) se cambia al siguiente.
 const FLIP_HOLD = 1600;   // tiempo que se ve cada logo (ms)
@@ -204,6 +206,18 @@ document.addEventListener('DOMContentLoaded', () => {
       const fig = document.createElement('figure');
       if (isFlip(src)) {
         buildFlip(fig, src, p.title);
+      } else if (isRow(src)) {
+        fig.classList.add('is-row');
+        src.slice(4).split('|').forEach((s, k) => {
+          const img = document.createElement('img');
+          img.alt = `${p.title}, imagen ${i + 1}.${k + 1}`;
+          img.style.flex = '1 1 0';
+          img.addEventListener('load', () => {
+            img.style.flex = `${img.naturalWidth / img.naturalHeight} 1 0`;
+          });
+          img.src = s;
+          fig.appendChild(img);
+        });
       } else if (isVideo(src)) {
         fig.classList.add('is-video');
         const video = document.createElement('video');
@@ -270,7 +284,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!p || !img || reduceMotion) return;
 
     const cover = img.getAttribute('src');
-    const frames = [cover, ...p.images.filter((src) => src !== cover && !isVideo(src) && !isFlip(src))];
+    const frames = [cover, ...p.images.flatMap((src) => (isRow(src) ? src.slice(4).split('|') : [src]))
+      .filter((src) => src !== cover && !isVideo(src) && !isFlip(src))];
     if (frames.length < 2) return;
 
     let timer = null;
