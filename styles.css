@@ -235,8 +235,24 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .copy-btn { color: var(--muted); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
 .copy-btn:hover { color: var(--ink); }
 
-.footer-status { display: flex; align-items: center; gap: 8px; }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.footer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  justify-self: start;
+  align-self: center;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--bg);
+  transition: opacity .2s ease;
+}
+.footer-cta:hover { opacity: 0.85; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); animation: dot-blink 1.4s ease-in-out infinite; }
+@keyframes dot-blink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(47, 160, 90, .55); }
+  50% { opacity: .35; box-shadow: 0 0 0 4px rgba(47, 160, 90, 0); }
+}
 
 .footer-links { display: flex; gap: 32px; }
 .footer-links a:hover { color: var(--muted); }
@@ -442,4 +458,5 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  .dot { animation: none; }
 }
