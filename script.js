@@ -288,11 +288,11 @@ function initPhoto({ drop = true } = {}) {
   };
   const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
 
-  // Posición inicial: bajo el final del titular
+  // Posición inicial: a la derecha del titular para no tapar el texto (si no cabe, pegada al borde derecho)
   measure();
   const h1 = document.getElementById('introText');
   const hr = h1.getBoundingClientRect(), br = box.getBoundingClientRect();
-  x = Math.max(0, Math.min(maxX, hr.right - br.left - size * 0.75));
+  x = Math.max(0, Math.min(maxX, hr.right - br.left + 32));
   if (drop) { y = minY; a = -12; va = 30; } else { y = floor; }
   draw();
   img.classList.add('is-ready');

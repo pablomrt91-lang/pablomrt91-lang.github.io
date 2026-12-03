@@ -119,11 +119,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   text-wrap: balance;
 }
 
-/* Foto que cae con gravedad hasta las fotos de los proyectos; se puede arrastrar y lanzar */
+/* Foto por delante del titular: cae con gravedad hasta las fotos de los proyectos; se puede arrastrar y lanzar */
 .intro { position: relative; }
 .intro-text { position: relative; z-index: 1; pointer-events: none; }
 .intro-photo {
-  position: absolute; left: 0; top: 0; z-index: 0;
+  position: absolute; left: 0; top: 0; z-index: 2;   /* por delante del titular */
   width: clamp(130px, 15vw, 230px); height: auto; aspect-ratio: 1;
   object-fit: cover;
   touch-action: none;
@@ -132,6 +132,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   visibility: hidden;   /* se muestra cuando el script la coloca */
 }
 .intro-photo.is-ready { visibility: visible; }
+/* Móvil: no cabe al lado del titular, así que se le deja hueco debajo para que no tape el texto */
+@media (max-width: 700px) {
+  .intro { padding-bottom: 150px; }
+  .intro-photo { width: 120px; }
+}
 .intro-photo.is-dragging { z-index: 60; box-shadow: 0 18px 40px rgba(0, 0, 0, .18); }
 
 /* ---------- Rejilla de trabajos ---------- */
