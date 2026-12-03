@@ -88,7 +88,7 @@ function buildFlip(fig, src, title) {
 // Card de inicio: fotos con un encuadre propio para la card (las que no salen se marcan en content.json)
 const CARD_ALT = { 'images/lavara-campo.webp': 'images/lavara-campo-card.jpg' };
 // Fotos que solo salen en la card (no dentro del proyecto)
-const CARD_EXTRA = {};
+const CARD_EXTRA = { p1: ['images/lavara-botella.jpg'] };
 
 // Imágenes con un trazo a mano que se dibuja al verlas: se enseña la foto sin el trazo
 // y encima el trazo (PNG transparente) se va descubriendo siguiendo el recorrido 'd'.
