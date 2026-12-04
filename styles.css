@@ -393,7 +393,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Construcción del logotipo (capas que entran con un barrido inclinado) */
 .pv-media figure.is-build { background: var(--bg); }
-.build-stage { position: relative; width: 100%; }
+.build-stage { position: relative; width: 70%; margin-inline: auto; }
+@media (max-width: 760px) { .build-stage { width: 100%; } }
 .build-sizer { display: block; width: 100%; height: auto; max-height: none; visibility: hidden; }
 .build-layer {
   position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain;
@@ -406,6 +407,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .build-layer.is-gone { opacity: 0; }
 .build-layer.no-anim { transition: none; }
 @media (prefers-reduced-motion: reduce) { .build-layer { transition: none; } }
+
+/* Animaciones dibujadas en SVG */
+.pv-media figure.is-anim { background: var(--bg); padding-block: clamp(16px, 3vw, 40px); }
+.anim-svg { display: block; width: min(70%, 560px); height: auto; margin-inline: auto; overflow: hidden; }
+@media (max-width: 760px) { .anim-svg { width: 100%; } }
 
 /* Fila de fotos a la misma altura (cada una con su proporción) */
 .pv-media figure.is-row { background: none; gap: var(--gap); align-items: flex-start; }

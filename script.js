@@ -9,6 +9,7 @@
  *   'row:a.jpg|b.jpg'        varias en una fila, a la misma altura (cada una con su proporción)
  *   'images/video.mp4'       vídeo en bucle
  *   'flip:...'               animación de logos girando (ver buildFlip)
+ *   'anim:jt-curva'          animación dibujada en SVG (ver ANIMS)
  *   'build:a|b|c...'         construcción de un logo: capas del mismo tamaño que entran con un barrido inclinado (ver buildBuild)
  */
 
@@ -22,6 +23,7 @@ const isVideo = (src) => /\.mp4$/i.test(src);
 const isFlip = (src) => src.startsWith('flip:');
 const isFull = (src) => src.startsWith('full:');
 const isBuild = (src) => src.startsWith('build:');
+const isAnim = (src) => src.startsWith('anim:');
 // 'row:a|b' = varias fotos en una misma fila, a la misma altura (cada una con su proporción)
 const isRow = (src) => src.startsWith('row:');
 
@@ -155,6 +157,107 @@ function buildDrawn(fig, img, cfg) {
   }, { threshold: [0, 0.85] });
   io.observe(wrap);
   drawObservers.push(io);
+}
+
+// ---------- Animaciones dibujadas en SVG ----------
+// 'anim:jt-curva': detalle del remate de la T de Josema Trujillo. Un cursor coge el manejador
+// de la curva y tira de él hacia fuera: la curva se vuelve más cuadrada, como en el logo final.
+const ANIMS = {
+  'jt-curva'(fig) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const BLUE = '#4a7cf7';
+    const S = 0.1875;                 // inclinación de la cursiva (dx por cada px de alto)
+    const A = [358, 235];             // nodo del que sale el manejador
+    const B = [448, 404];             // nodo de abajo
+    const C1 = [449, 318];            // manejador (fijo) del nodo de abajo
+    const H0 = 378, H1 = 479;         // manejador: de curva suave a curva cuadrada (x)
+    const yAt = (x0, y0, y) => x0 - S * (y - y0);   // recta inclinada que pasa por (x0, y0)
+    fig.classList.add('is-anim');
+    fig.dataset.solo = '1';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 110 628 470');
+    svg.setAttribute('class', 'anim-svg');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Josema Trujillo: ajuste de la curva del remate de la T');
+    svg.innerHTML = `
+      <g fill="none" stroke="#141414" stroke-width="1.4" stroke-linejoin="miter">
+        <path d="M0 150 L55 150 L${yAt(55, 150, 600)} 600"/>
+        <path class="c-shape"/>
+      </g>
+      <g class="c-handle" stroke="${BLUE}" stroke-width="1.2">
+        <line class="c-hline" x1="${A[0]}" y1="${A[1]}"/>
+        <circle class="c-hdot" r="5" fill="${BLUE}"/>
+      </g>
+      <g fill="#fff" stroke="${BLUE}" stroke-width="1.4">
+        ${[[55, 150], [28, 294], [97, 150], [530, 150], [484, 404], [448, 404], A, [292, 235]]
+          .map(([x, y]) => `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9"/>`).join('')}
+      </g>
+      <image class="c-cursor" href="images/cursor-pluma@2x.png" width="44" height="44"/>`;
+    fig.appendChild(svg);
+    const shape = svg.querySelector('.c-shape');
+    const hline = svg.querySelector('.c-hline');
+    const hdot = svg.querySelector('.c-hdot');
+    const cursor = svg.querySelector('.c-cursor');
+    const draw = (hx, cx, cy, press) => {
+      shape.setAttribute('d', `M${yAt(97, 150, 600)} 600 L97 150 L530 150 L484 404 L${B[0]} ${B[1]} ` +
+        `C${C1[0]} ${C1[1]} ${hx} ${A[1]} ${A[0]} ${A[1]} L292 235 L${yAt(292, 235, 600)} 600`);
+      hline.setAttribute('x2', hx); hline.setAttribute('y2', A[1]);
+      hdot.setAttribute('cx', hx); hdot.setAttribute('cy', A[1]);
+      hdot.setAttribute('r', press ? 6.5 : 5);
+      // la punta de la pluma (5,4 de 32) cae justo en el punto
+      cursor.setAttribute('x', cx - 44 * 5 / 32); cursor.setAttribute('y', cy - 44 * 4 / 32);
+    };
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const out = (t) => 1 - Math.pow(1 - t, 3);
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const OFF = [640, 600];   // cursor fuera de cuadro
+    // Guion (ms): llega → coge → tira (se pasa un poco y vuelve) → suelta → se va → espera → vuelve a la curva suave
+    const T = [900, 250, 1500, 250, 900, 1800, 900];
+    const total = T.reduce((a, b) => a + b, 0);
+    const frame = (ms) => {
+      let t = ms;
+      if ((t -= 0) < T[0]) { const k = ease(t / T[0]); return draw(H0, lerp(OFF[0], H0, k), lerp(OFF[1], A[1], k), false); }
+      t -= T[0];
+      if (t < T[1]) return draw(H0, H0, A[1], true);
+      t -= T[1];
+      if (t < T[2]) {
+        const k = t / T[2];
+        // tira con un pequeño rebote al final
+        const x = k < 0.75 ? lerp(H0, H1 + 14, ease(k / 0.75)) : lerp(H1 + 14, H1, out((k - 0.75) / 0.25));
+        return draw(x, x, A[1], true);
+      }
+      t -= T[2];
+      if (t < T[3]) return draw(H1, H1, A[1], false);
+      t -= T[3];
+      if (t < T[4]) { const k = ease(t / T[4]); return draw(H1, lerp(H1, OFF[0], k), lerp(A[1], OFF[1], k), false); }
+      t -= T[4];
+      if (t < T[5]) return draw(H1, OFF[0], OFF[1], false);
+      t -= T[5];
+      const k = ease(Math.min(1, t / T[6]));
+      return draw(lerp(H1, H0, k), OFF[0], OFF[1], false);
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(H1, OFF[0], OFF[1], false); return null; }
+    frame(0);
+    let raf = 0, t0 = 0, running = false;
+    const tick = (now) => { frame((now - t0) % total); raf = requestAnimationFrame(tick); };
+    return {
+      start() { if (running) return; running = true; t0 = performance.now(); raf = requestAnimationFrame(tick); },
+      stop() { running = false; cancelAnimationFrame(raf); frame(0); },
+    };
+  },
+};
+
+function buildAnim(fig, src) {
+  const make = ANIMS[src.slice(5)];
+  if (!make) return;
+  const ctl = make(fig);
+  if (!ctl) return;
+  const io = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && e.intersectionRatio >= 0.5) ctl.start();
+    else if (!e.isIntersecting) ctl.stop();
+  }, { threshold: [0, 0.5] });
+  io.observe(fig);
+  buildRuns.push({ stop: () => { io.disconnect(); ctl.stop(); } });
 }
 
 // Construcción de un logotipo: cada capa (PNG/WebP transparente, todas del mismo tamaño) entra
@@ -593,6 +696,8 @@ function initSite() {
         buildFlip(fig, src, p.title);
       } else if (isBuild(src)) {
         buildBuild(fig, src, p.title);
+      } else if (isAnim(src)) {
+        buildAnim(fig, src);
       } else if (isRow(src)) {
         fig.classList.add('is-row');
         src.slice(4).split('|').forEach((s, k) => {
@@ -707,7 +812,7 @@ function initSite() {
     const skip = p.cardSkip || [];
     const frames = [cover, ...p.media.flatMap((src) => (isRow(src) ? src.slice(4).split('|') : [src]))
       .map((src) => src.replace(/^full:/, ''))
-      .filter((src) => src !== p.cover && !isVideo(src) && !isFlip(src) && !isBuild(src) && !skip.includes(src))
+      .filter((src) => src !== p.cover && !isVideo(src) && !isFlip(src) && !isBuild(src) && !isAnim(src) && !skip.includes(src))
       .map((src) => R(CARD_ALT[src] || src)), ...(CARD_EXTRA[el.dataset.id] || [])];
     if (frames.length < 2) return;
 

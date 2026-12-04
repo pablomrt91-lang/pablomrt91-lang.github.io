@@ -44,13 +44,14 @@
   const url = (path) => (pending.get(path) || {}).url || local.get(path) || `../${path}`;
   const slug = (s) => (s || 'proyecto').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'proyecto';
   const isVideo = (s) => /\.mp4$/i.test(s);
-  const kindOf = (s) => (s.startsWith('flip:') ? 'flip' : s.startsWith('build:') ? 'build' : s.startsWith('row:') ? 'row' : s.startsWith('full:') ? 'full' : isVideo(s) ? 'video' : 'image');
+  const kindOf = (s) => (s.startsWith('flip:') ? 'flip' : s.startsWith('build:') ? 'build' : s.startsWith('anim:') ? 'anim' : s.startsWith('row:') ? 'row' : s.startsWith('full:') ? 'full' : isVideo(s) ? 'video' : 'image');
   const pathsOf = (s) => {
     const k = kindOf(s);
     if (k === 'row') return s.slice(4).split('|');
     if (k === 'full') return [s.slice(5)];
     if (k === 'flip') return s.slice(5).split('|').map((x) => x.replace(/^~/, ''));
     if (k === 'build') return s.slice(6).split('|');
+    if (k === 'anim') return [];
     return [s];
   };
   const project = () => content.projects.find((p) => p.id === view);
@@ -439,8 +440,8 @@
         i++;
       } else if (it.k === 'row') {
         out.push(h('div', { class: 's-row' }, ...Array.from({ length: it.n }, (_, k) => h('span', { text: `${i + 1}.${k + 1}` }))));
-      } else if (it.k === 'flip' || it.k === 'build' || it.k === 'video') {
-        out.push(h('div', { class: 's-full s-special', text: `${i + 1} · ${({ flip: 'logos', build: 'construcción', video: 'vídeo' })[it.k]}` }));
+      } else if (it.k === 'flip' || it.k === 'build' || it.k === 'anim' || it.k === 'video') {
+        out.push(h('div', { class: 's-full s-special', text: `${i + 1} · ${({ flip: 'logos', build: 'construcción', anim: 'animación', video: 'vídeo' })[it.k]}` }));
       } else {
         out.push(h('div', { class: "s-full s-h", text: `${i + 1}` }));
       }
@@ -467,7 +468,7 @@
         tag ? h('span', { class: 'tag', text: tag }) : null),
       k === 'row' ? rowCtrl(n) : null);
 
-    const titles = { image: 'Foto', full: 'Foto a todo el ancho', row: `Fila de ${paths.length} fotos`, video: 'Vídeo', flip: 'Animación de logos', build: 'Construcción del logotipo (animación)' };
+    const titles = { image: 'Foto', full: 'Foto a todo el ancho', row: `Fila de ${paths.length} fotos`, video: 'Vídeo', flip: 'Animación de logos', build: 'Construcción del logotipo (animación)', anim: 'Animación de la curva' };
     const opts = h('div', { class: 'block-opts' });
 
     if (k === 'image' || k === 'full') {
@@ -479,7 +480,7 @@
       sel.onchange = () => { media[i] = sel.value === 'full' ? `full:${path}` : path; redraw(); };
       opts.append(sel);
     }
-    if (k !== 'video' && k !== 'flip' && k !== 'build') {
+    if (k !== 'video' && k !== 'flip' && k !== 'build' && k !== 'anim') {
       paths.forEach((path, n) => {
         const cb = h('input', { type: 'checkbox' });
         cb.checked = !skip.includes(path);
@@ -492,7 +493,7 @@
         opts.append(h('label', { class: 'check' }, cb, paths.length > 1 ? `Sale en la card (${n + 1})` : 'Sale al pasar el ratón por la card'));
       });
     }
-    if (k === 'flip' || k === 'build') opts.append(h('span', { class: 'muted', text: 'Efecto especial: se puede mover o quitar, pero no editar aquí.' }));
+    if (k === 'flip' || k === 'build' || k === 'anim') opts.append(h('span', { class: 'muted', text: 'Efecto especial: se puede mover o quitar, pero no editar aquí.' }));
 
     const canJoin = (k === 'image' || k === 'full' || k === 'row') && media[i + 1] && ['image', 'full', 'row'].includes(kindOf(media[i + 1]));
     const ctrl = h('div', { class: 'block-ctrl' },
@@ -520,7 +521,7 @@
     const handle = h('span', { class: 'drag-handle', title: 'Arrastra el bloque para cambiar el orden', 'aria-hidden': 'true', text: '⠿' });
     const el = h('div', { class: `block ${isNew ? 'is-new' : ''}` },
       handle,
-      h('div', { class: 'thumbs' }, k === 'flip' ? thumb(paths[0], 'logos') : k === 'build' ? thumb(paths[paths.length - 1], 'construcción') : paths.map((x, n) => thumb(x, isVideo(x) ? 'vídeo' : null, n))),
+      h('div', { class: 'thumbs' }, k === 'flip' ? thumb(paths[0], 'logos') : k === 'build' ? thumb(paths[paths.length - 1], 'construcción') : k === 'anim' ? h('div', { class: 'thumb' }, h('span', { class: 'tag', text: 'animación' })) : paths.map((x, n) => thumb(x, isVideo(x) ? 'vídeo' : null, n))),
       h('div', { class: 'block-info' },
         h('span', { class: 'block-title', text: `${i + 1}. ${titles[k]}${isNew ? ' · nueva' : ''}` }),
         h('span', { class: 'block-file', text: paths.join(' · ') }),
@@ -583,7 +584,7 @@
         h('img', { src: url(path), alt: '' }));
       return b;
     };
-    const imgs = [...new Set([p.cover, ...p.media.filter((s) => !['flip', 'build', 'video'].includes(kindOf(s))).flatMap(pathsOf)].filter(Boolean))];
+    const imgs = [...new Set([p.cover, ...p.media.filter((s) => !['flip', 'build', 'anim', 'video'].includes(kindOf(s))).flatMap(pathsOf)].filter(Boolean))];
 
     const drop = h('div', { class: 'dropzone', tabindex: '0', role: 'button', text: 'Arrastra aquí fotos o vídeos (o haz clic) para añadirlos al final del proyecto' });
     const openPicker = (cover) => {
