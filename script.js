@@ -202,7 +202,8 @@ function renderSite(c) {
   $('aboutServices').replaceChildren(...(site.aboutServices || []).map(li));
   $('aboutClients').replaceChildren(...(site.aboutClients || []).map(li));
   // una columna sin elementos no se muestra; si las dos están vacías, desaparece el bloque entero
-  const sv = !!(site.aboutServices || []).length, cl = !!(site.aboutClients || []).length;
+  const sv = !!(site.aboutServices || []).length && site.aboutServicesShow !== false;
+  const cl = !!(site.aboutClients || []).length && site.aboutClientsShow !== false;
   $('aboutServices').parentElement.hidden = !sv;
   $('aboutClients').parentElement.hidden = !cl;
   document.querySelector('.about-cols').hidden = !sv && !cl;
@@ -223,7 +224,8 @@ function renderSite(c) {
   }));
   $('footerCopy').textContent = site.copyright;
 
-  $('projectsGrid').replaceChildren(...c.projects.map((p) => {
+  // los proyectos marcados como ocultos en el CMS no salen en la web
+  $('projectsGrid').replaceChildren(...c.projects.filter((p) => !p.hidden).map((p) => {
     const a = document.createElement('a');
     a.href = '#';
     a.className = 'project';

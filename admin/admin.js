@@ -246,7 +246,7 @@
     document.querySelectorAll('.sidebar > .nav-item').forEach((b) => b.classList.toggle('is-on', b.dataset.view === view));
     const list = $('navProjects');
     list.replaceChildren(...content.projects.map((p, i) => h('li', {},
-      h('button', { type: 'button', class: `nav-item ${view === p.id ? 'is-on' : ''}`, text: p.title || '(sin título)', onclick: () => { view = p.id; render(); } }),
+      h('button', { type: 'button', class: `nav-item ${view === p.id ? 'is-on' : ''} ${p.hidden ? 'is-hidden' : ''}`, text: (p.title || '(sin título)') + (p.hidden ? ' · oculto' : ''), onclick: () => { view = p.id; render(); } }),
       h('button', { type: 'button', class: 'btn btn-icon', title: 'Subir', 'aria-label': `Subir ${p.title}`, disabled: i === 0, onclick: () => moveProject(i, -1), text: '↑' }),
       h('button', { type: 'button', class: 'btn btn-icon', title: 'Bajar', 'aria-label': `Bajar ${p.title}`, disabled: i === content.projects.length - 1, onclick: () => moveProject(i, 1), text: '↓' }),
     )));
@@ -274,6 +274,18 @@
     return h('label', {}, h('span', {}, label, h('span', { class: 'hint', text: ` · ${hint}` })), ta);
   }
 
+  // Interruptor «se muestra en la web». invert: guarda obj[key] = true cuando está OCULTO
+  function showToggle(label, obj, key, { invert = false, onChange } = {}) {
+    const cb = h('input', { type: 'checkbox' });
+    cb.checked = invert ? !obj[key] : obj[key] !== false;
+    cb.onchange = () => {
+      if (invert) { if (cb.checked) delete obj[key]; else obj[key] = true; } else obj[key] = cb.checked;
+      changed();
+      if (onChange) onChange();
+    };
+    return h('label', { class: 'check show-toggle' }, cb, label);
+  }
+
   function siteEditor() {
     const s = content.site;
     const links = h('div', { class: 'links' });
@@ -294,8 +306,8 @@
       h('div', { class: 'section' }, h('h3', { text: 'About' }),
         field('Presentación', s, 'aboutLead', { area: true }),
         h('div', { class: 'grid2' },
-          h('div', { class: 'section' }, field('Título columna 1', s, 'aboutServicesTitle'), listField('Lista', s, 'aboutServices', 'una por línea · vacía = no se muestra')),
-          h('div', { class: 'section' }, field('Título columna 2', s, 'aboutClientsTitle'), listField('Lista', s, 'aboutClients', 'una por línea · vacía = no se muestra')))),
+          h('div', { class: 'section' }, showToggle('Mostrar esta columna', s, 'aboutServicesShow'), field('Título columna 1', s, 'aboutServicesTitle'), listField('Lista', s, 'aboutServices')),
+          h('div', { class: 'section' }, showToggle('Mostrar esta columna', s, 'aboutClientsShow'), field('Título columna 2', s, 'aboutClientsTitle'), listField('Lista', s, 'aboutClients')))),
       h('div', { class: 'section' }, h('h3', { text: 'Contacto y pie' }),
         h('div', { class: 'grid2' },
           field('Email', s, 'email', { type: 'email' }),
@@ -417,7 +429,7 @@
     drop.ondragleave = () => drop.classList.remove('is-over');
     drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('is-over'); addFiles([...e.dataTransfer.files].filter((f) => /^(image|video)\//.test(f.type))); };
 
-    const onTitle = () => { const b = document.querySelector('.nav-projects .is-on'); if (b) b.textContent = p.title || '(sin título)'; };
+    const onTitle = () => { const b = document.querySelector('.nav-projects .is-on'); if (b) b.textContent = (p.title || '(sin título)') + (p.hidden ? ' · oculto' : ''); };
 
     return h('div', { class: 'section' },
       h('div', { class: 'head-row' },
@@ -430,6 +442,7 @@
             view = 'site'; changed(); render();
           },
         })),
+      showToggle('Mostrar este proyecto en la web', p, 'hidden', { invert: true, onChange: renderNav }),
       h('div', { class: 'section' }, h('h3', { text: 'Card de inicio' }),
         h('div', { class: 'grid2' }, field('Título', p, 'title', { onInput: onTitle }), field('Etiquetas', p, 'tags', { hint: 'debajo del título' })),
         h('label', {}, h('span', { text: 'Portada', class: '' }), h('div', { class: 'cover-pick' }, ...imgs.map(pick),

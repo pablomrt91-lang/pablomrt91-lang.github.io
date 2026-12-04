@@ -152,3 +152,8 @@ textarea { resize: vertical; min-height: 76px; }
   .topbar { flex-wrap: wrap; }
   .link-row { grid-template-columns: 1fr; }
 }
+
+/* Mostrar / ocultar */
+.show-toggle { font-size: 14px; font-weight: 600; padding: 8px 12px; border: 1px solid var(--line); border-radius: 0; width: fit-content; cursor: pointer; }
+.show-toggle input { width: 16px; height: 16px; }
+.nav-item.is-hidden { opacity: .5; }
