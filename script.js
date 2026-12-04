@@ -171,7 +171,7 @@ const ANIMS = {
     const T_NODE = [889, 228], T_H = [905, 988, 1000];      // manejador de la T: suave → cuadrado (y se pasa un poco)
     const J_NODE = [271, 1065], J_H = [205, 148, 138];      // manejador de abajo de la J
     const VIEWS = {
-      all: [83, 111, 1000],     // x, y, lado (encuadre cuadrado)
+      all: [-42, -14, 1250],    // x, y, lado (encuadre cuadrado, con aire alrededor)
       t: [606, 115, 500],
       j: [102, 742, 440],
     };
