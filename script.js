@@ -196,9 +196,6 @@ function renderSite(c) {
   $('siteRole').textContent = site.role;
   $('introText').textContent = site.intro;
   $('aboutLead').textContent = site.aboutLead;
-  $('aboutContactText').textContent = site.aboutContact || '';
-  $('aboutContact').hidden = !site.aboutContact;
-  if (site.email) $('aboutContact').href = `mailto:${site.email}`;   // abre el correo directamente
   $('aboutServicesTitle').textContent = site.aboutServicesTitle;
   $('aboutClientsTitle').textContent = site.aboutClientsTitle;
   const li = (t) => { const el = document.createElement('li'); el.textContent = t; return el; };
@@ -679,13 +676,14 @@ function initSite() {
   // Copiar email
   // Botón fijo en móvil: visible a partir de 1/4 de la página, oculto cuando el pie ya se ve
   const cta = $('stickyCta');
-  const footer = document.querySelector('.site-footer');
+  // se esconde cuando ya se ve el botón de About o el pie (y desde ahí hacia abajo)
+  const inlineCta = $('footerCta');
   let footerVisible = false;
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
-      footerVisible = entry.isIntersecting;
+      footerVisible = entry.isIntersecting || entry.boundingClientRect.top < 0;
       updateCta();
-    }).observe(footer);
+    }).observe(inlineCta);
   }
   function updateCta() {
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;

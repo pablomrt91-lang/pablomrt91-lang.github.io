@@ -293,7 +293,6 @@
         field('Frase de inicio', s, 'intro', { area: true })),
       h('div', { class: 'section' }, h('h3', { text: 'About' }),
         field('Presentación', s, 'aboutLead', { area: true }),
-        field('Frase para contactar (con flecha)', s, 'aboutContact'),
         h('div', { class: 'grid2' },
           h('div', { class: 'section' }, field('Título columna 1', s, 'aboutServicesTitle'), listField('Lista', s, 'aboutServices')),
           h('div', { class: 'section' }, field('Título columna 2', s, 'aboutClientsTitle'), listField('Lista', s, 'aboutClients')))),

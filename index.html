@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=70">
+  <link rel="stylesheet" href="styles.css?v=71">
   <script>
     // Animación de entrada (no se activa si el sistema pide reducir movimiento)
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
@@ -53,7 +53,7 @@
       <h2 class="section-label">About</h2>
       <div class="about-body">
         <p class="about-lead" id="aboutLead"></p>
-        <a href="#contact" class="about-contact" id="aboutContact"><span id="aboutContactText"></span><span class="about-arrow" aria-hidden="true">→</span></a>
+        <a href="#" class="footer-cta about-cta" id="footerCta"><span class="dot" aria-hidden="true"></span><span id="footerCtaText"></span></a>
         <div class="about-cols">
           <div>
             <h3 id="aboutServicesTitle"></h3>
@@ -75,7 +75,6 @@
       <a href="#" class="mail-link" id="mailLink"></a>
       <button type="button" class="copy-btn" id="copyEmailBtn">Copiar</button>
     </div>
-    <a href="#" class="footer-cta" id="footerCta"><span class="dot" aria-hidden="true"></span><span id="footerCtaText"></span></a>
     <ul class="footer-links" id="footerLinks"></ul>
     <p class="footer-copy" id="footerCopy"></p>
   </footer>
@@ -112,6 +111,6 @@
 
   <div class="toast" id="toast" role="status">Email copiado</div>
 
-  <script src="script.js?v=70"></script>
+  <script src="script.js?v=71"></script>
 </body>
 </html>
