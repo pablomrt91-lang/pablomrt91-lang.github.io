@@ -210,6 +210,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   text-wrap: pretty;
   margin-bottom: 48px;
 }
+/* Frase cercana con flecha que baja al contacto */
+.about-lead:has(+ .about-contact:not([hidden])) { margin-bottom: 20px; }
+.about-contact {
+  display: block; width: fit-content; max-width: 100%;
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-weight: 500; letter-spacing: -0.02em; line-height: 1.3;
+  color: var(--muted); text-decoration: none;
+  margin-bottom: 48px;
+  transition: color .3s;
+}
+.about-contact:hover { color: var(--ink); }
+.about-arrow { display: inline-block; margin-left: 0.4em; animation: about-arrow 1.8s var(--ease-expo) infinite; }
+@keyframes about-arrow { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(0.22em); } }
+@media (prefers-reduced-motion: reduce) { .about-arrow { animation: none; } }
 
 .about-cols {
   display: grid;

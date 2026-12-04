@@ -196,6 +196,8 @@ function renderSite(c) {
   $('siteRole').textContent = site.role;
   $('introText').textContent = site.intro;
   $('aboutLead').textContent = site.aboutLead;
+  $('aboutContactText').textContent = site.aboutContact || '';
+  $('aboutContact').hidden = !site.aboutContact;
   $('aboutServicesTitle').textContent = site.aboutServicesTitle;
   $('aboutClientsTitle').textContent = site.aboutClientsTitle;
   const li = (t) => { const el = document.createElement('li'); el.textContent = t; return el; };
