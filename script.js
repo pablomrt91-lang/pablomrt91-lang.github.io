@@ -256,6 +256,7 @@ function initPhoto({ drop = true } = {}) {
   let x = 0, y = 0, vx = 0, vy = 0, a = 0, va = 0;
   let dragging = false, raf = 0, last = 0;
   let grab = { dx: 0, dy: 0 }, hist = [];
+  let gx = 0;                // gravedad lateral al inclinar el móvil
 
   const measure = () => {
     size = img.offsetWidth;
@@ -281,6 +282,7 @@ function initPhoto({ drop = true } = {}) {
     if (!dragging) {
       const py = y, px = x;
       vy += G * dt;
+      vx += gx * dt;
       x += vx * dt; y += vy * dt; a += va * dt;
       if (x < 0) { x = 0; vx = -vx * WALL; }
       if (x > maxX) { x = maxX; vx = -vx * WALL; }
@@ -294,13 +296,13 @@ function initPhoto({ drop = true } = {}) {
       if (y >= floor) {
         y = floor;
         vy = Math.abs(vy) > 120 ? -vy * BOUNCE : 0;
-        vx *= FRICTION;
+        vx *= gx ? Math.max(0, 1 - 2.2 * dt) : FRICTION;   // con el móvil inclinado, desliza
         // al tocar el suelo se va enderezando
         va = va * 0.6 - a * 9;
       }
-      if (y === floor && vy === 0) va += (-a * 30 - va * 6) * dt;
+      if (y === floor && vy === 0) va += ((gx / G) * 10 - a) * 30 * dt - va * 6 * dt;
       draw();
-      const still = y === floor && vy === 0 && Math.abs(vx) < 4 && Math.abs(va) < 2 && Math.abs(a) < 0.3;
+      const still = !gx && y === floor && vy === 0 && Math.abs(vx) < 4 && Math.abs(va) < 2 && Math.abs(a) < 0.3;
       if (still) { a = 0; vx = 0; va = 0; draw(); raf = 0; return; }
     }
     raf = requestAnimationFrame(step);
@@ -318,6 +320,7 @@ function initPhoto({ drop = true } = {}) {
   // Arrastrar y lanzar
   img.addEventListener('pointerdown', (e) => {
     e.preventDefault();
+    askTilt();
     img.setPointerCapture(e.pointerId);
     measure();
     dragging = true;
@@ -352,6 +355,23 @@ function initPhoto({ drop = true } = {}) {
   };
   img.addEventListener('pointerup', release);
   img.addEventListener('pointercancel', release);
+  // Inclinar el móvil: la foto se desliza hacia el lado que baja
+  const onTilt = (e) => {
+    if (e.gamma == null) return;
+    const ang = (screen.orientation && screen.orientation.angle) ?? window.orientation ?? 0;
+    let t = ang === 90 ? e.beta : ang === 270 || ang === -90 ? -e.beta : ang === 180 ? -e.gamma : e.gamma;
+    t = Math.max(-60, Math.min(60, t));
+    const ngx = Math.abs(t) < 7 ? 0 : G * Math.sin((t - Math.sign(t) * 7) * Math.PI / 180);   // zona muerta: quieta si está casi recto
+    if (ngx !== gx) { gx = ngx; if (gx) run(); }
+  };
+  // En el móvil se escucha la inclinación; el iPhone además pide permiso, y solo se puede pedir tras un toque en la foto
+  let asked = false;
+  const askTilt = () => {
+    if (asked || typeof DeviceOrientationEvent === 'undefined' || typeof DeviceOrientationEvent.requestPermission !== 'function') return;
+    asked = true;
+    DeviceOrientationEvent.requestPermission().catch(() => {});
+  };
+  if (matchMedia('(pointer: coarse)').matches) window.addEventListener('deviceorientation', onTilt);
   window.addEventListener('resize', () => {
     const wasOnLedge = Math.abs(y - ledge) < 2;
     measure(); x = Math.min(x, maxX);
