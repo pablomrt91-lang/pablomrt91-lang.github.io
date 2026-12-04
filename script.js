@@ -516,15 +516,23 @@ function initSite() {
     $('pvClose').focus();
   }
 
-  function closeProject() {
+  function closeProject({ restoreFocus = true } = {}) {
     stopFlips();
     stopDraws();
     view.querySelectorAll('video').forEach((v) => v.pause());
     view.classList.remove('active');
     view.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    if (lastTrigger) lastTrigger.focus();
+    if (restoreFocus && lastTrigger) lastTrigger.focus({ preventScroll: false });
   }
+
+  // About y Contact dentro de un proyecto: cierra el proyecto y baja a esa sección
+  view.querySelectorAll('[data-goto]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    closeProject({ restoreFocus: false });
+    const target = document.getElementById(a.dataset.goto);
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }));
 
   document.querySelectorAll('.project').forEach((el) => {
     el.addEventListener('click', (e) => {

@@ -81,8 +81,15 @@
 
   <!-- VISTA DE PROYECTO -->
   <div class="project-view" id="projectView" aria-hidden="true" role="dialog" aria-labelledby="pvTitle">
-    <aside class="pv-info">
+    <!-- Barra superior: igual que la cabecera de la home, para que About y Contact sigan a mano -->
+    <div class="pv-bar">
       <button type="button" class="pv-close" id="pvClose">← Volver</button>
+      <nav class="site-nav pv-nav" aria-label="Principal">
+        <a href="#about" data-goto="about">About</a>
+        <a href="#contact" data-goto="contact">Contact</a>
+      </nav>
+    </div>
+    <aside class="pv-info">
       <div class="pv-text">
         <h2 class="pv-title" id="pvTitle"></h2>
         <p class="pv-subtitle" id="pvSubtitle"></p>

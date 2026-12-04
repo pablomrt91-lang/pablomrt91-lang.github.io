@@ -295,12 +295,30 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .project-view.active { opacity: 1; visibility: visible; }
 
+/* Barra superior del proyecto: Volver a la izquierda, About y Contact donde están en la home */
+.project-view { grid-template-rows: auto minmax(0, 1fr); }
+.pv-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: max(20px, env(safe-area-inset-top, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px)) 20px max(var(--gutter), env(safe-area-inset-left, 0px));
+  background: var(--bg);
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.pv-bar .pv-close { font-size: inherit; }
+
 .pv-info {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 40px;
-  padding: max(24px, env(safe-area-inset-top, 0px)) var(--gutter) 32px max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding: 16px var(--gutter) 32px max(var(--gutter), env(safe-area-inset-left, 0px));
   overflow-y: auto;
 }
 
@@ -334,7 +352,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
   gap: var(--gap);
-  padding: max(24px, env(safe-area-inset-top, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px)) 48px 0;
+  padding: 16px max(var(--gutter), env(safe-area-inset-right, 0px)) 48px 0;
   overflow-y: auto;
 }
 
@@ -465,7 +483,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
   .about { grid-template-columns: 1fr; gap: 20px; }
 
-  .project-view { grid-template-columns: 1fr; overflow-y: auto; }
+  .project-view { grid-template-columns: 1fr; grid-template-rows: auto; overflow-y: auto; }
+  .pv-bar { position: sticky; top: 0; z-index: 2; }
   .pv-info, .pv-media { overflow: visible; }
   .pv-media { grid-template-columns: 1fr; padding: 0 max(var(--gutter), env(safe-area-inset-right, 0px)) 40px max(var(--gutter), env(safe-area-inset-left, 0px)); }
   .pv-media figure.is-half { grid-column: 1 / -1; }
