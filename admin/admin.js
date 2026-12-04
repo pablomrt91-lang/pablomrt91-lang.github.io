@@ -51,7 +51,7 @@
     if (k === 'full') return [s.slice(5)];
     if (k === 'flip') return s.slice(5).split('|').map((x) => x.replace(/^~/, ''));
     if (k === 'build') return s.slice(6).split('|');
-    if (k === 'anim') return [];
+    if (k === 'anim') return [s];
     return [s];
   };
   const project = () => content.projects.find((p) => p.id === view);
@@ -464,7 +464,7 @@
 
     const thumb = (path, tag, n) => h('div', { class: 'thumb-wrap' },
       h('div', { class: 'thumb' },
-        isVideo(path) ? h('video', { src: url(path), muted: true, playsInline: true }) : h('img', { src: url(path), alt: '', loading: 'lazy' }),
+        path.startsWith('anim:') ? h('span', { class: 'tag', text: 'animación' }) : isVideo(path) ? h('video', { src: url(path), muted: true, playsInline: true }) : h('img', { src: url(path), alt: '', loading: 'lazy' }),
         tag ? h('span', { class: 'tag', text: tag }) : null),
       k === 'row' ? rowCtrl(n) : null);
 
@@ -482,6 +482,7 @@
     }
     if (k !== 'video' && k !== 'flip' && k !== 'build' && k !== 'anim') {
       paths.forEach((path, n) => {
+        if (path.startsWith('anim:')) return;
         const cb = h('input', { type: 'checkbox' });
         cb.checked = !skip.includes(path);
         cb.onchange = () => {
@@ -495,7 +496,7 @@
     }
     if (k === 'flip' || k === 'build' || k === 'anim') opts.append(h('span', { class: 'muted', text: 'Efecto especial: se puede mover o quitar, pero no editar aquí.' }));
 
-    const canJoin = (k === 'image' || k === 'full' || k === 'row') && media[i + 1] && ['image', 'full', 'row'].includes(kindOf(media[i + 1]));
+    const canJoin = ['image', 'full', 'row', 'anim'].includes(k) && media[i + 1] && ['image', 'full', 'row', 'anim'].includes(kindOf(media[i + 1]));
     const ctrl = h('div', { class: 'block-ctrl' },
       h('button', { type: 'button', class: 'btn btn-icon', title: 'Subir', 'aria-label': 'Subir', disabled: i === 0, text: '↑', onclick: () => { [media[i - 1], media[i]] = [media[i], media[i - 1]]; redraw(); } }),
       h('button', { type: 'button', class: 'btn btn-icon', title: 'Bajar', 'aria-label': 'Bajar', disabled: i === media.length - 1, text: '↓', onclick: () => { [media[i + 1], media[i]] = [media[i], media[i + 1]]; redraw(); } }),
@@ -521,7 +522,7 @@
     const handle = h('span', { class: 'drag-handle', title: 'Arrastra el bloque para cambiar el orden', 'aria-hidden': 'true', text: '⠿' });
     const el = h('div', { class: `block ${isNew ? 'is-new' : ''}` },
       handle,
-      h('div', { class: 'thumbs' }, k === 'flip' ? thumb(paths[0], 'logos') : k === 'build' ? thumb(paths[paths.length - 1], 'construcción') : k === 'anim' ? h('div', { class: 'thumb' }, h('span', { class: 'tag', text: 'animación' })) : paths.map((x, n) => thumb(x, isVideo(x) ? 'vídeo' : null, n))),
+      h('div', { class: 'thumbs' }, k === 'flip' ? thumb(paths[0], 'logos') : k === 'build' ? thumb(paths[paths.length - 1], 'construcción') :  paths.map((x, n) => thumb(x, isVideo(x) ? 'vídeo' : null, n))),
       h('div', { class: 'block-info' },
         h('span', { class: 'block-title', text: `${i + 1}. ${titles[k]}${isNew ? ' · nueva' : ''}` }),
         h('span', { class: 'block-file', text: paths.join(' · ') }),
@@ -584,7 +585,7 @@
         h('img', { src: url(path), alt: '' }));
       return b;
     };
-    const imgs = [...new Set([p.cover, ...p.media.filter((s) => !['flip', 'build', 'anim', 'video'].includes(kindOf(s))).flatMap(pathsOf)].filter(Boolean))];
+    const imgs = [...new Set([p.cover, ...p.media.filter((s) => !['flip', 'build', 'anim', 'video'].includes(kindOf(s))).flatMap(pathsOf)].filter((x) => x && !x.startsWith('anim:')))];
 
     const drop = h('div', { class: 'dropzone', tabindex: '0', role: 'button', text: 'Arrastra aquí fotos o vídeos (o haz clic) para añadirlos al final del proyecto' });
     const openPicker = (cover) => {

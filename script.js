@@ -175,13 +175,14 @@ const ANIMS = {
     fig.classList.add('is-anim');
     fig.dataset.solo = '1';
     const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 110 628 470');
+    svg.setAttribute('viewBox', '20 100 600 600');   // cuadrada
     svg.setAttribute('class', 'anim-svg');
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', 'Josema Trujillo: ajuste de la curva del remate de la T');
     svg.innerHTML = `
+      <rect x="0" y="0" width="700" height="800" fill="#efe6d6"/>
       <g fill="none" stroke="#141414" stroke-width="1.4" stroke-linejoin="miter">
-        <path d="M0 150 L55 150 L${yAt(55, 150, 600)} 600"/>
+        <path d="M-20 150 L55 150 L${yAt(55, 150, 760)} 760"/>
         <path class="c-shape"/>
       </g>
       <g class="c-handle" stroke="${BLUE}" stroke-width="1.2">
@@ -199,8 +200,8 @@ const ANIMS = {
     const hdot = svg.querySelector('.c-hdot');
     const cursor = svg.querySelector('.c-cursor');
     const draw = (hx, cx, cy, press) => {
-      shape.setAttribute('d', `M${yAt(97, 150, 600)} 600 L97 150 L530 150 L484 404 L${B[0]} ${B[1]} ` +
-        `C${C1[0]} ${C1[1]} ${hx} ${A[1]} ${A[0]} ${A[1]} L292 235 L${yAt(292, 235, 600)} 600`);
+      shape.setAttribute('d', `M${yAt(97, 150, 760)} 760 L97 150 L530 150 L484 404 L${B[0]} ${B[1]} ` +
+        `C${C1[0]} ${C1[1]} ${hx} ${A[1]} ${A[0]} ${A[1]} L292 235 L${yAt(292, 235, 760)} 760`);
       hline.setAttribute('x2', hx); hline.setAttribute('y2', A[1]);
       hdot.setAttribute('cx', hx); hdot.setAttribute('cy', A[1]);
       hdot.setAttribute('r', press ? 6.5 : 5);
@@ -210,7 +211,7 @@ const ANIMS = {
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const out = (t) => 1 - Math.pow(1 - t, 3);
     const lerp = (a, b, t) => a + (b - a) * t;
-    const OFF = [640, 600];   // cursor fuera de cuadro
+    const OFF = [660, 720];   // cursor fuera de cuadro
     // Guion (ms): llega → coge → tira (se pasa un poco y vuelve) → suelta → se va → espera → vuelve a la curva suave
     const T = [900, 250, 1500, 250, 900, 1800, 900];
     const total = T.reduce((a, b) => a + b, 0);
@@ -701,6 +702,14 @@ function initSite() {
       } else if (isRow(src)) {
         fig.classList.add('is-row');
         src.slice(4).split('|').forEach((s, k) => {
+          if (isAnim(s)) {   // animación dentro de la fila (cuadrada)
+            const box = document.createElement('div');
+            box.className = 'row-anim';
+            box.style.flex = '1 1 0';
+            fig.appendChild(box);
+            buildAnim(box, s);
+            return;
+          }
           const img = document.createElement('img');
           img.alt = `${p.title}, imagen ${i + 1}.${k + 1}`;
           img.style.flex = '1 1 0';

@@ -410,7 +410,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Animaciones dibujadas en SVG */
 .pv-media figure.is-anim { background: var(--bg); padding-block: clamp(16px, 3vw, 40px); }
-.anim-svg { display: block; width: min(70%, 560px); height: auto; margin-inline: auto; overflow: hidden; }
+.anim-svg { display: block; width: min(70%, 560px); height: auto; margin-inline: auto; overflow: hidden; aspect-ratio: 1; }
+.pv-media .row-anim { min-width: 0; background: none; padding: 0; }
+.pv-media .row-anim .anim-svg { width: 100%; }
 @media (max-width: 760px) { .anim-svg { width: 100%; } }
 
 /* Fila de fotos a la misma altura (cada una con su proporción) */
