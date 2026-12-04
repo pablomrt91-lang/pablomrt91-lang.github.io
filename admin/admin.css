@@ -102,7 +102,7 @@ textarea { resize: vertical; min-height: 76px; }
 .layout-hint { color: var(--muted); font-size: 13px; }
 .blocks { display: grid; gap: 10px; }
 .block {
-  display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center;
+  display: grid; grid-template-columns: auto auto 1fr auto; gap: 14px; align-items: center;
   padding: 10px; border: 1px solid var(--line); background: var(--bg);
 }
 .block.is-new { border-color: #e0a100; }
@@ -147,7 +147,7 @@ textarea { resize: vertical; min-height: 76px; }
   .app { grid-template-columns: 1fr; }
   .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
   .grid2, .grid3 { grid-template-columns: 1fr; }
-  .block { grid-template-columns: 1fr; }
+  .block { grid-template-columns: auto 1fr; }
   .block-ctrl { justify-content: flex-start; }
   .topbar { flex-wrap: wrap; }
   .link-row { grid-template-columns: 1fr; }
@@ -172,3 +172,16 @@ textarea { resize: vertical; min-height: 76px; }
 .logo-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .logo-box.is-text { color: var(--muted); font-size: 13px; text-align: center; }
 .logo-actions { display: grid; gap: 8px; justify-items: start; }
+
+/* Ordenar fotos */
+.drag-handle { cursor: grab; font-size: 20px; color: var(--muted); padding: 0 2px; user-select: none; line-height: 1; }
+.drag-handle:active { cursor: grabbing; }
+.block.is-dragging { opacity: .4; }
+.block.drop-before { box-shadow: 0 -3px 0 var(--ink); }
+.block.drop-after { box-shadow: 0 3px 0 var(--ink); }
+.thumb-wrap { display: grid; gap: 3px; }
+.thumb-ctrl { display: flex; justify-content: center; gap: 2px; }
+.thumb-ctrl button { border: 1px solid var(--line); background: var(--bg); width: 26px; height: 22px; font-size: 12px; cursor: pointer; line-height: 1; }
+.thumb-ctrl button:hover:not(:disabled) { border-color: var(--ink); }
+.thumb-ctrl button:disabled { opacity: .35; cursor: default; }
+.media-tabs { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }

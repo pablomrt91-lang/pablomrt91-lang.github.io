@@ -23,6 +23,8 @@
   const pending = new Map(); // ruta → { blob, url } fotos nuevas aún sin publicar
   const local = new Map();   // ruta → url  (fotos ya publicadas en esta sesión: GitHub Pages tarda en servirlas)
   const sizes = new Map();   // ruta → 'v' | 'h'  (para el esquema de maquetación)
+  let mediaTab = 'desktop';   // orden de fotos que se edita: desktop | mobile
+  let dragFrom = null;        // índice del bloque que se está arrastrando
   let view = 'body';         // header | body | footer | id de proyecto
 
   // ---------- utilidades ----------
@@ -219,7 +221,7 @@
       try {
         const path = await prepareFile(f, base);
         if (cover) p.cover = path;
-        else p.media.push(path);
+        else { p.media.push(path); if (p.mediaMobile) p.mediaMobile.push(path); }
       } catch (e) {
         alert(`${f.name}: ${e.message || 'no se pudo leer el archivo'}`);
       }
@@ -445,17 +447,24 @@
     return h('div', { class: 'schema', 'aria-label': 'Esquema de la maquetación' }, ...out);
   }
 
-  function block(p, src, i) {
+  function block(p, src, i, media = p.media) {
     const k = kindOf(src);
     const paths = pathsOf(src);
     const isNew = paths.some((x) => pending.has(x));
     const skip = p.cardSkip || (p.cardSkip = []);
-    const media = p.media;
     const redraw = () => { changed(); render(); };
+    // dentro de una fila: mover una foto a izquierda/derecha o sacarla de la fila
+    const setRow = (list) => { media[i] = list.length > 1 ? `row:${list.join('|')}` : list[0]; };
+    const rowCtrl = (n) => h('div', { class: 'thumb-ctrl' },
+      h('button', { type: 'button', title: 'Mover a la izquierda', text: '←', disabled: n === 0, onclick: () => { const l = [...paths]; [l[n - 1], l[n]] = [l[n], l[n - 1]]; setRow(l); redraw(); } }),
+      h('button', { type: 'button', title: 'Mover a la derecha', text: '→', disabled: n === paths.length - 1, onclick: () => { const l = [...paths]; [l[n + 1], l[n]] = [l[n], l[n + 1]]; setRow(l); redraw(); } }),
+      h('button', { type: 'button', title: 'Sacar de la fila (queda debajo, suelta)', text: '⤓', onclick: () => { const l = paths.filter((_, x) => x !== n); setRow(l); media.splice(i + 1, 0, paths[n]); redraw(); } }));
 
-    const thumb = (path, tag) => h('div', { class: 'thumb' },
-      isVideo(path) ? h('video', { src: url(path), muted: true, playsInline: true }) : h('img', { src: url(path), alt: '', loading: 'lazy' }),
-      tag ? h('span', { class: 'tag', text: tag }) : null);
+    const thumb = (path, tag, n) => h('div', { class: 'thumb-wrap' },
+      h('div', { class: 'thumb' },
+        isVideo(path) ? h('video', { src: url(path), muted: true, playsInline: true }) : h('img', { src: url(path), alt: '', loading: 'lazy' }),
+        tag ? h('span', { class: 'tag', text: tag }) : null),
+      k === 'row' ? rowCtrl(n) : null);
 
     const titles = { image: 'Foto', full: 'Foto a todo el ancho', row: `Fila de ${paths.length} fotos`, video: 'Vídeo', flip: 'Animación de logos' };
     const opts = h('div', { class: 'block-opts' });
@@ -495,17 +504,75 @@
       k === 'row' ? h('button', { type: 'button', class: 'btn btn-small', text: 'Separar fila', onclick: () => { media.splice(i, 1, ...paths); redraw(); } }) : null,
       h('button', {
         type: 'button', class: 'btn btn-icon btn-danger', title: 'Quitar del proyecto', 'aria-label': 'Quitar', text: '✕',
-        onclick: () => { if (confirm('¿Quitar este elemento del proyecto? (la foto no se borra del servidor)')) { media.splice(i, 1); redraw(); } },
+        onclick: () => {
+          if (!confirm('¿Quitar este elemento del proyecto? (la foto no se borra del servidor)')) return;
+          media.splice(i, 1);
+          // también sale del otro orden (ordenador/móvil), para que no se quede colgada
+          const other = media === p.media ? p.mediaMobile : p.media;
+          if (other) dropPaths(other, paths);
+          redraw();
+        },
       }),
     );
 
-    return h('div', { class: `block ${isNew ? 'is-new' : ''}` },
-      h('div', { class: 'thumbs' }, k === 'flip' ? thumb(paths[0], 'logos') : paths.map((x) => thumb(x, isVideo(x) ? 'vídeo' : null))),
+    // Arrastrar y soltar para cambiar el orden (se coge por el asa ⠿)
+    const handle = h('span', { class: 'drag-handle', title: 'Arrastra el bloque para cambiar el orden', 'aria-hidden': 'true', text: '⠿' });
+    const el = h('div', { class: `block ${isNew ? 'is-new' : ''}` },
+      handle,
+      h('div', { class: 'thumbs' }, k === 'flip' ? thumb(paths[0], 'logos') : paths.map((x, n) => thumb(x, isVideo(x) ? 'vídeo' : null, n))),
       h('div', { class: 'block-info' },
         h('span', { class: 'block-title', text: `${i + 1}. ${titles[k]}${isNew ? ' · nueva' : ''}` }),
         h('span', { class: 'block-file', text: paths.join(' · ') }),
         opts),
       ctrl);
+    el.draggable = true;
+    el.ondragstart = (e) => { dragFrom = i; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(i)); el.classList.add('is-dragging'); };
+    el.ondragend = () => { dragFrom = null; document.querySelectorAll('.block').forEach((b) => b.classList.remove('is-dragging', 'drop-before', 'drop-after')); };
+    el.ondragover = (e) => {
+      if (dragFrom === null) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      const after = e.clientY > r.top + r.height / 2;
+      el.classList.toggle('drop-after', after);
+      el.classList.toggle('drop-before', !after);
+    };
+    el.ondragleave = () => el.classList.remove('drop-before', 'drop-after');
+    el.ondrop = (e) => {
+      if (dragFrom === null) return;
+      e.preventDefault();
+      const after = el.classList.contains('drop-after');
+      let to = i + (after ? 1 : 0);
+      const [moved] = media.splice(dragFrom, 1);
+      if (dragFrom < to) to -= 1;
+      media.splice(to, 0, moved);
+      dragFrom = null;
+      redraw();
+    };
+    return el;
+  }
+
+  // Quita unas fotos de una lista de bloques (también de dentro de las filas)
+  function dropPaths(list, paths) {
+    for (let j = list.length - 1; j >= 0; j--) {
+      const left = pathsOf(list[j]).filter((x) => !paths.includes(x));
+      if (!left.length) list.splice(j, 1);
+      else if (kindOf(list[j]) === 'row' && left.length !== pathsOf(list[j]).length) list[j] = left.length > 1 ? `row:${left.join('|')}` : left[0];
+    }
+  }
+
+  const currentMedia = (p) => (mediaTab === 'mobile' && p.mediaMobile ? p.mediaMobile : p.media);
+  // Ordenador / Móvil: el móvil puede tener su propio orden de fotos
+  function mediaTabs(p) {
+    if (!p.mediaMobile && mediaTab === 'mobile') mediaTab = 'desktop';
+    const tab = (id, text) => h('button', { type: 'button', class: `btn btn-small ${mediaTab === id ? 'btn-dark' : ''}`, text, onclick: () => { mediaTab = id; render(); } });
+    return h('div', { class: 'media-tabs' },
+      p.mediaMobile
+        ? [tab('desktop', 'Orden en ordenador'), tab('mobile', 'Orden en móvil'),
+          h('button', { type: 'button', class: 'btn btn-small btn-ghost', text: 'Usar el mismo orden en móvil', onclick: () => { if (!confirm('¿Quitar el orden propio del móvil? Se usará el mismo que en ordenador.')) return; delete p.mediaMobile; mediaTab = 'desktop'; changed(); render(); } })]
+        : h('label', { class: 'check' },
+          (() => { const cb = h('input', { type: 'checkbox' }); cb.onchange = () => { p.mediaMobile = [...p.media]; mediaTab = 'mobile'; changed(); render(); }; return cb; })(),
+          'Orden distinto en el móvil'),
+      h('span', { class: 'muted', text: mediaTab === 'mobile' ? 'Estás ordenando la versión de móvil.' : 'Arrastra por ⠿ o usa las flechas para cambiar el orden.' }));
   }
 
   function projectEditor(p) {
@@ -556,7 +623,8 @@
       h('div', { class: 'section' }, h('h3', { text: 'Fotos y vídeos' }),
         h('p', { class: 'layout-hint', text: 'Reglas de la maquetación: dos fotos verticales seguidas van en pareja; las horizontales y las que no tienen pareja van a todo el ancho. «Fila con la siguiente» las pone juntas a la misma altura, cada una con su proporción. En el móvil todo va en una columna.' }),
         h('div', { class: 'grid2' }, h('div', { class: 'section' }, h('span', { class: 'muted', text: 'Así queda en ordenador:' }), schema(p)), drop),
-        h('div', { class: 'blocks' }, ...p.media.map((src, i) => block(p, src, i)))),
+        mediaTabs(p),
+        h('div', { class: 'blocks' }, ...currentMedia(p).map((src, i) => block(p, src, i, currentMedia(p))))),
     );
   }
 

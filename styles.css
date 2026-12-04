@@ -510,9 +510,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    Puntero: plumilla hacia arriba (negra); sobre enlaces y botones, inclinada y en blanco
    ========================================================= */
 html, body {
-  cursor: url('images/cursor-pluma.png') 15 3, auto;
-  cursor: -webkit-image-set(url('images/cursor-pluma.png') 1x, url('images/cursor-pluma@2x.png') 2x) 15 3, auto;
-  cursor: image-set(url('images/cursor-pluma.png') 1x, url('images/cursor-pluma@2x.png') 2x) 15 3, auto;
+  cursor: url('images/cursor-pluma.png') 5 4, auto;
+  cursor: -webkit-image-set(url('images/cursor-pluma.png') 1x, url('images/cursor-pluma@2x.png') 2x) 5 4, auto;
+  cursor: image-set(url('images/cursor-pluma.png') 1x, url('images/cursor-pluma@2x.png') 2x) 5 4, auto;
 }
 a, button, label, summary, [role="button"], .project, .project *, .intro-photo {
   cursor: url('images/cursor-pluma-hover.png') 4 27, pointer;
