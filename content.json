@@ -91,6 +91,14 @@
         "images/la-despensa-cafe.jpg",
         "images/la-despensa-packaging.jpg"
       ],
+      "mediaMobile": [
+        "images/la-despensa-video.mp4",
+        "images/la-despensa.jpg",
+        "images/la-despensa-fachada.jpg",
+        "row:images/la-despensa-cartel.jpg|images/la-despensa-cafe.jpg",
+        "images/la-despensa-entrada.jpg",
+        "images/la-despensa-packaging.jpg"
+      ],
       "cardSkip": []
     },
     {

@@ -470,7 +470,9 @@ function initSite() {
     const media = $('pvMedia');
     stopFlips();
     stopDraws();
-    media.replaceChildren(...p.media.map((src, i) => {
+    // en móvil, un proyecto puede tener otro orden de fotos (mediaMobile en content.json)
+    const list = (p.mediaMobile && matchMedia('(max-width: 760px)').matches) ? p.mediaMobile : p.media;
+    media.replaceChildren(...list.map((src, i) => {
       const fig = document.createElement('figure');
       if (isFlip(src)) {
         buildFlip(fig, src, p.title);
