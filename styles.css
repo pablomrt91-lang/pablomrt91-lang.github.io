@@ -440,6 +440,46 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pv-media img,
 .pv-media video { display: block; width: 100%; height: auto; max-height: 88vh; object-fit: contain; }
 
+/* ---------- Visor de fotos con zoom ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 300;
+  background: var(--bg);
+  opacity: 0; visibility: hidden;
+  transition: opacity .25s ease, visibility 0s .25s;
+}
+.lightbox.open { opacity: 1; visibility: visible; transition: opacity .25s ease; }
+.lb-stage {
+  position: absolute; inset: 56px clamp(16px, 7vw, 96px);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.lb-img {
+  display: block; max-width: 100%; max-height: 100%; width: auto; height: auto;
+  transform-origin: center center; will-change: transform;
+  -webkit-user-drag: none;
+}
+.lightbox:not(.is-zoomed) .lb-img { cursor: zoom-in; }
+.lightbox.is-zoomed .lb-img { cursor: zoom-out; }
+.lightbox.is-panning .lb-img { cursor: grabbing; }
+.lb-btn {
+  position: absolute; z-index: 1;
+  font-size: 0.9rem; line-height: 1; color: var(--ink);
+  padding: 12px; margin: -12px;
+}
+.lb-close { top: 26px; right: calc(var(--gutter) + 12px); }
+.lb-prev, .lb-next { top: 50%; transform: translateY(-50%); font-size: 1.4rem; }
+.lb-prev { left: calc(var(--gutter) + 12px); }
+.lb-next { right: calc(var(--gutter) + 12px); }
+.lightbox.is-single .lb-prev, .lightbox.is-single .lb-next { display: none; }
+.lb-count {
+  position: absolute; top: 26px; left: var(--gutter);
+  font-size: 0.85rem; line-height: 1; color: var(--muted);
+}
+@media (max-width: 760px) {
+  .lb-stage { inset: 56px 0 64px; }
+  .lb-prev, .lb-next { top: auto; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: none; }
+}
+
 /* ---------- Botón fijo "Háblame de tu proyecto" (solo móvil) ---------- */
 .sticky-cta { display: none; }
 
@@ -538,7 +578,7 @@ html, body {
   cursor: -webkit-image-set(url('images/cursor-pluma.png') 1x, url('images/cursor-pluma@2x.png') 2x) 5 4, auto;
   cursor: image-set(url('images/cursor-pluma.png') 1x, url('images/cursor-pluma@2x.png') 2x) 5 4, auto;
 }
-a, button, label, summary, [role="button"], .project, .project *, .intro-photo {
+a, button, label, summary, [role="button"], .project, .project *, .intro-photo, .pv-media img.zoomable {
   cursor: url('images/cursor-pluma-hover.png') 4 27, pointer;
   cursor: -webkit-image-set(url('images/cursor-pluma-hover.png') 1x, url('images/cursor-pluma-hover@2x.png') 2x) 4 27, pointer;
   cursor: image-set(url('images/cursor-pluma-hover.png') 1x, url('images/cursor-pluma-hover@2x.png') 2x) 4 27, pointer;

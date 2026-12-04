@@ -757,7 +757,7 @@ function initSite() {
           fig.dataset.orient = img.naturalHeight > img.naturalWidth ? 'v' : 'h';
           pairVerticals(media);
         });
-        if (DRAWN[src]) buildDrawn(fig, img, DRAWN[src]);
+        if (DRAWN[src]) { img.dataset.full = R(src); buildDrawn(fig, img, DRAWN[src]); }
         else { img.src = R(src); fig.appendChild(img); }
       }
       return fig;
@@ -880,8 +880,180 @@ function initSite() {
 
   $('pvClose').addEventListener('click', closeProject);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && view.classList.contains('active')) closeProject();
+    if (e.key === 'Escape' && view.classList.contains('active') && !lb.classList.contains('open')) closeProject();
   });
+
+  // ---------- Visor de fotos: a pantalla completa, con zoom ----------
+  // Escritorio: clic o rueda para ampliar, arrastrar para mover, ← → para pasar.
+  // Móvil: pellizcar o doble toque para ampliar, deslizar para pasar.
+  const lb = $('lightbox'), lbStage = $('lbStage'), lbImg = $('lbImg'), lbCount = $('lbCount');
+  let lbList = [], lbIdx = 0, lbFrom = null;
+  const Z = { s: 1, x: 0, y: 0 };
+  const ZMAX = 5, ZCLICK = 2.5;
+
+  const zoomables = () => [...$('pvMedia').querySelectorAll('img')]
+    .filter((im) => !im.closest('.build-stage, .is-flip'));
+  $('pvMedia').addEventListener('click', (e) => {
+    const im = e.target.closest('img');
+    if (im && zoomables().includes(im)) openLb(im);
+  });
+  $('pvMedia').addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('img.zoomable')) { e.preventDefault(); openLb(e.target); }
+  });
+  // marca las fotos ampliables (cursor y teclado) cada vez que se abre un proyecto
+  new MutationObserver(() => zoomables().forEach((im) => {
+    if (im.classList.contains('zoomable')) return;
+    im.classList.add('zoomable');
+    im.tabIndex = 0;
+    im.setAttribute('role', 'button');
+  })).observe($('pvMedia'), { childList: true, subtree: true });
+
+  function applyZ(anim) {
+    lbImg.style.transition = anim ? 'transform .35s cubic-bezier(.2,.8,.2,1)' : 'none';
+    lbImg.style.transform = `translate(${Z.x}px, ${Z.y}px) scale(${Z.s})`;
+    lb.classList.toggle('is-zoomed', Z.s > 1.01);
+  }
+  function clampZ() {
+    const w = lbImg.offsetWidth * Z.s, h = lbImg.offsetHeight * Z.s;
+    const mx = Math.max(0, (w - lbStage.clientWidth) / 2), my = Math.max(0, (h - lbStage.clientHeight) / 2);
+    Z.x = Math.min(mx, Math.max(-mx, Z.x));
+    Z.y = Math.min(my, Math.max(-my, Z.y));
+  }
+  // amplía manteniendo quieto el punto (px, py) de la pantalla
+  function zoomAt(ns, px, py, anim) {
+    ns = Math.min(ZMAX, Math.max(1, ns));
+    const r = lbStage.getBoundingClientRect();
+    const cx = px - r.left - r.width / 2, cy = py - r.top - r.height / 2;
+    Z.x = cx - (cx - Z.x) * (ns / Z.s);
+    Z.y = cy - (cy - Z.y) * (ns / Z.s);
+    Z.s = ns;
+    if (ns === 1) { Z.x = 0; Z.y = 0; }
+    clampZ();
+    applyZ(anim);
+  }
+  function resetZ(anim) { Z.s = 1; Z.x = 0; Z.y = 0; applyZ(anim); }
+
+  function showLb(i) {
+    lbIdx = (i + lbList.length) % lbList.length;
+    const im = lbList[lbIdx];
+    resetZ(false);
+    lbImg.src = im.dataset.full || im.currentSrc || im.src;
+    lbImg.alt = im.alt;
+    lbCount.textContent = lbList.length > 1 ? `${lbIdx + 1} / ${lbList.length}` : '';
+    lb.classList.toggle('is-single', lbList.length < 2);
+  }
+  function openLb(im) {
+    lbList = zoomables();
+    lbFrom = im;
+    showLb(lbList.indexOf(im));
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    $('lbClose').focus();
+  }
+  function closeLb() {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    resetZ(false);
+    if (lbFrom) lbFrom.focus({ preventScroll: true });
+  }
+  $('lbClose').addEventListener('click', closeLb);
+  $('lbPrev').addEventListener('click', () => showLb(lbIdx - 1));
+  $('lbNext').addEventListener('click', () => showLb(lbIdx + 1));
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeLb(); }
+    else if (e.key === 'ArrowRight') showLb(lbIdx + 1);
+    else if (e.key === 'ArrowLeft') showLb(lbIdx - 1);
+    else if (e.key === '+' || e.key === '=') { const r = lbStage.getBoundingClientRect(); zoomAt(Z.s * 1.5, r.left + r.width / 2, r.top + r.height / 2, true); }
+    else if (e.key === '-') { const r = lbStage.getBoundingClientRect(); zoomAt(Z.s / 1.5, r.left + r.width / 2, r.top + r.height / 2, true); }
+  });
+
+  // rueda / trackpad
+  lbStage.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    zoomAt(Z.s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)), e.clientX, e.clientY, false);
+  }, { passive: false });
+
+  // ratón y dedos con Pointer Events
+  const ptrs = new Map();
+  let g = null, lastTap = 0;
+  lbStage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    lbStage.setPointerCapture(e.pointerId);
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const pts = [...ptrs.values()];
+    if (pts.length === 1) {
+      g = { type: 'one', sx: e.clientX, sy: e.clientY, x0: Z.x, y0: Z.y, t: Date.now(), moved: false, onImg: e.target === lbImg };
+    } else if (pts.length === 2) {
+      const [a, b] = pts;
+      g = { type: 'pinch', d0: Math.hypot(a.x - b.x, a.y - b.y), s0: Z.s, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, x0: Z.x, y0: Z.y, moved: true };
+    }
+  });
+  lbStage.addEventListener('pointermove', (e) => {
+    if (!ptrs.has(e.pointerId) || !g) return;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const pts = [...ptrs.values()];
+    if (g.type === 'pinch' && pts.length === 2) {
+      const [a, b] = pts;
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      // primero se aplica el desplazamiento de los dedos, después la escala alrededor de su centro
+      Z.s = g.s0; Z.x = g.x0 + (mx - g.mx); Z.y = g.y0 + (my - g.my);
+      const ns = Math.min(ZMAX, Math.max(1, g.s0 * d / g.d0));
+      const r = lbStage.getBoundingClientRect();
+      const cx = mx - r.left - r.width / 2, cy = my - r.top - r.height / 2;
+      Z.x = cx - (cx - Z.x) * (ns / Z.s); Z.y = cy - (cy - Z.y) * (ns / Z.s); Z.s = ns;
+      clampZ(); applyZ(false);
+      return;
+    }
+    if (g.type !== 'one') return;
+    const dx = e.clientX - g.sx, dy = e.clientY - g.sy;
+    if (Math.abs(dx) + Math.abs(dy) > 6) g.moved = true;
+    if (!g.moved) return;
+    if (Z.s > 1.01) {              // ampliada: arrastrar mueve la foto
+      Z.x = g.x0 + dx; Z.y = g.y0 + dy; clampZ(); applyZ(false);
+      lb.classList.add('is-panning');
+    } else if (lbList.length > 1) { // sin ampliar: deslizar para pasar de foto
+      lbImg.style.transition = 'none';
+      lbImg.style.transform = `translateX(${dx}px)`;
+    }
+  });
+  const endPtr = (e) => {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.delete(e.pointerId);
+    lb.classList.remove('is-panning');
+    if (!g) return;
+    if (g.type === 'pinch') {
+      if (ptrs.size === 1) {          // queda un dedo: sigue moviendo desde aquí
+        const [p] = [...ptrs.values()];
+        g = { type: 'one', sx: p.x, sy: p.y, x0: Z.x, y0: Z.y, t: 0, moved: true };
+      } else { if (Z.s < 1.05) resetZ(true); g = null; }
+      return;
+    }
+    const dx = e.clientX - g.sx;
+    if (g.moved) {
+      if (Z.s <= 1.01 && lbList.length > 1) {
+        if (Math.abs(dx) > 60) showLb(lbIdx + (dx < 0 ? 1 : -1));
+        else resetZ(true);
+      }
+    } else if (e.type === 'pointerup') {
+      const now = Date.now();
+      if (e.pointerType === 'mouse') {
+        if (!g.onImg) closeLb();                       // clic fuera de la foto: cerrar
+        else if (Z.s > 1.01) resetZ(true);
+        else zoomAt(ZCLICK, e.clientX, e.clientY, true);
+      } else if (now - lastTap < 300) {               // doble toque
+        lastTap = 0;
+        if (Z.s > 1.01) resetZ(true); else zoomAt(ZCLICK, e.clientX, e.clientY, true);
+      } else {
+        lastTap = now;
+      }
+    }
+    g = null;
+  };
+  lbStage.addEventListener('pointerup', endPtr);
+  lbStage.addEventListener('pointercancel', endPtr);
+  window.addEventListener('resize', () => { if (lb.classList.contains('open')) { clampZ(); applyZ(false); } });
 
   // Logo animado: se contrae a P—M al hacer scroll y se despliega arriba o al pasar el ratón
   const logo = $('logo');

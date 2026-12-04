@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=80">
+  <link rel="stylesheet" href="styles.css?v=81">
   <script>
     // Animación de entrada (no se activa si el sistema pide reducir movimiento)
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
@@ -98,6 +98,15 @@
     <div class="pv-media" id="pvMedia"></div>
   </div>
 
+  <!-- VISOR DE FOTOS (zoom) -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Foto ampliada">
+    <div class="lb-stage" id="lbStage"><img class="lb-img" id="lbImg" alt="" draggable="false"></div>
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Cerrar">Cerrar ✕</button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Foto anterior">←</button>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Foto siguiente">→</button>
+    <p class="lb-count" id="lbCount"></p>
+  </div>
+
   <!-- Botón fijo en móvil: aparece al bajar 1/4 de la página -->
   <a href="#" class="sticky-cta" id="stickyCta" aria-hidden="true" tabindex="-1">
     <span class="dot" aria-hidden="true"></span><span id="stickyCtaText"></span>
@@ -105,6 +114,6 @@
 
   <div class="toast" id="toast" role="status">Email copiado</div>
 
-  <script src="script.js?v=80"></script>
+  <script src="script.js?v=81"></script>
 </body>
 </html>
