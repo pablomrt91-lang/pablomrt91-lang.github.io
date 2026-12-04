@@ -198,6 +198,7 @@ function renderSite(c) {
   $('aboutLead').textContent = site.aboutLead;
   $('aboutContactText').textContent = site.aboutContact || '';
   $('aboutContact').hidden = !site.aboutContact;
+  if (site.email) $('aboutContact').href = `mailto:${site.email}`;   // abre el correo directamente
   $('aboutServicesTitle').textContent = site.aboutServicesTitle;
   $('aboutClientsTitle').textContent = site.aboutClientsTitle;
   const li = (t) => { const el = document.createElement('li'); el.textContent = t; return el; };

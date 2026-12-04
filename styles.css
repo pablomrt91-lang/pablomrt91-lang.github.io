@@ -222,8 +222,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transition: color .3s;
 }
 .about-contact:hover { color: var(--ink); }
+.about-contact:hover .about-arrow { animation: none; transform: translateX(0.3em); transition: transform .4s var(--ease-expo); }
 .about-arrow { display: inline-block; margin-left: 0.4em; animation: about-arrow 1.8s var(--ease-expo) infinite; }
-@keyframes about-arrow { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(0.22em); } }
+@keyframes about-arrow { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateX(0.25em); } }
 @media (prefers-reduced-motion: reduce) { .about-arrow { animation: none; } }
 
 .about-cols {
