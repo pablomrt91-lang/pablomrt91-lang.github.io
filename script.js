@@ -160,83 +160,139 @@ function buildDrawn(fig, img, cfg) {
 }
 
 // ---------- Animaciones dibujadas en SVG ----------
-// 'anim:jt-curva': detalle del remate de la T de Josema Trujillo. Un cursor coge el manejador
-// de la curva y tira de él hacia fuera: la curva se vuelve más cuadrada, como en el logo final.
+// 'anim:jt-curva': el monograma JT en vectores (nodos y manejadores, como en Illustrator).
+// Plano general → la cámara se acerca al remate de la T, un cursor tira del manejador y la curva
+// se vuelve más cuadrada → viaja al remate de abajo de la J y hace lo mismo → vuelve al plano general.
 const ANIMS = {
   'jt-curva'(fig) {
     const NS = 'http://www.w3.org/2000/svg';
     const BLUE = '#4a7cf7';
-    const S = 0.1875;                 // inclinación de la cursiva (dx por cada px de alto)
-    const A = [358, 235];             // nodo del que sale el manejador
-    const B = [448, 404];             // nodo de abajo
-    const C1 = [449, 318];            // manejador (fijo) del nodo de abajo
-    const H0 = 378, H1 = 479;         // manejador: de curva suave a curva cuadrada (x)
-    const yAt = (x0, y0, y) => x0 - S * (y - y0);   // recta inclinada que pasa por (x0, y0)
+    // Coordenadas del dibujo (las del plano de vectores original)
+    const T_NODE = [889, 228], T_H = [905, 988, 1000];      // manejador de la T: suave → cuadrado (y se pasa un poco)
+    const J_NODE = [271, 1065], J_H = [205, 148, 138];      // manejador de abajo de la J
+    const VIEWS = {
+      all: [83, 111, 1000],     // x, y, lado (encuadre cuadrado)
+      t: [606, 115, 500],
+      j: [102, 742, 440],
+    };
+    const NODES = [[305, 158], [490, 158], [639, 158], [616, 277], [508, 891], J_NODE, [144, 963], [295, 933],
+      [270, 1013], [330, 920], [465, 228], [424, 228], [299, 368], [269, 368],
+      [673, 158], [1031, 158], [993, 368], [963, 368], T_NODE, [834, 228], [742, 747], [767, 854], [769, 872], [546, 872]];
+    const HANDLES = [[[144, 963], [165, 873]], [[144, 963], [136, 997]], [[295, 933], [285, 863]], [[330, 920], [320, 983]],
+      [[270, 1013], [291, 1009]], [[424, 228], [322, 228]], [[742, 747], [726, 843]], [[767, 854], [747, 853]]];
     fig.classList.add('is-anim');
     fig.dataset.solo = '1';
     const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '20 100 600 600');   // cuadrada
     svg.setAttribute('class', 'anim-svg');
     svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'Josema Trujillo: ajuste de la curva del remate de la T');
+    svg.setAttribute('aria-label', 'Josema Trujillo: ajuste de las curvas del monograma JT');
     svg.innerHTML = `
-      <g fill="none" stroke="#141414" stroke-width="1.4" stroke-linejoin="miter">
-        <path d="M-20 150 L55 150 L${yAt(55, 150, 760)} 760"/>
-        <path class="c-shape"/>
+      <g class="c-ink" fill="none" stroke="#141414" stroke-linejoin="miter">
+        <path class="c-j"/>
+        <path class="c-t"/>
       </g>
-      <g class="c-handle" stroke="${BLUE}" stroke-width="1.2">
-        <line class="c-hline" x1="${A[0]}" y1="${A[1]}"/>
-        <circle class="c-hdot" r="5" fill="${BLUE}"/>
+      <g class="c-hand" stroke="${BLUE}" fill="${BLUE}">
+        ${HANDLES.map(([n, h]) => `<line x1="${n[0]}" y1="${n[1]}" x2="${h[0]}" y2="${h[1]}"/><circle cx="${h[0]}" cy="${h[1]}"/>`).join('')}
+        <line class="c-tl" x1="${T_NODE[0]}" y1="${T_NODE[1]}" y2="${T_NODE[1]}"/><circle class="c-td" cy="${T_NODE[1]}"/>
+        <line class="c-jl" x1="${J_NODE[0]}" y1="${J_NODE[1]}" y2="${J_NODE[1]}"/><circle class="c-jd" cy="${J_NODE[1]}"/>
       </g>
-      <g fill="#fff" stroke="${BLUE}" stroke-width="1.4">
-        ${[[55, 150], [28, 294], [97, 150], [530, 150], [484, 404], [448, 404], A, [292, 235]]
-          .map(([x, y]) => `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9"/>`).join('')}
-      </g>
-      <image class="c-cursor" href="images/cursor-pluma@2x.png" width="44" height="44"/>`;
+      <g class="c-nodes" fill="#fff" stroke="${BLUE}">${NODES.map(() => '<rect/>').join('')}</g>
+      <image class="c-cursor" href="images/cursor-pluma@2x.png"/>`;
     fig.appendChild(svg);
-    const shape = svg.querySelector('.c-shape');
-    const hline = svg.querySelector('.c-hline');
-    const hdot = svg.querySelector('.c-hdot');
-    const cursor = svg.querySelector('.c-cursor');
-    const draw = (hx, cx, cy, press) => {
-      shape.setAttribute('d', `M${yAt(97, 150, 760)} 760 L97 150 L530 150 L484 404 L${B[0]} ${B[1]} ` +
-        `C${C1[0]} ${C1[1]} ${hx} ${A[1]} ${A[0]} ${A[1]} L292 235 L${yAt(292, 235, 760)} 760`);
-      hline.setAttribute('x2', hx); hline.setAttribute('y2', A[1]);
-      hdot.setAttribute('cx', hx); hdot.setAttribute('cy', A[1]);
-      hdot.setAttribute('r', press ? 6.5 : 5);
-      // la punta de la pluma (5,4 de 32) cae justo en el punto
-      cursor.setAttribute('x', cx - 44 * 5 / 32); cursor.setAttribute('y', cy - 44 * 4 / 32);
+    const q = (c) => svg.querySelector(c);
+    const pj = q('.c-j'), pt = q('.c-t'), ink = q('.c-ink'), hand = q('.c-hand');
+    const tl = q('.c-tl'), td = q('.c-td'), jl = q('.c-jl'), jd = q('.c-jd');
+    const rects = [...svg.querySelectorAll('.c-nodes rect')], nodesG = q('.c-nodes');
+    const dots = [...hand.querySelectorAll('circle')];
+    const cursor = q('.c-cursor');
+
+    // cámara: [x, y, lado]; th, jh: posición x de cada manejador; cur: [x, y, pulsado] o null
+    const draw = (cam, th, jh, cur) => {
+      const [vx, vy, vw] = cam;
+      svg.setAttribute('viewBox', `${vx} ${vy} ${vw} ${vw}`);
+      const k = vw / 600;   // así trazos, nodos y cursor miden lo mismo en pantalla con cualquier zoom
+      pj.setAttribute('d', `M305 158 L639 158 L508 891 C485 1010 380 1065 271 1065 C${jh} 1065 136 997 144 963 ` +
+        'C165 873 285 863 295 933 C250 925 215 1012 270 1013 C291 1009 320 983 330 920 L465 228 L424 228 C322 228 320 320 299 368 L269 368 Z');
+      pt.setAttribute('d', `M673 158 L1031 158 L993 368 L963 368 C964 335 ${th} 228 889 228 L834 228 L742 747 C726 843 747 853 767 854 L769 872 L546 872 Z`);
+      ink.setAttribute('stroke-width', 1.4 * k);
+      hand.setAttribute('stroke-width', 1.2 * k);
+      nodesG.setAttribute('stroke-width', 1.4 * k);
+      tl.setAttribute('x2', th); td.setAttribute('cx', th);
+      jl.setAttribute('x2', jh); jd.setAttribute('cx', jh);
+      dots.forEach((d) => d.setAttribute('r', 4 * k));
+      const r = 4.5 * k;
+      rects.forEach((el, i) => {
+        el.setAttribute('x', NODES[i][0] - r); el.setAttribute('y', NODES[i][1] - r);
+        el.setAttribute('width', 2 * r); el.setAttribute('height', 2 * r);
+      });
+      if (cur) {
+        if (cur[2]) (cur[3] === 't' ? td : jd).setAttribute('r', 5.5 * k);
+        const cw = 44 * k;
+        cursor.setAttribute('width', cw); cursor.setAttribute('height', cw);
+        // la punta de la pluma (5,4 de 32) cae justo en el punto
+        cursor.setAttribute('x', cur[0] - cw * 5 / 32); cursor.setAttribute('y', cur[1] - cw * 4 / 32);
+        cursor.style.display = '';
+      } else cursor.style.display = 'none';
     };
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const out = (t) => 1 - Math.pow(1 - t, 3);
     const lerp = (a, b, t) => a + (b - a) * t;
-    const OFF = [660, 720];   // cursor fuera de cuadro
-    // Guion (ms): llega → coge → tira (se pasa un poco y vuelve) → suelta → se va → espera → vuelve a la curva suave
-    const T = [900, 250, 1500, 250, 900, 1800, 900];
-    const total = T.reduce((a, b) => a + b, 0);
+    // viaje de cámara: el centro se desliza y el zoom cambia de forma proporcional (con un pequeño
+    // alejamiento a mitad de camino cuando va de un detalle a otro)
+    const travel = (A, B, k, lift = 0) => {
+      const e = ease(k);
+      const ca = [A[0] + A[2] / 2, A[1] + A[2] / 2], cb = [B[0] + B[2] / 2, B[1] + B[2] / 2];
+      const w = A[2] * Math.pow(B[2] / A[2], e) * (1 + lift * Math.sin(Math.PI * e));
+      const cx = lerp(ca[0], cb[0], e), cy = lerp(ca[1], cb[1], e);
+      return [cx - w / 2, cy - w / 2, w];
+    };
+    // acción en un detalle: llega el cursor → coge el manejador → tira (se pasa y vuelve) → suelta → se va
+    const ACT = [900, 250, 1500, 300, 850];
+    const ACT_T = ACT.reduce((a, b) => a + b, 0);
+    const act = (ms, cam, node, H, which) => {
+      const off = [cam[0] + cam[2] * 1.08, cam[1] + cam[2] * 1.15];
+      const y = node[1];
+      let t = ms;
+      if (t < ACT[0]) { const k = ease(t / ACT[0]); return { h: H[0], cur: [lerp(off[0], H[0], k), lerp(off[1], y, k), false, which] }; }
+      t -= ACT[0];
+      if (t < ACT[1]) return { h: H[0], cur: [H[0], y, true, which] };
+      t -= ACT[1];
+      if (t < ACT[2]) {
+        const k = t / ACT[2];
+        const x = k < 0.75 ? lerp(H[0], H[2], ease(k / 0.75)) : lerp(H[2], H[1], out((k - 0.75) / 0.25));
+        return { h: x, cur: [x, y, true, which] };
+      }
+      t -= ACT[2];
+      if (t < ACT[3]) return { h: H[1], cur: [H[1], y, false, which] };
+      t -= ACT[3];
+      const k = ease(Math.min(1, t / ACT[4]));
+      return { h: H[1], cur: [lerp(H[1], off[0], k), lerp(y, off[1], k), false, which] };
+    };
+    // Guion (ms)
+    const P = { hold: 1300, toT: 1500, t: ACT_T, toJ: 1800, j: ACT_T, back: 1500, rest: 1500, reset: 900 };
+    const total = Object.values(P).reduce((a, b) => a + b, 0);
     const frame = (ms) => {
       let t = ms;
-      if ((t -= 0) < T[0]) { const k = ease(t / T[0]); return draw(H0, lerp(OFF[0], H0, k), lerp(OFF[1], A[1], k), false); }
-      t -= T[0];
-      if (t < T[1]) return draw(H0, H0, A[1], true);
-      t -= T[1];
-      if (t < T[2]) {
-        const k = t / T[2];
-        // tira con un pequeño rebote al final
-        const x = k < 0.75 ? lerp(H0, H1 + 14, ease(k / 0.75)) : lerp(H1 + 14, H1, out((k - 0.75) / 0.25));
-        return draw(x, x, A[1], true);
-      }
-      t -= T[2];
-      if (t < T[3]) return draw(H1, H1, A[1], false);
-      t -= T[3];
-      if (t < T[4]) { const k = ease(t / T[4]); return draw(H1, lerp(H1, OFF[0], k), lerp(A[1], OFF[1], k), false); }
-      t -= T[4];
-      if (t < T[5]) return draw(H1, OFF[0], OFF[1], false);
-      t -= T[5];
-      const k = ease(Math.min(1, t / T[6]));
-      return draw(lerp(H1, H0, k), OFF[0], OFF[1], false);
+      const V = VIEWS;
+      if (t < P.hold) return draw(V.all, T_H[0], J_H[0], null);
+      t -= P.hold;
+      if (t < P.toT) return draw(travel(V.all, V.t, t / P.toT), T_H[0], J_H[0], null);
+      t -= P.toT;
+      if (t < P.t) { const a = act(t, V.t, T_NODE, T_H, 't'); return draw(V.t, a.h, J_H[0], a.cur); }
+      t -= P.t;
+      if (t < P.toJ) return draw(travel(V.t, V.j, t / P.toJ, 0.45), T_H[1], J_H[0], null);
+      t -= P.toJ;
+      if (t < P.j) { const a = act(t, V.j, J_NODE, J_H, 'j'); return draw(V.j, T_H[1], a.h, a.cur); }
+      t -= P.j;
+      if (t < P.back) return draw(travel(V.j, V.all, t / P.back), T_H[1], J_H[1], null);
+      t -= P.back;
+      if (t < P.rest) return draw(V.all, T_H[1], J_H[1], null);
+      t -= P.rest;
+      // vuelve con suavidad a las curvas de partida para empezar otra vez
+      const k = ease(Math.min(1, t / P.reset));
+      return draw(V.all, lerp(T_H[1], T_H[0], k), lerp(J_H[1], J_H[0], k), null);
     };
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(H1, OFF[0], OFF[1], false); return null; }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(VIEWS.all, T_H[1], J_H[1], null); return null; }
     frame(0);
     let raf = 0, t0 = 0, running = false;
     const tick = (now) => { frame((now - t0) % total); raf = requestAnimationFrame(tick); };
