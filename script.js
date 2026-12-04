@@ -180,7 +180,6 @@ const ANIMS = {
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', 'Josema Trujillo: ajuste de la curva del remate de la T');
     svg.innerHTML = `
-      <rect x="0" y="0" width="700" height="800" fill="#efe6d6"/>
       <g fill="none" stroke="#141414" stroke-width="1.4" stroke-linejoin="miter">
         <path d="M-20 150 L55 150 L${yAt(55, 150, 760)} 760"/>
         <path class="c-shape"/>

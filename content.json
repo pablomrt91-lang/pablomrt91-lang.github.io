@@ -116,8 +116,8 @@
       "media": [
         "build:images/jt-construccion-2.webp|images/jt-construccion-3.webp|images/jt-construccion-4.webp|images/jt-construccion-5.webp",
         "row:anim:jt-curva|images/jt-rotulo.jpg",
-        "images/jt-delantal.jpg",
-        "row:images/jt-tarjeta-pinza.jpg|images/jt-tarjetas.jpg"
+        "row:images/jt-tarjeta-pinza.jpg|images/jt-tarjetas.jpg",
+        "images/jt-delantal.jpg"
       ],
       "cardSkip": []
     },
