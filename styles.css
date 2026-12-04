@@ -391,6 +391,22 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   object-fit: contain;
 }
 
+/* Construcción del logotipo (capas que entran con un barrido inclinado) */
+.pv-media figure.is-build { background: var(--bg); }
+.build-stage { position: relative; width: 100%; }
+.build-sizer { display: block; width: 100%; height: auto; max-height: none; visibility: hidden; }
+.build-layer {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain;
+  /* oculta: el borde del barrido está a la izquierda, inclinado como la cursiva */
+  clip-path: polygon(0 0, 0 0, -14% 100%, -14% 100%);
+  transition: clip-path 1.1s cubic-bezier(.65, 0, .35, 1), opacity .6s ease;
+  will-change: clip-path, opacity;
+}
+.build-layer.is-in { clip-path: polygon(0 0, 114% 0, 100% 100%, -14% 100%); }
+.build-layer.is-gone { opacity: 0; }
+.build-layer.no-anim { transition: none; }
+@media (prefers-reduced-motion: reduce) { .build-layer { transition: none; } }
+
 /* Fila de fotos a la misma altura (cada una con su proporción) */
 .pv-media figure.is-row { background: none; gap: var(--gap); align-items: flex-start; }
 .pv-media figure.is-row img { min-width: 0; width: 0; height: auto; max-height: none; }

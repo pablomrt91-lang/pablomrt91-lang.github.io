@@ -9,6 +9,7 @@
  *   'row:a.jpg|b.jpg'        varias en una fila, a la misma altura (cada una con su proporción)
  *   'images/video.mp4'       vídeo en bucle
  *   'flip:...'               animación de logos girando (ver buildFlip)
+ *   'build:a|b|c...'         construcción de un logo: capas del mismo tamaño que entran con un barrido inclinado (ver buildBuild)
  */
 
 let PROJECTS = {};
@@ -20,6 +21,7 @@ const R = (src) => PREVIEW_MAP[src] || src;
 const isVideo = (src) => /\.mp4$/i.test(src);
 const isFlip = (src) => src.startsWith('flip:');
 const isFull = (src) => src.startsWith('full:');
+const isBuild = (src) => src.startsWith('build:');
 // 'row:a|b' = varias fotos en una misma fila, a la misma altura (cada una con su proporción)
 const isRow = (src) => src.startsWith('row:');
 
@@ -153,6 +155,74 @@ function buildDrawn(fig, img, cfg) {
   }, { threshold: [0, 0.85] });
   io.observe(wrap);
   drawObservers.push(io);
+}
+
+// Construcción de un logotipo: cada capa (PNG/WebP transparente, todas del mismo tamaño) entra
+// con un barrido inclinado como la cursiva del monograma y, al terminar, las anteriores se desvanecen.
+// Al acabar se queda un rato el logo final y vuelve a empezar. Solo corre mientras se ve.
+const BUILD_WIPE = 1100;   // duración de cada barrido (ms)
+const BUILD_GAP = 450;     // pausa entre capas (ms)
+const BUILD_HOLD = 2600;   // tiempo que se queda el logo final (ms)
+let buildRuns = [];
+
+function stopBuilds() {
+  buildRuns.forEach((r) => r.stop());
+  buildRuns = [];
+}
+
+function buildBuild(fig, src, title) {
+  const layers = src.slice(6).split('|');
+  fig.classList.add('is-build');
+  fig.dataset.solo = '1';
+  const stage = document.createElement('div');
+  stage.className = 'build-stage';
+  // la última capa, invisible, da el tamaño a la caja
+  const sizer = document.createElement('img');
+  sizer.className = 'build-sizer';
+  sizer.alt = `${title}, construcción del logotipo`;
+  sizer.src = R(layers[layers.length - 1]);
+  stage.appendChild(sizer);
+  const imgs = layers.map((l) => {
+    const img = document.createElement('img');
+    img.className = 'build-layer';
+    img.alt = '';
+    img.src = R(l);
+    stage.appendChild(img);
+    return img;
+  });
+  fig.appendChild(stage);
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    imgs[imgs.length - 1].classList.add('is-in');
+    return;
+  }
+  let timers = [];
+  let running = false;
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const reset = () => {
+    timers.forEach(clearTimeout); timers = [];
+    imgs.forEach((im) => { im.classList.add('no-anim'); im.classList.remove('is-in', 'is-gone'); });
+    void stage.offsetWidth;   // aplica el estado inicial sin animar
+    imgs.forEach((im) => im.classList.remove('no-anim'));
+  };
+  const play = () => {
+    reset();
+    let t = 300;
+    imgs.forEach((im, i) => {
+      later(() => im.classList.add('is-in'), t);
+      if (i > 0) later(() => imgs.slice(0, i).forEach((x) => x.classList.add('is-gone')), t + BUILD_WIPE);
+      t += BUILD_WIPE + BUILD_GAP;
+    });
+    // el logo final se queda y, tras una pausa, se desvanece y vuelve a empezar
+    later(() => imgs[imgs.length - 1].classList.add('is-gone'), t + BUILD_HOLD);
+    later(() => { if (running) play(); }, t + BUILD_HOLD + 700);
+  };
+  const io = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && e.intersectionRatio >= 0.5) { if (!running) { running = true; play(); } }
+    else if (!e.isIntersecting && running) { running = false; reset(); }
+  }, { threshold: [0, 0.5] });
+  io.observe(stage);
+  buildRuns.push({ stop: () => { running = false; io.disconnect(); timers.forEach(clearTimeout); } });
 }
 
 // Empareja las fotos verticales seguidas de dos en dos (escritorio: dos a lo ancho).
@@ -514,12 +584,15 @@ function initSite() {
     const media = $('pvMedia');
     stopFlips();
     stopDraws();
+    stopBuilds();
     // en móvil, un proyecto puede tener otro orden de fotos (mediaMobile en content.json)
     const list = (p.mediaMobile && matchMedia('(max-width: 760px)').matches) ? p.mediaMobile : p.media;
     media.replaceChildren(...list.map((src, i) => {
       const fig = document.createElement('figure');
       if (isFlip(src)) {
         buildFlip(fig, src, p.title);
+      } else if (isBuild(src)) {
+        buildBuild(fig, src, p.title);
       } else if (isRow(src)) {
         fig.classList.add('is-row');
         src.slice(4).split('|').forEach((s, k) => {
@@ -590,6 +663,7 @@ function initSite() {
   function closeProject({ restoreFocus = true } = {}) {
     stopFlips();
     stopDraws();
+    stopBuilds();
     view.querySelectorAll('video').forEach((v) => v.pause());
     view.classList.remove('active');
     view.setAttribute('aria-hidden', 'true');
@@ -633,7 +707,7 @@ function initSite() {
     const skip = p.cardSkip || [];
     const frames = [cover, ...p.media.flatMap((src) => (isRow(src) ? src.slice(4).split('|') : [src]))
       .map((src) => src.replace(/^full:/, ''))
-      .filter((src) => src !== p.cover && !isVideo(src) && !isFlip(src) && !skip.includes(src))
+      .filter((src) => src !== p.cover && !isVideo(src) && !isFlip(src) && !isBuild(src) && !skip.includes(src))
       .map((src) => R(CARD_ALT[src] || src)), ...(CARD_EXTRA[el.dataset.id] || [])];
     if (frames.length < 2) return;
 
