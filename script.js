@@ -320,7 +320,6 @@ function initPhoto({ drop = true } = {}) {
   // Arrastrar y lanzar
   img.addEventListener('pointerdown', (e) => {
     e.preventDefault();
-    askTilt();
     img.setPointerCapture(e.pointerId);
     measure();
     dragging = true;
@@ -346,6 +345,7 @@ function initPhoto({ drop = true } = {}) {
     if (!dragging) return;
     dragging = false;
     img.classList.remove('is-dragging');
+    askTilt();
     const h0 = hist[0], h1p = hist[hist.length - 1];
     const dt = Math.max(0.016, (h1p.t - h0.t) / 1000);
     vx = Math.max(-2500, Math.min(2500, (h1p.x - h0.x) / dt));
@@ -369,9 +369,14 @@ function initPhoto({ drop = true } = {}) {
   const askTilt = () => {
     if (asked || typeof DeviceOrientationEvent === 'undefined' || typeof DeviceOrientationEvent.requestPermission !== 'function') return;
     asked = true;
-    DeviceOrientationEvent.requestPermission().catch(() => {});
+    DeviceOrientationEvent.requestPermission().catch(() => { asked = false; });   // si no se pudo pedir, se vuelve a intentar en el siguiente toque
   };
-  if (matchMedia('(pointer: coarse)').matches) window.addEventListener('deviceorientation', onTilt);
+  if (matchMedia('(pointer: coarse)').matches) {
+    window.addEventListener('deviceorientation', onTilt);
+    // Safari solo deja pedir el permiso al soltar un toque (no al apoyarlo): se pide con el primer toque en cualquier sitio
+    document.addEventListener('touchend', askTilt, { passive: true });
+    document.addEventListener('click', askTilt);
+  }
   window.addEventListener('resize', () => {
     const wasOnLedge = Math.abs(y - ledge) < 2;
     measure(); x = Math.min(x, maxX);
