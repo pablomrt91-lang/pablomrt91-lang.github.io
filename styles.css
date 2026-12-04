@@ -216,9 +216,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .about-cols {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
   gap: 32px var(--gap);
-  max-width: 640px;
+  max-width: calc(var(--cols, 2) * 320px);
 }
 
 .about-cols h3 {
@@ -574,3 +574,10 @@ html.anim .project.in .project-title,
 html.anim .project.in .project-tags { opacity: 1; }
 
 [hidden] { display: none !important; }
+
+/* Logotipo subido desde el CMS */
+.logo.has-image img { display: block; height: var(--logo-h, 1.4em); width: auto; max-width: 40vw; object-fit: contain; }
+
+/* Bloques extra (CMS) */
+.extra-block { padding-top: 0; }
+.extra-text { color: var(--muted); max-width: 60ch; margin-top: -12px; margin-bottom: 16px; white-space: pre-line; }

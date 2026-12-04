@@ -193,20 +193,57 @@ function renderSite(c) {
   PROJECTS = {};
   c.projects.forEach((p) => { PROJECTS[p.id] = p; });
 
+  const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
+
+  // ---- Cabecera: logotipo (imagen subida o el nombre animado), rol y menú ----
+  const logo = $('logo');
+  if (site.logo) {
+    const img = el('img');
+    img.src = R(site.logo);
+    img.alt = 'Pablo Martín';
+    if (site.logoHeight) img.style.setProperty('--logo-h', `${parseFloat(site.logoHeight)}px`);
+    logo.replaceChildren(img);
+    logo.classList.add('has-image');
+  }
   $('siteRole').textContent = site.role;
+  const nav = site.nav && site.nav.length ? site.nav : [{ label: 'About', url: '#about' }, { label: 'Contact', url: '#contact' }];
+  const navLink = (l, inProject) => {
+    const a = el('a', '', l.label);
+    a.href = l.url;
+    if (/^#./.test(l.url)) { if (inProject) a.dataset.goto = l.url.slice(1); }
+    else { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  };
+  $('siteNav').replaceChildren(...nav.map((l) => navLink(l, false)));
+  $('pvNav').replaceChildren(...nav.map((l) => navLink(l, true)));
+
+  // ---- Contenido ----
   $('introText').textContent = site.intro;
   $('aboutLead').textContent = site.aboutLead;
-  $('aboutServicesTitle').textContent = site.aboutServicesTitle;
-  $('aboutClientsTitle').textContent = site.aboutClientsTitle;
-  const li = (t) => { const el = document.createElement('li'); el.textContent = t; return el; };
-  $('aboutServices').replaceChildren(...(site.aboutServices || []).map(li));
-  $('aboutClients').replaceChildren(...(site.aboutClients || []).map(li));
-  // una columna sin elementos no se muestra; si las dos están vacías, desaparece el bloque entero
-  const sv = !!(site.aboutServices || []).length && site.aboutServicesShow !== false;
-  const cl = !!(site.aboutClients || []).length && site.aboutClientsShow !== false;
-  $('aboutServices').parentElement.hidden = !sv;
-  $('aboutClients').parentElement.hidden = !cl;
-  document.querySelector('.about-cols').hidden = !sv && !cl;
+  // columnas de About: las ocultas o vacías no se muestran
+  const cols = (site.aboutCols || []).filter((col) => col.show !== false && (col.items || []).length);
+  const colsBox = $('aboutCols');
+  colsBox.replaceChildren(...cols.map((col) => {
+    const d = el('div');
+    if (col.title) d.append(el('h3', '', col.title));
+    const ul = el('ul');
+    col.items.forEach((t) => ul.append(el('li', '', t)));
+    d.append(ul);
+    return d;
+  }));
+  colsBox.style.setProperty('--cols', Math.min(cols.length, 4) || 1);
+  colsBox.hidden = !cols.length;
+  // bloques extra debajo de About (título a la izquierda y texto a la derecha, como About)
+  const blocks = (site.blocks || []).filter((b) => b.show !== false && (b.title || b.text));
+  $('extraBlocks').replaceChildren(...blocks.map((b, i) => {
+    const sec = el('section', 'about extra-block');
+    sec.id = `bloque-${i + 1}`;
+    sec.append(el('h2', 'section-label', b.title || ''));
+    const body = el('div', 'about-body');
+    String(b.text || '').split(/\n\s*\n/).filter(Boolean).forEach((par, k) => body.append(el('p', k === 0 ? 'about-lead' : 'extra-text', par)));
+    sec.append(body);
+    return sec;
+  }));
 
   const mail = `mailto:${site.email}`;
   $('mailLink').textContent = site.email;
@@ -561,12 +598,14 @@ function initSite() {
   }
 
   // About y Contact dentro de un proyecto: cierra el proyecto y baja a esa sección
-  view.querySelectorAll('[data-goto]').forEach((a) => a.addEventListener('click', (e) => {
+  view.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-goto]');
+    if (!a) return;
     e.preventDefault();
     closeProject({ restoreFocus: false });
     const target = document.getElementById(a.dataset.goto);
     if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-  }));
+  });
 
   document.querySelectorAll('.project').forEach((el) => {
     el.addEventListener('click', (e) => {

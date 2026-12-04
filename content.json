@@ -1,24 +1,43 @@
 {
   "site": {
+    "logo": "",
+    "logoHeight": "",
     "role": "Visual & Brand Designer",
+    "nav": [
+      {
+        "label": "About",
+        "url": "#about"
+      },
+      {
+        "label": "Contact",
+        "url": "#contact"
+      }
+    ],
     "intro": "Diseño identidades de marca con carácter propio.",
     "aboutLead": "Soy Pablo, diseñador visual de Málaga. Llevo 4 años ayudando a marcas y proyectos culturales a encontrar su identidad. Diseño con intención, buscando el equilibrio entre estética, funcionalidad y escalabilidad.",
-    "aboutServicesTitle": "Qué hago",
-    "aboutServicesShow": false,
-    "aboutServices": [
-      "Identidad de marca",
-      "Packaging",
-      "Diseño digital"
-    ],
-    "aboutClientsTitle": "Clientes",
-    "aboutClientsShow": false,
-    "aboutClients": [
-      "Lavara Olivos",
-      "La Despensa de Victoria",
-      "Virginia de Luna"
-    ],
-    "email": "hola@pablomartin.design",
     "cta": "Háblame de tu proyecto",
+    "aboutCols": [
+      {
+        "title": "Qué hago",
+        "items": [
+          "Identidad de marca",
+          "Packaging",
+          "Diseño digital"
+        ],
+        "show": false
+      },
+      {
+        "title": "Clientes",
+        "items": [
+          "Lavara Olivos",
+          "La Despensa de Victoria",
+          "Virginia de Luna"
+        ],
+        "show": false
+      }
+    ],
+    "blocks": [],
+    "email": "hola@pablomartin.design",
     "links": [
       {
         "label": "Instagram",

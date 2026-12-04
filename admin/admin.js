@@ -23,7 +23,7 @@
   const pending = new Map(); // ruta → { blob, url } fotos nuevas aún sin publicar
   const local = new Map();   // ruta → url  (fotos ya publicadas en esta sesión: GitHub Pages tarda en servirlas)
   const sizes = new Map();   // ruta → 'v' | 'h'  (para el esquema de maquetación)
-  let view = 'site';
+  let view = 'body';         // header | body | footer | id de proyecto
 
   // ---------- utilidades ----------
   function h(tag, props = {}, ...kids) {
@@ -179,6 +179,11 @@
       pending.set(path, { blob: file, url: URL.createObjectURL(file) });
       return path;
     }
+    if (file.type === 'image/svg+xml') {   // logotipos en SVG: se suben tal cual, sin convertir
+      const path = `images/${base}-${stamp}.svg`;
+      pending.set(path, { blob: file, url: URL.createObjectURL(file) });
+      return path;
+    }
     const bmp = await createImageBitmap(file);
     const k = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
     const w = Math.round(bmp.width * k);
@@ -239,7 +244,8 @@
   function render() {
     renderNav();
     const ed = $('editor');
-    ed.replaceChildren(view === 'site' ? siteEditor() : projectEditor(project()));
+    const editors = { header: headerEditor, body: bodyEditor, footer: footerEditor };
+    ed.replaceChildren(editors[view] ? editors[view]() : projectEditor(project()));
   }
 
   function renderNav() {
@@ -286,34 +292,129 @@
     return h('label', { class: 'check show-toggle' }, cb, label);
   }
 
-  function siteEditor() {
-    const s = content.site;
-    const links = h('div', { class: 'links' });
-    const drawLinks = () => links.replaceChildren(
-      ...s.links.map((l, i) => h('div', { class: 'link-row' },
-        (() => { const x = h('input', { type: 'text', placeholder: 'Nombre (p. ej. Instagram)' }); x.value = l.label; x.oninput = () => { l.label = x.value; changed(); }; return x; })(),
-        (() => { const x = h('input', { type: 'url', placeholder: 'https://…' }); x.value = l.url; x.oninput = () => { l.url = x.value; changed(); }; return x; })(),
-        h('button', { type: 'button', class: 'btn btn-icon btn-danger', title: 'Quitar enlace', text: '✕', onclick: () => { s.links.splice(i, 1); drawLinks(); changed(); } }),
+  // Lista editable de enlaces { label, url }
+  // Contenido antiguo (columnas fijas) → columnas que se pueden añadir
+  function migrate(c) {
+    const s = c.site;
+    if (!s.aboutCols && (s.aboutServices || s.aboutClients)) {
+      s.aboutCols = [
+        { title: s.aboutServicesTitle || '', items: s.aboutServices || [], show: s.aboutServicesShow !== false },
+        { title: s.aboutClientsTitle || '', items: s.aboutClients || [], show: s.aboutClientsShow !== false },
+      ];
+      ['aboutServicesTitle', 'aboutServices', 'aboutServicesShow', 'aboutClientsTitle', 'aboutClients', 'aboutClientsShow'].forEach((k) => delete s[k]);
+    }
+    if (!s.nav) s.nav = [{ label: 'About', url: '#about' }, { label: 'Contact', url: '#contact' }];
+    if (!s.blocks) s.blocks = [];
+    return c;
+  }
+
+  function linkList(arr, { placeholder = 'Nombre', urlPlaceholder = 'https://…', addText = '+ Añadir enlace', fresh = () => ({ label: '', url: 'https://' }) } = {}) {
+    const box = h('div', { class: 'links' });
+    const draw = () => box.replaceChildren(
+      ...arr.map((l, i) => h('div', { class: 'link-row' },
+        (() => { const x = h('input', { type: 'text', placeholder }); x.value = l.label; x.oninput = () => { l.label = x.value; changed(); }; return x; })(),
+        (() => { const x = h('input', { type: 'text', placeholder: urlPlaceholder }); x.value = l.url; x.oninput = () => { l.url = x.value; changed(); }; return x; })(),
+        h('button', { type: 'button', class: 'btn btn-icon', title: 'Subir', text: '↑', disabled: i === 0, onclick: () => { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; draw(); changed(); } }),
+        h('button', { type: 'button', class: 'btn btn-icon btn-danger', title: 'Quitar', text: '✕', onclick: () => { arr.splice(i, 1); draw(); changed(); } }),
       )),
-      h('div', {}, h('button', { type: 'button', class: 'btn btn-small', text: '+ Añadir enlace', onclick: () => { s.links.push({ label: '', url: 'https://' }); drawLinks(); changed(); } })),
+      h('div', {}, h('button', { type: 'button', class: 'btn btn-small', text: addText, onclick: () => { arr.push(fresh()); draw(); changed(); } })),
     );
-    drawLinks();
+    draw();
+    return box;
+  }
+
+  // Tarjetas que se pueden añadir, ocultar, mover y quitar (columnas y bloques)
+  function cardList(arr, { name, fresh, fields }) {
+    const box = h('div', { class: 'cards' });
+    const draw = () => box.replaceChildren(
+      ...arr.map((it, i) => h('div', { class: `card ${it.show === false ? 'is-off' : ''}` },
+        h('div', { class: 'card-head' },
+          h('strong', { text: `${name} ${i + 1}` }),
+          showToggle('Mostrar', it, 'show', { onChange: draw }),
+          h('span', { class: 'spacer' }),
+          h('button', { type: 'button', class: 'btn btn-icon', title: 'Subir', text: '↑', disabled: i === 0, onclick: () => { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; draw(); changed(); } }),
+          h('button', { type: 'button', class: 'btn btn-icon', title: 'Bajar', text: '↓', disabled: i === arr.length - 1, onclick: () => { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; draw(); changed(); } }),
+          h('button', { type: 'button', class: 'btn btn-icon btn-danger', title: `Eliminar ${name.toLowerCase()}`, text: '✕', onclick: () => { if (!confirm(`¿Eliminar ${name.toLowerCase()} ${i + 1}?`)) return; arr.splice(i, 1); draw(); changed(); } })),
+        ...fields(it))),
+      h('div', {}, h('button', { type: 'button', class: 'btn btn-small', text: `+ Añadir ${name.toLowerCase()}`, onclick: () => { arr.push(fresh()); draw(); changed(); } })),
+    );
+    draw();
+    return box;
+  }
+
+  function headerEditor() {
+    const s = content.site;
+    if (!s.nav) s.nav = [{ label: 'About', url: '#about' }, { label: 'Contact', url: '#contact' }];
+    const pickLogo = () => {
+      const fp = $('filePicker');
+      const prev = fp.accept;
+      fp.multiple = false;
+      fp.accept = 'image/svg+xml,image/png,image/webp,image/jpeg';
+      fp.onchange = async () => {
+        const f = fp.files[0]; fp.value = ''; fp.accept = prev;
+        if (!f) return;
+        try { s.logo = await prepareFile(f, 'logo'); changed(); render(); } catch (e) { alert(`${f.name}: ${e.message || 'no se pudo leer el archivo'}`); }
+      };
+      fp.click();
+    };
     return h('div', { class: 'section' },
-      h('h2', { text: 'Textos de la web' }),
-      h('div', { class: 'section' }, h('h3', { text: 'Cabecera e intro' }),
-        field('Rol', s, 'role', { hint: 'al lado de tu nombre' }),
+      h('h2', { text: 'Cabecera (nav)' }),
+      h('div', { class: 'section' }, h('h3', { text: 'Logotipo' }),
+        h('div', { class: 'logo-pick' },
+          s.logo
+            ? h('div', { class: 'logo-box' }, h('img', { src: url(s.logo), alt: '' }))
+            : h('div', { class: 'logo-box is-text', text: 'Pablo — Martín (nombre animado)' }),
+          h('div', { class: 'logo-actions' },
+            h('button', { type: 'button', class: 'btn btn-small', text: s.logo ? 'Cambiar logotipo' : 'Subir logotipo', onclick: pickLogo }),
+            s.logo ? h('button', { type: 'button', class: 'btn btn-small btn-danger', text: 'Quitar (volver al nombre animado)', onclick: () => { s.logo = ''; changed(); render(); } }) : null,
+            h('span', { class: 'muted', text: 'SVG (mejor), PNG o WebP con fondo transparente.' }))),
+        s.logo ? field('Altura del logotipo en píxeles', s, 'logoHeight', { type: 'number', hint: 'vacío = tamaño automático' }) : null),
+      h('div', { class: 'section' }, h('h3', { text: 'Texto junto al logo' }),
+        field('Rol', s, 'role')),
+      h('div', { class: 'section' }, h('h3', { text: 'Menú' }),
+        h('p', { class: 'muted', text: 'Para ir a una parte de la web usa #about, #contact o #bloque-1, #bloque-2… Para otra web, la dirección completa (https://…).' }),
+        linkList(s.nav, { placeholder: 'Texto (p. ej. About)', urlPlaceholder: '#about o https://…', fresh: () => ({ label: '', url: '#' }) })),
+    );
+  }
+
+  function bodyEditor() {
+    const s = content.site;
+    if (!s.aboutCols) s.aboutCols = [];
+    if (!s.blocks) s.blocks = [];
+    return h('div', { class: 'section' },
+      h('h2', { text: 'Contenido (body)' }),
+      h('div', { class: 'section' }, h('h3', { text: 'Inicio' }),
         field('Frase de inicio', s, 'intro', { area: true })),
       h('div', { class: 'section' }, h('h3', { text: 'About' }),
         field('Presentación', s, 'aboutLead', { area: true }),
-        h('div', { class: 'grid2' },
-          h('div', { class: 'section' }, showToggle('Mostrar esta columna', s, 'aboutServicesShow'), field('Título columna 1', s, 'aboutServicesTitle'), listField('Lista', s, 'aboutServices')),
-          h('div', { class: 'section' }, showToggle('Mostrar esta columna', s, 'aboutClientsShow'), field('Título columna 2', s, 'aboutClientsTitle'), listField('Lista', s, 'aboutClients')))),
-      h('div', { class: 'section' }, h('h3', { text: 'Contacto y pie' }),
-        h('div', { class: 'grid2' },
-          field('Email', s, 'email', { type: 'email' }),
-          field('Texto del botón', s, 'cta', { hint: 'botón negro y botón fijo del móvil' })),
-        h('label', {}, h('span', { text: 'Enlaces' }), links),
-        field('Copyright', s, 'copyright')),
+        field('Texto del botón de contacto', s, 'cta', { hint: 'botón negro y botón fijo del móvil' })),
+      h('div', { class: 'section' }, h('h3', { text: 'Columnas de About' }),
+        h('p', { class: 'muted', text: 'Listas debajo de la presentación (p. ej. Qué hago, Clientes). Las ocultas o vacías no salen.' }),
+        cardList(s.aboutCols, {
+          name: 'Columna',
+          fresh: () => ({ title: '', items: [], show: true }),
+          fields: (it) => [field('Título', it, 'title'), listField('Lista', it, 'items')],
+        })),
+      h('div', { class: 'section' }, h('h3', { text: 'Bloques extra' }),
+        h('p', { class: 'muted', text: 'Secciones nuevas debajo de About, con el título a la izquierda y el texto a la derecha. Deja una línea en blanco para separar párrafos: el primero sale grande y el resto en pequeño.' }),
+        cardList(s.blocks, {
+          name: 'Bloque',
+          fresh: () => ({ title: '', text: '', show: true }),
+          fields: (it) => [field('Título', it, 'title', { hint: 'a la izquierda, p. ej. Premios' }), field('Texto', it, 'text', { area: true })],
+        })),
+    );
+  }
+
+  function footerEditor() {
+    const s = content.site;
+    return h('div', { class: 'section' },
+      h('h2', { text: 'Pie (footer)' }),
+      h('div', { class: 'section' }, h('h3', { text: 'Contacto' }),
+        field('Email', s, 'email', { type: 'email', hint: 'también lo usa el botón de contacto' })),
+      h('div', { class: 'section' }, h('h3', { text: 'Enlaces' }),
+        linkList(s.links, { placeholder: 'Nombre (p. ej. Instagram)' })),
+      h('div', { class: 'section' }, h('h3', { text: 'Copyright' }),
+        field('Texto', s, 'copyright')),
     );
   }
 
@@ -408,7 +509,7 @@
   }
 
   function projectEditor(p) {
-    if (!p) { view = 'site'; return siteEditor(); }
+    if (!p) { view = 'body'; return bodyEditor(); }
     const pick = (path) => {
       const b = h('button', { type: 'button', class: p.cover === path ? 'is-on' : '', title: path, onclick: () => { p.cover = path; changed(); render(); } },
         h('img', { src: url(path), alt: '' }));
@@ -439,7 +540,7 @@
           onclick: () => {
             if (!confirm(`¿Eliminar «${p.title}» de la web? (las fotos no se borran del servidor)`)) return;
             content.projects = content.projects.filter((x) => x !== p);
-            view = 'site'; changed(); render();
+            view = 'body'; changed(); render();
           },
         })),
       showToggle('Mostrar este proyecto en la web', p, 'hidden', { invert: true, onChange: renderNav }),
@@ -480,7 +581,7 @@
   async function connect() {
     $('loginError').textContent = '';
     try {
-      content = await loadRemote();
+      content = migrate(await loadRemote());
       content.projects.forEach((p) => { p.cardSkip = p.cardSkip || []; });
       baseJSON = JSON.stringify(content);
       $('login').hidden = true;
@@ -535,7 +636,7 @@
     document.querySelectorAll('.preview-modes .btn').forEach((x) => x.classList.toggle('is-on', x === b));
     $('preview').classList.toggle('is-mobile', b.dataset.mode === 'mobile');
   }));
-  document.querySelector('.sidebar > .nav-item').addEventListener('click', () => { view = 'site'; render(); });
+  document.querySelectorAll('.sidebar > .nav-item').forEach((b) => b.addEventListener('click', () => { view = b.dataset.view; render(); }));
   $('addProjectBtn').addEventListener('click', () => {
     const p = { id: `p${Date.now().toString(36)}`, title: 'Proyecto nuevo', tags: '', cover: '', coverAlt: '', subtitle: '', category: '', client: '', year: String(new Date().getFullYear()), desc: '', media: [], cardSkip: [] };
     content.projects.push(p);

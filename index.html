@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=73">
+  <link rel="stylesheet" href="styles.css?v=74">
   <script>
     // Animación de entrada (no se activa si el sistema pide reducir movimiento)
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
@@ -27,7 +27,7 @@
       <span class="logo-first" aria-hidden="true">P</span><span class="logo-rest" aria-hidden="true">ablo</span><span class="logo-dash" aria-hidden="true"></span><span class="logo-first" aria-hidden="true">M</span><span class="logo-rest" aria-hidden="true">artín</span>
     </a>
     <span class="site-role" id="siteRole">Visual &amp; Brand Designer</span>
-    <nav class="site-nav" aria-label="Principal">
+    <nav class="site-nav" id="siteNav" aria-label="Principal">
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -54,18 +54,12 @@
       <div class="about-body">
         <p class="about-lead" id="aboutLead"></p>
         <a href="#" class="footer-cta about-cta" id="footerCta"><span class="dot" aria-hidden="true"></span><span id="footerCtaText"></span></a>
-        <div class="about-cols">
-          <div>
-            <h3 id="aboutServicesTitle"></h3>
-            <ul id="aboutServices"></ul>
-          </div>
-          <div>
-            <h3 id="aboutClientsTitle"></h3>
-            <ul id="aboutClients"></ul>
-          </div>
-        </div>
+        <div class="about-cols" id="aboutCols" hidden></div>
       </div>
     </section>
+
+    <!-- Bloques extra (se añaden desde el CMS) -->
+    <div id="extraBlocks"></div>
 
   </main>
 
@@ -84,7 +78,7 @@
     <!-- Barra superior: igual que la cabecera de la home, para que About y Contact sigan a mano -->
     <div class="pv-bar">
       <button type="button" class="pv-close" id="pvClose">← Volver</button>
-      <nav class="site-nav pv-nav" aria-label="Principal">
+      <nav class="site-nav pv-nav" id="pvNav" aria-label="Principal">
         <a href="#about" data-goto="about">About</a>
         <a href="#contact" data-goto="contact">Contact</a>
       </nav>
@@ -111,6 +105,6 @@
 
   <div class="toast" id="toast" role="status">Email copiado</div>
 
-  <script src="script.js?v=73"></script>
+  <script src="script.js?v=74"></script>
 </body>
 </html>
