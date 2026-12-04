@@ -74,24 +74,6 @@
       ]
     },
     {
-      "id": "p2",
-      "title": "Botón Rojo",
-      "tags": "Cartel de cine",
-      "cover": "images/boton-rojo-cine-1.webp",
-      "coverAlt": "Cartel de Botón Rojo expuesto en la fachada de un cine",
-      "subtitle": "Cartel oficial del cortometraje",
-      "category": "Cartel de cine",
-      "client": "Virginia de Luna",
-      "year": "2022",
-      "desc": "Cartel oficial del cortometraje \"Botón Rojo\", escrito y dirigido por Virginia de Luna. Composición tipográfica expresiva y dirección de arte con un contraste cinematográfico de aire vintage.",
-      "media": [
-        "images/boton-rojo-cine-1.webp",
-        "images/boton-rojo-cine-2.webp",
-        "images/boton-rojo.png"
-      ],
-      "cardSkip": []
-    },
-    {
       "id": "p3",
       "title": "La Despensa de Victoria",
       "tags": "Branding, Identidad",
@@ -133,6 +115,24 @@
       "desc": "Identidad y tarjetas de visita para un salón de peluquería. Un monograma JT de carácter clásico, aplicado en relieve sobre papel negro y blanco, que contrasta con una tipografía de palo limpia y actual.",
       "media": [
         "row:images/jt-tarjeta-pinza.jpg|images/jt-tarjetas.jpg"
+      ],
+      "cardSkip": []
+    },
+    {
+      "id": "p2",
+      "title": "Botón Rojo",
+      "tags": "Cartel de cine",
+      "cover": "images/boton-rojo-cine-1.webp",
+      "coverAlt": "Cartel de Botón Rojo expuesto en la fachada de un cine",
+      "subtitle": "Cartel oficial del cortometraje",
+      "category": "Cartel de cine",
+      "client": "Virginia de Luna",
+      "year": "2022",
+      "desc": "Cartel oficial del cortometraje \"Botón Rojo\", escrito y dirigido por Virginia de Luna. Composición tipográfica expresiva y dirección de arte con un contraste cinematográfico de aire vintage.",
+      "media": [
+        "images/boton-rojo-cine-1.webp",
+        "images/boton-rojo-cine-2.webp",
+        "images/boton-rojo.png"
       ],
       "cardSkip": []
     }
