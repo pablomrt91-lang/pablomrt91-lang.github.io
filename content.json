@@ -114,9 +114,9 @@
       "year": "2024",
       "desc": "Identidad y tarjetas de visita para un salón de peluquería. Un monograma JT de carácter clásico, aplicado en relieve sobre papel negro y blanco, que contrasta con una tipografía de palo limpia y actual.",
       "media": [
-        "build:images/jt-construccion-2.webp|images/jt-construccion-3.webp|images/jt-construccion-4.webp|images/jt-construccion-5.webp",
         "row:anim:jt-curva|images/jt-rotulo.jpg",
         "row:images/jt-tarjeta-pinza.jpg|images/jt-tarjetas.jpg",
+        "build:images/jt-construccion-2.webp|images/jt-construccion-3.webp|images/jt-construccion-4.webp|images/jt-construccion-5.webp",
         "images/jt-delantal.jpg"
       ],
       "cardSkip": []
