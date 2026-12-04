@@ -199,8 +199,13 @@ function renderSite(c) {
   $('aboutServicesTitle').textContent = site.aboutServicesTitle;
   $('aboutClientsTitle').textContent = site.aboutClientsTitle;
   const li = (t) => { const el = document.createElement('li'); el.textContent = t; return el; };
-  $('aboutServices').replaceChildren(...site.aboutServices.map(li));
-  $('aboutClients').replaceChildren(...site.aboutClients.map(li));
+  $('aboutServices').replaceChildren(...(site.aboutServices || []).map(li));
+  $('aboutClients').replaceChildren(...(site.aboutClients || []).map(li));
+  // una columna sin elementos no se muestra; si las dos están vacías, desaparece el bloque entero
+  const sv = !!(site.aboutServices || []).length, cl = !!(site.aboutClients || []).length;
+  $('aboutServices').parentElement.hidden = !sv;
+  $('aboutClients').parentElement.hidden = !cl;
+  document.querySelector('.about-cols').hidden = !sv && !cl;
 
   const mail = `mailto:${site.email}`;
   $('mailLink').textContent = site.email;

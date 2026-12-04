@@ -572,3 +572,5 @@ html.anim .project .project-tags {
 }
 html.anim .project.in .project-title,
 html.anim .project.in .project-tags { opacity: 1; }
+
+[hidden] { display: none !important; }
