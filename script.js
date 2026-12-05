@@ -749,36 +749,49 @@ function renderSite(c) {
 // ---------- Foto de la home: cae con gravedad y se puede arrastrar y lanzar ----------
 function initPhoto({ drop = true } = {}) {
   const img = document.getElementById('introPhoto');
-  const box = img && img.closest('.intro');
-  if (!img || !box) return;
+  const intro = img && img.closest('.intro');
+  if (!img || !intro) return;
+  // La foto se mueve por toda la página (coordenadas del body): cae por encima de los proyectos
+  // y se apoya en la presentación del About; si la arrastras fuera de ella, cae hasta el pie.
+  const box = document.body;
   const G = 2600;            // gravedad (px/s²)
   const BOUNCE = 0.38;       // rebote contra el suelo
   const WALL = 0.5;          // rebote contra los lados
   const FRICTION = 0.86;     // rozamiento al tocar el suelo
-  const GAP = 10;             // hueco entre la foto y el titular
-  const h1 = document.getElementById('introText');
-  let size = 0, floor = 0, bottom = 0, ledge = 0, tL = 0, tR = 0, maxX = 0, minY = 0;
+  const GAP = 10;            // hueco entre la foto y el texto en el que se apoya
+  const label = document.querySelector('#about .section-label');
+  const lead = document.getElementById('aboutLead');
+  const footer = document.getElementById('contact');
+  let size = 0, floor = 0, bottom = 0, ledge = 0, tL = 0, tR = 0, tB = 0, minX = 0, maxX = 0, minY = 0;
   let x = 0, y = 0, vx = 0, vy = 0, a = 0, va = 0;
-  let dragging = false, raf = 0, last = 0;
+  let dragging = false, raf = 0, last = 0, rest = null;
   let grab = { dx: 0, dy: 0 }, hist = [];
   let gx = 0;                // gravedad lateral al inclinar el móvil
+  let landX = 0;             // dónde cae al cargar: sobre la presentación
 
+  const textBox = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
   const measure = () => {
     size = img.offsetWidth;
     const br = box.getBoundingClientRect();
-    const rg = document.createRange(); rg.selectNodeContents(h1);
-    const tr = rg.getBoundingClientRect();          // caja real del texto (no la del h1 entero)
-    tL = tr.left - br.left; tR = tr.right - br.left;
-    const fs = parseFloat(getComputedStyle(h1).fontSize);
-    // parte alta real de las letras (sin el interlineado), medida a distintos tamaños del titular
-    const cap = tr.top + fs * Math.min(0.2, Math.max(0.035, 0.035 + (fs - 25.6) * 0.00656));
-    ledge = cap - br.top - GAP - size;              // encima del titular, a 10 px de las letras
-    bottom = box.offsetHeight - size;               // encima de las fotos de los proyectos
-    maxX = box.clientWidth - size;
-    minY = -box.getBoundingClientRect().top - window.scrollY - size;   // como mucho, hasta arriba del todo
+    const ir = intro.getBoundingClientRect();
+    minX = ir.left - br.left; maxX = ir.right - br.left - size;
+    // Obstáculo: el texto "About" + la presentación (caja real de las letras)
+    // (en móvil "About" va encima de la presentación y cuenta; en escritorio va al lado y no)
+    const lr = textBox(lead), st = textBox(label);
+    const sr = st.bottom <= lr.top + 2 ? st : lr;
+    tL = Math.min(lr.left, sr.left) - br.left; tR = Math.max(lr.right, sr.right) - br.left;
+    const top = Math.min(lr.top, sr.top) - br.top;
+    const fs = parseFloat(getComputedStyle(lead).fontSize);
+    ledge = top + fs * 0.2 - GAP - size;            // encima de las letras, a 10 px
+    tB = Math.max(lr.bottom, sr.bottom) - br.top;
+    landX = Math.max(minX, Math.min(maxX, lr.left - br.left + Math.min(lr.width - size, lr.width * 0.55)));
+    const fr = footer.getBoundingClientRect();
+    bottom = fr.bottom - br.top - size - 12;       // el suelo: el final del pie
+    minY = -size - 40;
   };
-  // Suelo: el titular hace de repisa (solo si la foto viene desde arriba); fuera de él, los proyectos
-  const floorAt = (py) => ((x + size > tL && x < tR && py <= ledge + 1) ? ledge : bottom);
+  const over = () => x + size > tL && x < tR;
+  // Suelo: la presentación hace de repisa (si la foto viene desde arriba); si no, el pie
+  const floorAt = (py) => ((over() && py <= ledge + 1) ? ledge : bottom);
   const draw = () => { img.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${a}deg)`; };
 
   const step = (t) => {
@@ -789,11 +802,11 @@ function initPhoto({ drop = true } = {}) {
       vy += G * dt;
       vx += gx * dt;
       x += vx * dt; y += vy * dt; a += va * dt;
-      if (x < 0) { x = 0; vx = -vx * WALL; }
+      if (x < minX) { x = minX; vx = -vx * WALL; }
       if (x > maxX) { x = maxX; vx = -vx * WALL; }
       if (y < minY) { y = minY; vy = 0; }
-      // por debajo de la repisa, el bloque de texto hace de pared: no se mete delante del titular
-      if (py > ledge + 1 && x + size > tL && x < tR) {
+      // a la altura del texto, el texto hace de pared: la foto no se mete delante de él
+      if (py > ledge + 1 && py < tB && over()) {
         if (px >= tR - 1) { x = tR; vx = Math.abs(vx) * WALL; }
         else if (px + size <= tL + 1) { x = tL - size; vx = -Math.abs(vx) * WALL; }
       }
@@ -802,10 +815,10 @@ function initPhoto({ drop = true } = {}) {
         y = floor;
         vy = Math.abs(vy) > 120 ? -vy * BOUNCE : 0;
         vx *= gx ? Math.max(0, 1 - 2.2 * dt) : FRICTION;   // con el móvil inclinado, desliza
-        // al tocar el suelo se va enderezando
-        va = va * 0.6 - a * 9;
+        va = va * 0.6 - a * 9;                              // al tocar el suelo se va enderezando
       }
       if (y === floor && vy === 0) va += ((gx / G) * 10 - a) * 30 * dt - va * 6 * dt;
+      rest = y === floor ? (floor === ledge ? 'ledge' : 'bottom') : null;
       draw();
       const still = !gx && y === floor && vy === 0 && Math.abs(vx) < 4 && Math.abs(va) < 2 && Math.abs(a) < 0.3;
       if (still) { a = 0; vx = 0; va = 0; draw(); raf = 0; return; }
@@ -814,13 +827,24 @@ function initPhoto({ drop = true } = {}) {
   };
   const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
 
-  // Posición inicial: encima del final del titular
+  // Posición inicial: cae desde arriba de la pantalla hasta la presentación
   measure();
-  x = Math.max(0, Math.min(maxX, tR - size));
-  if (drop) { y = minY; a = -12; va = 30; } else { y = ledge; }
+  x = landX;
+  if (drop) { y = Math.max(minY, window.scrollY - size - 40); a = -12; va = 30; } else { y = ledge; rest = 'ledge'; }
   draw();
   img.classList.add('is-ready');
   if (drop) run();
+
+  // Si la página cambia de alto (fotos que cargan, fuentes…), la foto sigue apoyada donde estaba
+  const relayout = () => {
+    const was = rest;
+    measure();
+    x = Math.max(minX, Math.min(x, maxX));
+    if (was === 'ledge' && over()) y = ledge;
+    else if (was === 'bottom') y = bottom;
+    draw(); run();
+  };
+  new ResizeObserver(relayout).observe(document.querySelector('main'));
 
   // Arrastrar y lanzar
   img.addEventListener('pointerdown', (e) => {
@@ -838,7 +862,7 @@ function initPhoto({ drop = true } = {}) {
   img.addEventListener('pointermove', (e) => {
     if (!dragging) return;
     const r = box.getBoundingClientRect();
-    const nx = Math.max(0, Math.min(maxX, e.clientX - r.left - grab.dx));
+    const nx = Math.max(minX, Math.min(maxX, e.clientX - r.left - grab.dx));
     const ny = Math.max(minY, Math.min(bottom, e.clientY - r.top - grab.dy));
     a += ((nx - x) * 0.25 - a) * 0.2;   // se inclina un poco hacia donde la mueves
     x = nx; y = ny;
@@ -882,12 +906,7 @@ function initPhoto({ drop = true } = {}) {
     document.addEventListener('touchend', askTilt, { passive: true });
     document.addEventListener('click', askTilt);
   }
-  window.addEventListener('resize', () => {
-    const wasOnLedge = Math.abs(y - ledge) < 2;
-    measure(); x = Math.min(x, maxX);
-    y = wasOnLedge ? ledge : Math.min(y, bottom);
-    draw(); run();
-  });
+  window.addEventListener('resize', relayout);
 }
 
 // ---------- Animación de entrada ----------
