@@ -107,6 +107,7 @@ const DRAWN = {
   },
 };
 const DRAW_TIME = 1000;   // duración del trazo (ms)
+const DRAW_HOLD = 3200;   // tiempo que se queda dibujado antes de repetirse (ms)
 let drawObservers = [];
 
 function stopDraws() {
@@ -146,17 +147,26 @@ function buildDrawn(fig, img, cfg) {
     return;
   }
   reset();
+  // Se dibuja al verse, se queda un rato, se borra y vuelve a dibujarse (en bucle mientras se ve)
+  let timers = [], on = false;
+  const ink = svg.querySelector('image');
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const cycle = () => {
+    ink.style.transition = 'none'; ink.style.opacity = 1;
+    reset();
+    void path.getBoundingClientRect();
+    fit();
+    path.style.transition = `stroke-dashoffset ${DRAW_TIME}ms cubic-bezier(.55,.05,.35,1) 250ms`;
+    path.style.strokeDashoffset = 0;
+    timers.push(setTimeout(() => { ink.style.transition = 'opacity .6s ease'; ink.style.opacity = 0; }, 250 + DRAW_TIME + DRAW_HOLD));
+    timers.push(setTimeout(() => { if (on) cycle(); }, 250 + DRAW_TIME + DRAW_HOLD + 900));
+  };
   const io = new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && e.intersectionRatio >= 0.85) {
-      fit();
-      path.style.transition = `stroke-dashoffset ${DRAW_TIME}ms cubic-bezier(.55,.05,.35,1) 250ms`;
-      path.style.strokeDashoffset = 0;
-    } else if (!e.isIntersecting) {
-      reset(); // al salir de pantalla se borra, para volver a dibujarse
-    }
-  }, { threshold: [0, 0.85] });
+    if (e.isIntersecting && e.intersectionRatio >= 0.5) { if (!on) { on = true; cycle(); } }
+    else if (!e.isIntersecting) { on = false; clear(); ink.style.opacity = 1; reset(); }
+  }, { threshold: [0, 0.5] });
   io.observe(wrap);
-  drawObservers.push(io);
+  drawObservers.push({ disconnect: () => { on = false; clear(); io.disconnect(); } });
 }
 
 // ---------- Animaciones dibujadas en SVG ----------
