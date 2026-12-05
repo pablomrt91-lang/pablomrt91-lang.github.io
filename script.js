@@ -1110,13 +1110,7 @@ function initSite() {
 
   // Hover en las cards: si el proyecto tiene varias fotos, van alternando cada 500 ms
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const noHover = window.matchMedia('(hover: none)').matches;
-
-  // Móvil: las cards alternan cuando su centro se acerca al centro de la pantalla
-  // y siguen alternando hasta que se salen un poco por arriba o por abajo (margen amplio, con histéresis)
-  const START_MARGIN = 0.22;   // empieza a ±22 % de la altura de la pantalla
-  const STOP_MARGIN = 0.42;    // para a ±42 % (la card ya asoma un poco fuera)
-  const mobileCards = [];
+  // (en móvil no alternan: con dos columnas saltarían dos a la vez)
 
   document.querySelectorAll('.project').forEach((el) => {
     const p = PROJECTS[el.dataset.id];
@@ -1160,30 +1154,7 @@ function initSite() {
     el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') start(); });
     el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') stop(); });
 
-    // Móvil (pantallas sin ratón): alterna mientras la card está en el centro de la pantalla
-    if (noHover) mobileCards.push({ el, start, stop, running: false });
   });
-
-  if (mobileCards.length) {
-    let ticking = false;
-    const checkCenter = () => {
-      ticking = false;
-      const mid = window.innerHeight / 2;
-      mobileCards.forEach((c) => {
-        const media = c.el.querySelector('.project-media');
-        const r = media.getBoundingClientRect();
-        const off = Math.abs(r.top + r.height / 2 - mid);
-        if (!c.running && off <= window.innerHeight * START_MARGIN) { c.running = true; c.start(); }
-        else if (c.running && off > window.innerHeight * STOP_MARGIN) { c.running = false; c.stop(); }
-      });
-    };
-    const onScroll = () => {
-      if (!ticking) { ticking = true; requestAnimationFrame(checkCenter); }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    checkCenter();
-  }
 
   $('pvClose').addEventListener('click', closeProject);
   document.addEventListener('keydown', (e) => {
