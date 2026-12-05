@@ -63,7 +63,7 @@
       "year": "2026",
       "desc": "Identidad de marca, envase y etiquetado para un aceite de oliva virgen extra de alta montaña acogido a la Denominación de Origen Protegida Priego de Córdoba. Un estilo contemporáneo con raíz artesanal.",
       "media": [
-        "flip:~images/lavara/lavara.svg|images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg",
+        "flip:^images/lavara/lavara.svg|~images/lavara/lavara.svg|images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg",
         "images/lavara-botella-giro.mp4",
         "images/lavara-lujo.jpg",
         "row:images/lavara-campo.webp|images/lavara-olivo.webp",

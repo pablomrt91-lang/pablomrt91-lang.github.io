@@ -373,6 +373,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Logos de Lavara girando sobre su eje */
 .pv-media figure.is-flip {
+  position: relative;
   background: var(--bg);
   align-items: center;
   padding-block: clamp(40px, 7vw, 96px);
@@ -389,6 +390,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pv-media figure.is-flip .flip-logo.is-wordmark {
   width: min(80%, 620px);
   object-fit: contain;
+}
+
+/* Boceto a lápiz encima del logo (ocupa exactamente la caja de la imagen) */
+.pv-media figure.is-flip .flip-sketch {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
 }
 
 /* Construcción del logotipo (capas que entran con un barrido inclinado) */

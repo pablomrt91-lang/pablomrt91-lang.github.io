@@ -9,6 +9,7 @@
  *   'row:a.jpg|b.jpg'        varias en una fila, a la misma altura (cada una con su proporción)
  *   'images/video.mp4'       vídeo en bucle
  *   'flip:...'               animación de logos girando (ver buildFlip)
+ *                            '^logo.svg' = boceto a lápiz de ese logo antes de que aparezca (ver buildSketch)
  *   'anim:jt-curva'          animación dibujada en SVG (ver ANIMS)
  *   'build:a|b|c...'         construcción de un logo: capas del mismo tamaño que entran con un barrido inclinado (ver buildBuild)
  */
@@ -33,36 +34,243 @@ const FLIP_TURN = 300;    // duración de cada medio giro (ms)
 const FADE = 350;         // duración de cada fundido del logotipo LAVARA (ms)
 let flipTimers = [];
 
+let flipStops = [];   // observadores y animaciones que hay que cortar al cerrar el proyecto
+
 function stopFlips() {
   flipTimers.forEach(clearTimeout);
   flipTimers = [];
+  flipStops.forEach((fn) => fn());
+  flipStops = [];
+}
+
+// ---------- Boceto a lápiz ----------
+// '^images/logo.svg' dentro de un flip: antes del logo se dibuja su boceto a lápiz
+// (líneas guía, un primer encaje suelto, el contorno repasado y un sombreado a trazos),
+// y luego el logo definitivo entra "entintado" encima.
+const SKETCH_DRAW = 3000;   // lo que tarda en dibujarse el boceto (ms)
+const SKETCH_HOLD = 600;    // pausa con el boceto terminado (ms)
+const SKETCH_INK = 800;     // fundido del boceto al logo (ms)
+const CLAIM_IN = 700;       // entrada del claim tras el logo (ms)
+const svgText = {};
+const loadSvg = (src) => (svgText[src] ||= fetch(R(src)).then((r) => r.text()));
+
+function buildSketch(fig, img, src) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  const svg = el('svg', { class: 'flip-sketch', 'aria-hidden': 'true', preserveAspectRatio: 'xMidYMid meet' });
+  fig.appendChild(svg);
+  let anims = [];
+  let ready = null;
+
+  // Semilla fija: el boceto es siempre el mismo dibujo
+  let seed = 7;
+  const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * ((seed - 1) / 2147483646); };
+
+  const place = () => {
+    svg.style.left = `${img.offsetLeft}px`;
+    svg.style.top = `${img.offsetTop}px`;
+    svg.style.width = `${img.offsetWidth}px`;
+    svg.style.height = `${img.offsetHeight}px`;
+  };
+  window.addEventListener('resize', place);
+  flipStops.push(() => window.removeEventListener('resize', place));
+
+  const make = (text) => {
+    const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+    const vb = doc.documentElement.getAttribute('viewBox').split(/[\s,]+/).map(Number);
+    const [vx, vy, w, h] = vb;
+    svg.setAttribute('viewBox', vb.join(' '));
+    const u = w / 600;   // una "unidad de lápiz" ≈ 1px con el logo a 600px de ancho
+
+    const defs = el('defs', {}, svg);
+    // Lápiz: el trazo tiembla un poco (desplazamiento) y el grafito no cubre del todo (grano)
+    const f = el('filter', { id: 'pencil', filterUnits: 'userSpaceOnUse', x: vx - w * .2, y: vy - h, width: w * 1.4, height: h * 3 }, defs);
+    el('feTurbulence', { type: 'fractalNoise', baseFrequency: 0.4 / (w / 146), numOctaves: 2, seed: 4, result: 'wob' }, f);
+    el('feDisplacementMap', { in: 'SourceGraphic', in2: 'wob', scale: 2.4 * u, xChannelSelector: 'R', yChannelSelector: 'G', result: 'moved' }, f);
+    el('feTurbulence', { type: 'fractalNoise', baseFrequency: 1.1 / u, numOctaves: 1, seed: 9, result: 'noise' }, f);
+    el('feColorMatrix', { in: 'noise', type: 'matrix', values: '0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 0 0 0 -0.55', result: 'grain' }, f);
+    el('feComposite', { in: 'moved', in2: 'grain', operator: 'in' }, f);
+
+    const ds = [...doc.querySelectorAll('path')].map((p) => p.getAttribute('d'));
+    // Medir cada trazo en un svg oculto para separar letras grandes del claim
+    const probe = el('g', { opacity: 0 }, svg);
+    const parts = [];
+    ds.forEach((d) => d.split(/(?=M)/).forEach((sub) => {
+      const p = el('path', { d: sub }, probe);
+      const b = p.getBBox();
+      parts.push({ d: sub, b, len: p.getTotalLength(), whole: d });
+    }));
+    probe.remove();
+    const tall = Math.max(...parts.map((p) => p.b.height));
+    // Letras grandes (y sus contraformas) frente al claim, que va por debajo
+    const letters = parts.filter((p) => p.b.height > tall * .5);
+    const bigTop = Math.min(...letters.map((p) => p.b.y));
+    const bigBase = Math.max(...letters.map((p) => p.b.y + p.b.height));
+    const big = parts.filter((p) => p.b.y + p.b.height <= bigBase + tall * .05);
+    const small = parts.filter((p) => !big.includes(p));
+    const box = (list) => ({
+      x0: Math.min(...list.map((p) => p.b.x)), x1: Math.max(...list.map((p) => p.b.x + p.b.width)),
+      y0: Math.min(...list.map((p) => p.b.y)), y1: Math.max(...list.map((p) => p.b.y + p.b.height)),
+    });
+    const B = box(big);
+    const S = small.length ? box(small) : null;
+
+    const ink = '#2a2826';
+    const root = el('g', { filter: 'url(#pencil)', fill: 'none', stroke: ink, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+    const steps = [];   // [elemento, inicio, duración]
+    const line = (g, x1, y1, x2, y2) => el('path', { d: `M${x1},${y1} L${x2},${y2}`, pathLength: 1 }, g);
+
+    // 1 · Líneas guía (muy suaves, se salen del dibujo)
+    const guides = el('g', { 'stroke-width': .7 * u, opacity: .32 }, root);
+    const gy = [bigTop, bigBase];
+    gy.forEach((y, i) => {
+      const x1 = B.x0 - rnd(4, 9) * u * 6, x2 = B.x1 + rnd(4, 9) * u * 6;
+      steps.push([line(guides, x1, y + rnd(-.6, .6) * u, x2, y + rnd(-.6, .6) * u), i * 110, 520]);
+    });
+    // marcas verticales del encaje de cada letra
+    const cols = big.filter((p) => p.b.height > tall * .5).sort((a, b) => a.b.x - b.b.x);
+    cols.forEach((p, i) => {
+      const x = p.b.x + rnd(-.8, .8) * u;
+      steps.push([line(guides, x, bigTop - rnd(5, 10) * u, x + rnd(-.8, .8) * u, bigBase + rnd(5, 10) * u), 250 + i * 70, 300]);
+    });
+
+    // 2 · Encaje suelto: un primer contorno rápido, algo desplazado
+    const loose = el('g', { 'stroke-width': .9 * u, opacity: .38, transform: `translate(${1.3 * u} ${-1 * u}) rotate(-.35 ${w / 2} ${h / 2})` }, root);
+    const order = [...big].sort((a, b) => a.b.x - b.b.x);
+    order.forEach((p, i) => steps.push([el('path', { d: p.d, pathLength: 1 }, loose), 500 + i * 90, 520]));
+
+    // 3 · Contorno repasado, letra a letra
+    const clean = el('g', { 'stroke-width': 1.25 * u, opacity: .88 }, root);
+    order.forEach((p, i) => steps.push([el('path', { d: p.d, pathLength: 1 }, clean), 1050 + i * 120, 620]));
+
+    // El claim no se boceta: es tipografía y aparece después, ya con el logo entintado
+    aspect = w / h;
+    claimTop = S ? (S.y0 - vy - (S.y0 - B.y1) * .4) / h : null;
+
+    // 5 · Sombreado a trazos inclinados dentro de las letras
+    const clip = el('clipPath', { id: 'sketch-fill' }, defs);
+    [...new Set(big.map((p) => p.whole))].forEach((d) => el('path', { d }, clip));
+    const hatch = el('g', { 'clip-path': 'url(#sketch-fill)' }, root);
+    const hg = el('g', { 'stroke-width': .6 * u, opacity: .5 }, hatch);
+    const gap = 3.2 * u;
+    const H = B.y1 - B.y0;
+    for (let x = B.x0 - H; x < B.x1; x += gap * rnd(.8, 1.2)) {
+      const t = (x - B.x0 + H) / (B.x1 - B.x0 + H);
+      steps.push([line(hg, x, B.y1 + 2 * u, x + H + 4 * u, B.y0 - 2 * u), 2300 + t * 650, 120]);
+    }
+
+    steps.forEach(([n]) => { n.style.strokeDasharray = '1 2'; n.style.strokeDashoffset = 1; });
+    return steps;
+  };
+
+  let steps = [];
+  let claimTop = null;
+  let aspect = 1;
+  const api = {
+    claimTop: () => claimTop,
+    aspect: () => aspect,
+    load() { return (ready ||= loadSvg(src).then((t) => { steps = make(t); })); },
+    reset() {
+      anims.forEach((a) => a.cancel());
+      anims = [];
+      svg.style.transition = 'none';
+      svg.style.opacity = '0';
+    },
+    play() {
+      place();
+      api.reset();
+      svg.style.opacity = '1';
+      anims = steps.map(([n, at, dur]) => n.animate(
+        [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+        { duration: dur, delay: at, easing: 'cubic-bezier(.45,.05,.4,1)', fill: 'both' }));
+    },
+    fadeOut() {
+      svg.style.transition = `opacity ${SKETCH_INK + 200}ms ease ${150}ms`;
+      svg.style.opacity = '0';
+    },
+  };
+  flipStops.push(() => api.reset());
+  return api;
 }
 
 function buildFlip(fig, src, title) {
-  const logos = src.slice(5).split('|').map((l) => ({ src: l.replace(/^~/, ''), fade: l.startsWith('~') }));
-  logos.forEach((l) => { new Image().src = R(l.src); });
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const logos = src.slice(5).split('|')
+    .map((l) => ({ src: l.replace(/^[~^]/, ''), fade: l.startsWith('~'), sketch: l.startsWith('^') }))
+    .filter((l) => !(still && l.sketch));
+  logos.forEach((l) => { if (!l.sketch) new Image().src = R(l.src); });
   fig.classList.add('is-flip');
   const img = document.createElement('img');
   img.className = 'flip-logo';
   img.alt = `${title}, logotipos`;
   fig.appendChild(img);
 
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let i = 0;
   const later = (fn, ms) => flipTimers.push(setTimeout(fn, ms));
   const show = (l) => {
     img.src = R(l.src);
-    img.classList.toggle('is-wordmark', l.fade);
+    img.classList.toggle('is-wordmark', l.fade || l.sketch);
   };
-  show(logos[0]);
+
+  // Boceto: el logo (aún invisible) ocupa su sitio y el lápiz se dibuja encima
+  const sketches = {};
+  logos.forEach((l) => { if (l.sketch) sketches[l.src] ||= buildSketch(fig, img, l.src); });
+  const playSketch = (l) => {
+    const sk = sketches[l.src];
+    img.style.transition = 'none';
+    img.style.transform = 'none';
+    img.style.opacity = '0';
+    show(l);
+    sk.load().then(() => {
+      sk.play();
+      later(() => {
+        // del lápiz a la tinta: el logo aparece encima y el boceto se desvanece
+        sk.fadeOut();
+        // el claim se queda tapado y entra después, de izquierda a derecha
+        const ct = sk.claimTop();
+        let claimWait = 0;
+        if (ct != null) {
+          // la imagen va en 'contain': se calcula dónde cae de verdad el claim dentro de su caja
+          const bw = img.clientWidth, bh = img.clientHeight;
+          const ch = Math.min(bh, bw / sk.aspect());
+          const T = `${((bh - ch) / 2 + ct * ch).toFixed(1)}px`;
+          const cut = (r) => `polygon(0 0, 100% 0, 100% ${T}, ${r} ${T}, ${r} 100%, 0 100%)`;
+          img.style.clipPath = cut('0%');
+          later(() => {
+            img.style.transition = `clip-path ${CLAIM_IN}ms cubic-bezier(.6,.05,.3,1)`;
+            img.style.clipPath = cut('100%');
+          }, SKETCH_INK + 250);
+          later(() => { img.style.transition = 'none'; img.style.clipPath = ''; }, SKETCH_INK + 300 + CLAIM_IN);
+          claimWait = CLAIM_IN + 250;
+        }
+        img.style.transition = `opacity ${SKETCH_INK}ms ease`;
+        img.style.opacity = '1';
+        // si el siguiente es el mismo logo ya entintado, se salta
+        if (logos[(i + 1) % logos.length].src === l.src) i = (i + 1) % logos.length;
+        later(next, SKETCH_INK + claimWait + FLIP_HOLD + 400);
+      }, SKETCH_DRAW + SKETCH_HOLD);
+    });
+  };
 
   const next = () => {
     const from = logos[i];
     i = (i + 1) % logos.length;
     const to = logos[i];
+    if (to.sketch) {
+      // fuera el logo actual y empieza el boceto
+      img.style.transition = `opacity ${FADE}ms ease`;
+      img.style.opacity = '0';
+      later(() => playSketch(to), FADE + 150);
+      return;
+    }
     if (still) { show(to); later(next, FLIP_HOLD + FLIP_TURN * 2); return; }
 
-    if (from.fade || to.fade) {
+    if (from.fade || to.fade || from.sketch) {
       // Fundido: el logotipo LAVARA no gira, se desvanece y vuelve a aparecer.
       img.style.transition = `opacity ${FADE}ms ease`;
       img.style.opacity = '0';
@@ -86,7 +294,21 @@ function buildFlip(fig, src, title) {
       later(next, FLIP_TURN + FLIP_HOLD);
     }, FLIP_TURN);
   };
-  later(next, FLIP_HOLD);
+
+  if (!logos[0].sketch) {
+    show(logos[0]);
+    later(next, FLIP_HOLD);
+    return;
+  }
+  // Empieza con el boceto: se dibuja cuando la animación entra en pantalla
+  show(logos[0]);
+  img.style.opacity = '0';
+  sketches[logos[0].src].load();
+  const io = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { io.disconnect(); playSketch(logos[0]); }
+  }, { threshold: 0.5 });
+  io.observe(fig);
+  flipStops.push(() => io.disconnect());
 }
 
 // Card de inicio: fotos con un encuadre propio para la card (las que no salen se marcan en content.json)
