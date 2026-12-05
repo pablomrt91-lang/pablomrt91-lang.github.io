@@ -195,7 +195,7 @@ body { position: relative; }
   scroll-margin-top: 60px;
 }
 /* arriba, sitio para la foto apoyada en el texto sin tocar el pie de las cards */
-#about { padding-top: calc(var(--photo) + 10px + clamp(40px, 6vh, 72px)); }
+#about { padding-top: calc(var(--photo) + 10px + clamp(120px, 20vh, 240px)); }
 
 .section-label {
   font-family: var(--serif);
