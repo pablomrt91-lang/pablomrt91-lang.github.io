@@ -135,7 +135,7 @@
       "media": [
         "images/boton-rojo-cine-1.webp",
         "images/boton-rojo-cine-2.webp",
-        "images/boton-rojo.png"
+        "row:images/boton-rojo.png|images/boton-rojo-detalle.webp"
       ],
       "cardSkip": []
     }
