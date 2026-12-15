@@ -66,6 +66,17 @@
         "flip:^images/lavara/lavara.svg|~images/lavara/lavara.svg|images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg",
         "images/lavara-botella-giro.mp4",
         "images/lavara-lujo.jpg",
+        "row:images/lavara-mesa.webp|images/lavara-mano.webp|images/lavara-suelo.webp",
+        "row:images/lavara-campo.webp|images/lavara-olivo.webp",
+        "images/lavara-etiqueta.jpg"
+      ],
+      "mediaMobile": [
+        "flip:^images/lavara/lavara.svg|~images/lavara/lavara.svg|images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg",
+        "images/lavara-botella-giro.mp4",
+        "images/lavara-lujo.jpg",
+        "images/lavara-mesa.webp",
+        "images/lavara-mano.webp",
+        "images/lavara-suelo.webp",
         "row:images/lavara-campo.webp|images/lavara-olivo.webp",
         "images/lavara-etiqueta.jpg"
       ],
