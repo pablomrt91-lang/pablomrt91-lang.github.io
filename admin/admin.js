@@ -496,6 +496,14 @@
     }
     if (k === 'flip' || k === 'build' || k === 'anim') opts.append(h('span', { class: 'muted', text: 'Efecto especial: se puede mover o quitar, pero no editar aquí.' }));
 
+    // mover directamente a una posición
+    const moveTo = (to) => { const [m] = media.splice(i, 1); media.splice(to, 0, m); redraw(); };
+    const pos = h('select', { class: 'pos-select', title: 'Mover a la posición…', 'aria-label': 'Posición' },
+      ...media.map((_, n) => h('option', { value: String(n), text: `Posición ${n + 1}` })));
+    pos.value = String(i);
+    pos.onchange = () => moveTo(Number(pos.value));
+    opts.prepend(pos);
+
     const canJoin = ['image', 'full', 'row', 'anim'].includes(k) && media[i + 1] && ['image', 'full', 'row', 'anim'].includes(kindOf(media[i + 1]));
     const ctrl = h('div', { class: 'block-ctrl' },
       h('button', { type: 'button', class: 'btn btn-icon', title: 'Subir', 'aria-label': 'Subir', disabled: i === 0, text: '↑', onclick: () => { [media[i - 1], media[i]] = [media[i], media[i - 1]]; redraw(); } }),
@@ -528,6 +536,49 @@
         h('span', { class: 'block-file', text: paths.join(' · ') }),
         opts),
       ctrl);
+    el.dataset.i = String(i);
+    // con el dedo (móvil / tablet): arrastrar por el asa ⠿
+    const clearDrop = () => document.querySelectorAll('.block').forEach((b) => b.classList.remove('drop-before', 'drop-after'));
+    let touchTarget = null;
+    let scrollTimer = null;
+    handle.onpointerdown = (e) => {
+      if (e.pointerType === 'mouse') return;
+      e.preventDefault();
+      dragFrom = i;
+      el.classList.add('is-dragging');
+      handle.setPointerCapture(e.pointerId);
+    };
+    handle.onpointermove = (e) => {
+      if (dragFrom !== i || e.pointerType === 'mouse') return;
+      const edge = 70;
+      clearInterval(scrollTimer);
+      const dir = e.clientY < edge ? -1 : e.clientY > innerHeight - edge ? 1 : 0;
+      if (dir) scrollTimer = setInterval(() => scrollBy(0, dir * 12), 16);
+      const over = document.elementFromPoint(e.clientX, e.clientY);
+      const b = over && over.closest('.block');
+      clearDrop();
+      touchTarget = null;
+      if (!b || b === el) return;
+      const r = b.getBoundingClientRect();
+      const after = e.clientY > r.top + r.height / 2;
+      b.classList.add(after ? 'drop-after' : 'drop-before');
+      touchTarget = Number(b.dataset.i) + (after ? 1 : 0);
+    };
+    const endTouch = (e) => {
+      if (dragFrom !== i || e.pointerType === 'mouse') return;
+      clearInterval(scrollTimer);
+      clearDrop();
+      el.classList.remove('is-dragging');
+      dragFrom = null;
+      if (touchTarget === null) return;
+      let to = touchTarget;
+      touchTarget = null;
+      if (i < to) to -= 1;
+      if (to !== i) moveTo(to);
+    };
+    handle.onpointerup = endTouch;
+    handle.onpointercancel = endTouch;
+
     el.draggable = true;
     el.ondragstart = (e) => { dragFrom = i; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(i)); el.classList.add('is-dragging'); };
     el.ondragend = () => { dragFrom = null; document.querySelectorAll('.block').forEach((b) => b.classList.remove('is-dragging', 'drop-before', 'drop-after')); };
@@ -575,7 +626,7 @@
         : h('label', { class: 'check' },
           (() => { const cb = h('input', { type: 'checkbox' }); cb.onchange = () => { p.mediaMobile = [...p.media]; mediaTab = 'mobile'; changed(); render(); }; return cb; })(),
           'Orden distinto en el móvil'),
-      h('span', { class: 'muted', text: mediaTab === 'mobile' ? 'Estás ordenando la versión de móvil.' : 'Arrastra por ⠿ o usa las flechas para cambiar el orden.' }));
+      h('span', { class: 'muted', text: mediaTab === 'mobile' ? 'Estás ordenando la versión de móvil.' : 'Arrastra por ⠿ (también con el dedo), usa las flechas o elige la posición para cambiar el orden.' }));
   }
 
   function projectEditor(p) {
