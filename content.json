@@ -177,14 +177,13 @@
       "mediaMobile": [
         "images/yaki-logo.mp4",
         "images/yaki-tarjetas.webp",
-        "images/yaki-rotulo.webp",
-        "images/yaki-caballete.jpg",
         "images/yaki-carta.webp",
+        "images/yaki-caballete.jpg",
         "images/yaki-cartel.jpg",
+        "row:images/yaki-pegatinas.webp|images/yaki-caja.webp",
+        "images/yaki-bolsa.webp",
         "images/yaki-redes.webp",
-        "images/yaki-pegatinas.webp",
-        "images/yaki-caja.webp",
-        "images/yaki-bolsa.webp"
+        "images/yaki-rotulo.webp"
       ],
       "cardSkip": []
     }
