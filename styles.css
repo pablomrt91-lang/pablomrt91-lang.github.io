@@ -346,7 +346,7 @@ body { position: relative; }
 }
 
 .pv-subtitle { color: var(--muted); margin-bottom: 28px; max-width: 40ch; }
-.pv-desc { max-width: 44ch; margin-bottom: 32px; }
+.pv-desc { max-width: 44ch; margin-bottom: 32px; white-space: pre-line; }
 
 .pv-meta { display: grid; gap: 10px; font-size: 0.85rem; }
 .pv-meta div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
