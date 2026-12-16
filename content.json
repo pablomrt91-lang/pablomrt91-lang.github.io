@@ -69,7 +69,7 @@
         "row:images/lavara-mesa.webp|images/lavara-mano.webp|images/lavara-suelo.webp",
         "images/lavara-tres-botellas.jpg",
         "row:images/lavara-campo.webp|images/lavara-olivo.webp",
-        "images/lavara-etiqueta.jpg"
+        "images/lavara-etiqueta.webp"
       ],
       "mediaMobile": [
         "flip:^images/lavara/lavara.svg|~images/lavara/lavara.svg|images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg",
@@ -80,10 +80,10 @@
         "images/lavara-suelo.webp",
         "images/lavara-tres-botellas.jpg",
         "row:images/lavara-campo.webp|images/lavara-olivo.webp",
-        "images/lavara-etiqueta.jpg"
+        "images/lavara-etiqueta.webp"
       ],
       "cardSkip": [
-        "images/lavara-etiqueta.jpg"
+        "images/lavara-etiqueta.webp"
       ]
     },
     {
