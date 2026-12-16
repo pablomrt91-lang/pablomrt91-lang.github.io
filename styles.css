@@ -452,6 +452,8 @@ body { position: relative; }
 
 .pv-media img,
 .pv-media video { display: block; width: 100%; height: auto; max-height: 88vh; object-fit: contain; }
+/* Horizontales y cuadradas: ocupan las dos columnas enteras, sin bandas a los lados */
+.pv-media figure[data-orient="h"]:not(.is-half) img { max-height: none; }
 
 /* ---------- Visor de fotos con zoom ---------- */
 .lightbox {
