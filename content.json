@@ -168,11 +168,11 @@
       "media": [
         "images/yaki-logo.mp4",
         "images/yaki-tarjetas.webp",
-        "row:images/yaki-rotulo.webp|images/yaki-caballete.jpg",
         "images/yaki-carta.webp",
-        "row:images/yaki-cartel.jpg|images/yaki-redes.webp",
-        "images/yaki-pegatinas.webp",
-        "row:images/yaki-caja.webp|images/yaki-bolsa.webp"
+        "row:images/yaki-cartel.jpg|images/yaki-caballete.jpg",
+        "row:images/yaki-pegatinas.webp|images/yaki-caja.webp",
+        "images/yaki-bolsa.webp",
+        "row:images/yaki-redes.webp|images/yaki-rotulo.webp"
       ],
       "mediaMobile": [
         "images/yaki-logo.mp4",
