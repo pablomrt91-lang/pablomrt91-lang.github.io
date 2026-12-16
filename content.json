@@ -65,7 +65,7 @@
       "media": [
         "flip:^images/lavara/lavara.svg|~images/lavara/lavara.svg|images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg",
         "images/lavara-marca.jpg",
-        "images/lavara-botella-giro.mp4",
+        "images/lavara-botella-360.mp4",
         "images/lavara-lujo.jpg",
         "row:images/lavara-mesa.webp|images/lavara-mano.webp|images/lavara-suelo.webp",
         "images/lavara-tres-botellas.jpg",
@@ -75,7 +75,7 @@
       "mediaMobile": [
         "flip:^images/lavara/lavara.svg|~images/lavara/lavara.svg|images/lavara/hoja.svg|images/lavara/lv.svg|images/lavara/olivar.svg",
         "images/lavara-marca.jpg",
-        "images/lavara-botella-giro.mp4",
+        "images/lavara-botella-360.mp4",
         "images/lavara-lujo.jpg",
         "images/lavara-mesa.webp",
         "images/lavara-mano.webp",
