@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Presupuesto · Pablo Martín</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f1f1f;--soft:#5c5c5c;--mute:#8a8a8a;--line:#d9d9d9;--chip:#ececec;--dark:#1f1f1f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#e9e9e9;color:var(--ink);font:300 13px/1.5 Poppins,"Helvetica Neue",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+b,strong{font-weight:500}
+
+/* barra de edición (no se imprime) */
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .t{font-weight:500;margin-right:auto}
+.bar button,.bar select{font:400 13px Poppins,sans-serif;min-height:38px;padding:0 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:0;cursor:pointer}
+.bar .main{background:var(--ink);color:#fff}
+.bar label{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--soft)}
+.hint{width:100%;font-size:11.5px;color:var(--mute);margin:0}
+
+/* hoja A4 */
+.sheets{padding:28px 16px 60px;display:grid;gap:28px;justify-content:center}
+.sheet{width:210mm;min-height:297mm;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.08);position:relative;display:flex;flex-direction:column}
+.pad{padding:0 18mm}
+
+/* cabecera oscura, como el CV */
+.head{background:var(--dark);color:#fff;display:grid;grid-template-columns:1fr 62mm;min-height:48mm}
+.head .who{padding:14mm 0 10mm 18mm}
+.head h1{font:300 44px/1.05 Poppins,sans-serif;margin:0 0 6px;letter-spacing:-.5px}
+.head .sub{color:#cfcfcf;font-size:14px;margin:0 0 14px}
+.head a{color:#fff;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.head .doc{background:#2b2b2b;padding:14mm 9mm 10mm;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.head .doc .k{color:#a9a9a9;font-size:11px}
+.head .doc .v{font-size:13px;margin-bottom:6px}
+.head .doc .big{font:300 26px/1.1 Poppins,sans-serif;margin-bottom:10px}
+
+.mini{background:var(--dark);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:7mm 18mm}
+.mini .n{font:300 20px Poppins,sans-serif}
+.mini .r{font-size:11.5px;color:#cfcfcf}
+
+h2{font:300 24px/1.2 Poppins,sans-serif;margin:0 0 8px}
+h3{font:500 13.5px/1.4 Poppins,sans-serif;margin:0}
+p{margin:0}
+.muted{color:var(--mute)}
+.soft{color:var(--soft)}
+
+.cols{display:grid;grid-template-columns:1fr 1px 58mm;gap:0 8mm;margin-top:10mm}
+.cols .sec:last-child{margin-bottom:4mm}
+.cal{border-top:1px solid var(--line);padding-top:6mm;margin-top:2mm}
+.s2 .sec{margin-bottom:7mm}
+.vr{background:var(--line)}
+.sec{margin-bottom:9mm}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{background:var(--chip);padding:2px 8px;font-size:12px;font-weight:400}
+
+.kv{display:grid;grid-template-columns:24mm 1fr;gap:3px 6px;font-size:12.5px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0}
+
+/* fases, con la flecha del CV */
+.phase{display:grid;grid-template-columns:22mm 1fr;gap:0 6mm;padding:4mm 0;border-top:1px solid var(--line)}
+.phase:first-of-type{border-top:0;padding-top:1mm}
+.phase .w{color:var(--soft);font-size:12.5px}
+.phase ul{list-style:none;margin:4px 0 0;padding:0}
+.phase li{position:relative;padding-left:20px;margin-top:2px}
+.phase li::before{content:"↳";position:absolute;left:0;top:0}
+
+/* partidas */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-weight:400;color:var(--mute);text-align:left;padding:0 0 6px;border-bottom:1px solid var(--ink)}
+td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th.n,td.n{text-align:right;white-space:nowrap;padding-left:10px}
+td .c{font-weight:500}
+td .d{color:var(--soft);font-size:11.5px}
+.del{border:0;background:none;color:#bbb;cursor:pointer;font-size:14px;padding:0 0 0 6px}
+.del:hover{color:#c00}
+.tot{margin:6mm 0 0 auto;width:78mm;font-size:12.5px}
+.tot div{display:flex;justify-content:space-between;padding:3px 0}
+.tot .g{border-top:1px solid var(--ink);margin-top:4px;padding-top:8px;font-size:15px;font-weight:500}
+.tot .note{color:var(--mute);font-size:11px;display:block}
+
+.side .big{font:300 30px/1.1 Poppins,sans-serif;margin:2px 0 2px}
+
+/* calendario */
+.steps{display:grid;gap:3px;margin-top:4px}
+.step{display:grid;grid-template-columns:34mm 1fr 18mm;gap:6px;align-items:center;font-size:12.5px}
+.step .track{height:8px;background:var(--chip);position:relative}
+.step .fill{position:absolute;top:0;bottom:0;background:var(--ink)}
+.step .wk{text-align:right;color:var(--soft)}
+
+.conds{display:grid;grid-template-columns:1fr 1fr;gap:5mm 8mm}
+.conds h3{margin-bottom:2px}
+.conds p{color:var(--soft);font-size:12px}
+
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:4mm}
+.sign .box{border-top:1px solid var(--ink);padding-top:6px;font-size:12px;color:var(--soft);min-height:16mm}
+
+.foot{margin-top:auto;padding:0 18mm 11mm}
+.foot .rule{border-top:1px solid var(--line);padding-top:6mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6mm;font-size:12.5px}
+.foot h2{margin-bottom:4px}
+.foot a{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.pg{position:absolute;right:18mm;bottom:5mm;font-size:10.5px;color:var(--mute)}
+
+[contenteditable]{outline:none;border-radius:2px}
+[contenteditable]:hover{background:#fff6d6}
+[contenteditable]:focus{background:#fff1bf}
+.head [contenteditable]:hover,.head [contenteditable]:focus,.mini [contenteditable]:hover{background:#3a3a3a}
+input.num{font:inherit;width:52px;border:0;border-bottom:1px dashed #ccc;text-align:right;background:transparent;color:inherit;padding:0}
+input.num:focus{outline:none;border-bottom-color:var(--ink);background:#fff1bf}
+
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .bar,.del,.np{display:none!important}
+  .sheets{padding:0;gap:0;display:block}
+  .sheet{box-shadow:none;width:210mm;height:297mm;min-height:0;overflow:hidden;page-break-after:always;break-after:page}
+  .sheet:last-child{page-break-after:auto;break-after:auto}
+  [contenteditable]:hover,[contenteditable]:focus{background:none!important}
+  input.num{border:0}
+}
+@media screen and (max-width:860px){.sheets{justify-content:start;overflow-x:auto}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="t">Presupuesto · editor</span>
+  <select id="preset" aria-label="Añadir servicio">
+    <option value="">+ Añadir servicio…</option>
+  </select>
+  <button id="addRow">+ Partida en blanco</button>
+  <label>IRPF
+    <select id="irpf">
+      <option value="0">No aplicar (particular)</option>
+      <option value="7">7 % (nuevo autónomo)</option>
+      <option value="15">15 %</option>
+    </select>
+  </label>
+  <button id="reset">Nuevo presupuesto</button>
+  <button id="print" class="main">Guardar PDF</button>
+  <p class="hint">Pulsa cualquier texto para cambiarlo. Se guarda solo en este navegador. «Guardar PDF» abre la impresión: elige «Guardar como PDF», tamaño A4, márgenes «Ninguno» y activa «Gráficos de fondo».</p>
+</div>
+
+<main class="sheets">
+
+  <!-- HOJA 1 -->
+  <section class="sheet">
+    <header class="head">
+      <div class="who">
+        <h1>Pablo Martín</h1>
+        <p class="sub">Diseño visual y de marca</p>
+        <a href="https://pablomartin.work">pablomartin.work</a>
+      </div>
+      <div class="doc">
+        <span class="big">Presupuesto</span>
+        <span class="k">Número</span><span class="v" contenteditable data-k="num">P-2026-001</span>
+        <span class="k">Fecha</span><span class="v" id="fecha" contenteditable data-k="fecha"></span>
+        <span class="k">Válido hasta</span><span class="v" id="valido" contenteditable data-k="valido"></span>
+      </div>
+    </header>
+
+    <div class="pad">
+      <div class="cols">
+        <div>
+          <div class="sec">
+            <h2>Proyecto</h2>
+            <h3 contenteditable data-k="titulo">Identidad visual y carta para Café Brote</h3>
+            <p class="soft" style="margin-top:4px" contenteditable data-k="intro">Cafetería de especialidad que abre su primer local en el centro de Málaga. Necesita una marca reconocible y cercana, que funcione igual de bien en el rótulo, en la carta y en redes, y que pueda crecer cuando lleguen el obrador y la venta para llevar.</p>
+          </div>
+
+          <div class="sec">
+            <h2>Alcance</h2>
+            <div class="phase">
+              <span class="w" contenteditable data-k="f1w">Fase 1</span>
+              <div><h3 contenteditable data-k="f1t">Briefing e investigación</h3>
+                <ul contenteditable data-k="f1l"><li>Reunión de arranque y cuestionario de marca.</li><li>Análisis de competencia y referencias del sector.</li><li>Moodboard y dirección creativa.</li></ul></div>
+            </div>
+            <div class="phase">
+              <span class="w" contenteditable data-k="f2w">Fase 2</span>
+              <div><h3 contenteditable data-k="f2t">Propuesta de identidad</h3>
+                <ul contenteditable data-k="f2l"><li>Dos rutas creativas presentadas en contexto.</li><li>Desarrollo de la ruta elegida: logotipo, versiones, color y tipografía.</li></ul></div>
+            </div>
+            <div class="phase">
+              <span class="w" contenteditable data-k="f3w">Fase 3</span>
+              <div><h3 contenteditable data-k="f3t">Aplicaciones y entrega</h3>
+                <ul contenteditable data-k="f3l"><li>Carta, tarjetas y plantillas para redes.</li><li>Guía de uso de la marca y archivos finales.</li></ul></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vr"></div>
+
+        <aside class="side">
+          <div class="sec">
+            <h2>Cliente</h2>
+            <dl class="kv">
+              <dt>Nombre</dt><dd contenteditable data-k="cNom">Lucía Ramos</dd>
+              <dt>Empresa</dt><dd contenteditable data-k="cEmp">Café Brote S.L.</dd>
+              <dt>NIF</dt><dd contenteditable data-k="cNif">B00000000</dd>
+              <dt>Email</dt><dd contenteditable data-k="cMail">hola@cafebrote.es</dd>
+              <dt>Ciudad</dt><dd contenteditable data-k="cCity">Málaga</dd>
+            </dl>
+          </div>
+          <div class="sec">
+            <h2>Inversión</h2>
+            <p class="big" id="sideTotal">—</p>
+            <p class="muted" style="font-size:11.5px" id="sideNote">IVA incluido</p>
+          </div>
+          <div class="sec">
+            <h2>Plazo</h2>
+            <p class="big" id="sideWeeks">—</p>
+            <p class="muted" style="font-size:11.5px">desde la aceptación y el primer pago</p>
+          </div>
+          <div class="sec">
+            <h2>Incluye</h2>
+            <div class="chips" contenteditable data-k="chips"><span class="chip">Logotipo</span><span class="chip">Paleta</span><span class="chip">Tipografía</span><span class="chip">Carta</span><span class="chip">Redes</span><span class="chip">Guía de marca</span></div>
+          </div>
+        </aside>
+      </div>
+      <div class="sec cal">
+        <h2>Calendario</h2>
+        <div class="steps" id="steps"></div>
+      </div>
+    </div>
+    <span class="pg">1 / 2</span>
+  </section>
+
+  <!-- HOJA 2 -->
+  <section class="sheet">
+    <div class="mini"><span class="n">Pablo Martín</span><span class="r"><span data-mirror="num"></span> · <span data-mirror="titulo"></span></span></div>
+    <div class="pad s2" style="margin-top:9mm">
+      <div class="sec">
+        <h2>Desglose</h2>
+        <table>
+          <thead><tr><th>Concepto</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Importe</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="tot">
+          <div><span>Base imponible</span><span id="tBase"></span></div>
+          <div><span>IVA 21 %</span><span id="tIva"></span></div>
+          <div id="irpfRow"><span>Retención IRPF <span id="irpfPct"></span></span><span id="tIrpf"></span></div>
+          <div class="g"><span>Total</span><span id="tTotal"></span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2>Condiciones</h2>
+        <div class="conds" contenteditable data-k="conds">
+          <div><h3>Pago</h3><p>50 % al aceptar el presupuesto y 50 % a la entrega de los archivos finales.</p></div>
+          <div><h3>Revisiones</h3><p>Incluye dos rondas de cambios por fase. Los cambios extra o fuera del alcance se presupuestan aparte.</p></div>
+          <div><h3>Derechos</h3><p>Al completar el pago se ceden los derechos de explotación de la ruta elegida. Las rutas descartadas siguen siendo del autor.</p></div>
+          <div><h3>Entrega</h3><p>Archivos en AI, PDF, SVG y PNG. No incluye impresión, fotografía ni compra de tipografías o imágenes.</p></div>
+          <div><h3>Validez</h3><p>Este presupuesto es válido durante 30 días desde su fecha.</p></div>
+          <div><h3>Portfolio</h3><p>El proyecto podrá mostrarse en pablomartin.work y en redes una vez publicado por el cliente.</p></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2>Aceptación</h2>
+        <div class="sign">
+          <div class="box">Firma del cliente y fecha</div>
+          <div class="box">Pablo Martín</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <div class="rule">
+        <div><h2>Contacto</h2><span contenteditable data-k="mail">hola@pablomartin.work</span><br><span contenteditable data-k="city">Málaga, España</span></div>
+        <div><h2>&nbsp;</h2><span contenteditable data-k="tel">+34 622 561 786</span><br><span contenteditable data-k="nif">NIF: 00000000X</span></div>
+        <div><h2>&nbsp;</h2><a href="https://pablomartin.work">Portfolio</a><br><a href="https://pablomartin.work" contenteditable data-k="web">pablomartin.work</a></div>
+      </div>
+    </footer>
+    <span class="pg">2 / 2</span>
+  </section>
+</main>
+
+<script>
+{
+const KEY = 'presupuesto-pm-v1';
+const PRESETS = [
+  { c: 'Identidad visual', d: 'Logotipo, versiones, paleta, tipografía y guía de uso', p: 1200, w: 4 },
+  { c: 'Rediseño de marca', d: 'Revisión y evolución de una identidad existente', p: 900, w: 3 },
+  { c: 'Packaging', d: 'Diseño de envase o etiqueta, por referencia', p: 450, w: 2 },
+  { c: 'Carta / menú', d: 'Diseño y maquetación, lista para imprenta', p: 300, w: 1 },
+  { c: 'Papelería', d: 'Tarjetas, sellos y piezas básicas', p: 180, w: 1 },
+  { c: 'Plantillas para redes', d: 'Sistema de 6 plantillas editables', p: 250, w: 1 },
+  { c: 'Animación de logotipo', d: 'Vídeo corto en horizontal y vertical, 60 fps', p: 300, w: 1 },
+  { c: 'Rótulo y señalética', d: 'Adaptación de la marca a fachada e interior', p: 250, w: 1 },
+  { c: 'Diseño web', d: 'Diseño de páginas en Figma, listo para desarrollo', p: 900, w: 3 },
+  { c: 'Hora extra de diseño', d: 'Cambios fuera del alcance', p: 40, w: 0 },
+];
+const EXAMPLE = [
+  { c: 'Identidad visual', d: 'Logotipo, versiones, paleta, tipografía y guía de uso', q: 1, p: 1200, w: 4 },
+  { c: 'Carta / menú', d: 'Carta de bebidas y comida, lista para imprenta', q: 1, p: 300, w: 1 },
+  { c: 'Plantillas para redes', d: 'Sistema de 6 plantillas editables', q: 1, p: 250, w: 1 },
+  { c: 'Papelería', d: 'Tarjetas y sello para bolsas', q: 1, p: 180, w: 1 },
+];
+const $ = (id) => document.getElementById(id);
+const eur = (n) => n.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
+const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const fmtDate = (d) => d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+
+let state = { rows: EXAMPLE.map((r) => ({ ...r })), irpf: 15, text: {} };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.rows) state = s; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+// textos editables
+const fields = [...document.querySelectorAll('[data-k]')];
+const today = new Date(); const until = new Date(today); until.setDate(until.getDate() + 30);
+$('fecha').textContent = fmtDate(today); $('valido').textContent = fmtDate(until);
+fields.forEach((el) => {
+  const k = el.dataset.k;
+  if (state.text[k] != null) el.innerHTML = state.text[k];
+  el.addEventListener('input', () => { state.text[k] = el.innerHTML; mirror(); save(); });
+});
+function mirror() {
+  document.querySelectorAll('[data-mirror]').forEach((m) => {
+    const src = document.querySelector(`[data-k="${m.dataset.mirror}"]`);
+    m.textContent = src ? src.textContent.trim() : '';
+  });
+}
+
+// partidas
+function render() {
+  $('rows').innerHTML = state.rows.map((r, i) => `
+    <tr>
+      <td><div class="c" contenteditable data-i="${i}" data-f="c">${esc(r.c)}</div><div class="d" contenteditable data-i="${i}" data-f="d">${esc(r.d)}</div></td>
+      <td class="n"><input class="num" type="number" min="0" step="1" value="${r.q}" data-i="${i}" data-f="q" aria-label="Cantidad"></td>
+      <td class="n"><input class="num" type="number" min="0" step="10" value="${r.p}" data-i="${i}" data-f="p" aria-label="Precio">&nbsp;€</td>
+      <td class="n">${eur(r.q * r.p)}<button class="del" data-del="${i}" title="Quitar">✕</button></td>
+    </tr>`).join('');
+  totals();
+}
+function totals() {
+  const base = state.rows.reduce((s, r) => s + (Number(r.q) || 0) * (Number(r.p) || 0), 0);
+  const iva = base * 0.21, ir = base * state.irpf / 100, tot = base + iva - ir;
+  $('tBase').textContent = eur(base); $('tIva').textContent = eur(iva);
+  $('irpfRow').hidden = !state.irpf; $('irpfPct').textContent = state.irpf + ' %'; $('tIrpf').textContent = '−' + eur(ir);
+  $('tTotal').textContent = eur(tot);
+  $('sideTotal').textContent = eur(tot);
+  $('sideNote').textContent = state.irpf ? `IVA incluido, con retención de IRPF del ${state.irpf} %` : 'IVA incluido';
+  $('irpf').value = String(state.irpf);
+  // calendario: cada partida ocupa sus semanas, una detrás de otra
+  const steps = state.rows.filter((r) => r.w > 0);
+  const total = steps.reduce((s, r) => s + r.w, 0) || 1;
+  let acc = 0;
+  $('steps').innerHTML = steps.map((r) => {
+    const left = acc / total * 100, width = r.w / total * 100; acc += r.w;
+    return `<div class="step"><span>${esc(r.c)}</span><span class="track"><span class="fill" style="left:${left}%;width:${width}%"></span></span><span class="wk">${r.w} sem.</span></div>`;
+  }).join('');
+  $('sideWeeks').textContent = total === 1 && !steps.length ? '—' : `${total} semanas`;
+}
+$('rows').addEventListener('input', (e) => {
+  const t = e.target, i = +t.dataset.i, f = t.dataset.f; if (!f) return;
+  state.rows[i][f] = (f === 'q' || f === 'p') ? Number(t.value) || 0 : t.textContent;
+  if (f === 'q' || f === 'p') { const cell = t.closest('tr').lastElementChild; cell.firstChild.textContent = eur(state.rows[i].q * state.rows[i].p); }
+  totals(); save();
+});
+$('rows').addEventListener('click', (e) => {
+  const d = e.target.dataset.del; if (d == null) return;
+  state.rows.splice(+d, 1); render(); save();
+});
+$('preset').innerHTML += PRESETS.map((p, i) => `<option value="${i}">${esc(p.c)} · ${eur(p.p)}</option>`).join('');
+$('preset').addEventListener('change', (e) => {
+  const p = PRESETS[e.target.value]; if (!p) return;
+  state.rows.push({ c: p.c, d: p.d, q: 1, p: p.p, w: p.w }); e.target.value = ''; render(); save();
+});
+$('addRow').addEventListener('click', () => { state.rows.push({ c: 'Concepto', d: 'Descripción', q: 1, p: 0, w: 1 }); render(); save(); });
+$('irpf').addEventListener('change', (e) => { state.irpf = Number(e.target.value); totals(); save(); });
+let armed = false;
+$('reset').addEventListener('click', (e) => {
+  if (!armed) { armed = true; e.target.textContent = '¿Seguro? Pulsa otra vez'; setTimeout(() => { armed = false; e.target.textContent = 'Nuevo presupuesto'; }, 3000); return; }
+  try { localStorage.removeItem(KEY); } catch (err) {}
+  location.reload();
+});
+$('print').addEventListener('click', () => window.print());
+
+mirror(); render();
+}
+</script>
+</body>
+</html>
