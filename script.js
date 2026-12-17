@@ -709,8 +709,13 @@ function renderSite(c) {
   const mail = `mailto:${site.email}`;
   $('mailLink').textContent = site.email;
   $('mailLink').href = mail;
-  $('footerCta').href = mail;
-  $('stickyCta').href = mail;
+  // el botón de contacto abre el formulario si hay enlace; si no, el correo
+  const ctaUrl = (site.ctaUrl || '').trim();
+  ['footerCta', 'stickyCta'].forEach((id) => {
+    const a = $(id);
+    a.href = ctaUrl || mail;
+    if (ctaUrl) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); }
+  });
   $('footerCtaText').textContent = site.cta;
   $('stickyCtaText').textContent = site.cta;
   $('footerLinks').replaceChildren(...site.links.map((l) => {

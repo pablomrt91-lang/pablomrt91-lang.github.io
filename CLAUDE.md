@@ -10,7 +10,7 @@ No es programador: explícale los pasos técnicos con calma y en orden, y pídel
 - **Repositorio:** `pablomrt91-lang/pablomrt91-lang.github.io`, rama `main`.
   Se publica con GitHub Pages ("Deploy from a branch", `main` / root) y lleva `.nojekyll`.
 - **Tecnología:** web estática en HTML, CSS y JS sin frameworks, sin proceso de compilación.
-  - `index.html`: estructura. Los recursos llevan `?v=N` para saltarse la caché (ahora `?v=91`). Hay que subir el número cada vez que cambien `styles.css` o `script.js`.
+  - `index.html`: estructura. Los recursos llevan `?v=N` para saltarse la caché (ahora `?v=92`). Hay que subir el número cada vez que cambien `styles.css` o `script.js`.
   - `styles.css`: estilos.
   - `script.js`: pinta todo a partir de `content.json`. Incluye las animaciones, el visor con zoom y la foto de la intro que cae.
   - `content.json`: todo el contenido, con `site` (cabecera, about, pie…) y `projects`.
@@ -85,6 +85,7 @@ Otros campos de cada proyecto:
   - Presupuestos;
   - Tareas.
   En el inicio están las vistas de proyectos en curso, tareas pendientes, posibles clientes y presupuestos enviados.
+- **Botón de contacto:** en content.json, `site.ctaUrl` (CMS → «Enlace del botón de contacto») hace que «Háblame de tu proyecto» abra el formulario de Notion en otra pestaña. Si está vacío, abre el correo. El email del pie sigue siendo un enlace al correo.
 - **Siguiente paso previsto:** un formulario de contacto en la web (por ejemplo con Tally) que cree automáticamente un posible cliente en Notion.
 - **Facturación:** Notion solo sirve para el seguimiento. Las facturas legales salen de un programa que cumpla Veri*factu.
 

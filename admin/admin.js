@@ -391,7 +391,8 @@
         field('Frase de inicio', s, 'intro', { area: true })),
       h('div', { class: 'section' }, h('h3', { text: 'About' }),
         field('Presentación', s, 'aboutLead', { area: true }),
-        field('Texto del botón de contacto', s, 'cta', { hint: 'botón negro y botón fijo del móvil' })),
+        field('Texto del botón de contacto', s, 'cta', { hint: 'botón negro y botón fijo del móvil' }),
+        field('Enlace del botón de contacto', s, 'ctaUrl', { hint: 'el formulario de Notion; vacío = abre el correo' })),
       h('div', { class: 'section' }, h('h3', { text: 'Columnas de About' }),
         h('p', { class: 'muted', text: 'Listas debajo de la presentación (p. ej. Qué hago, Clientes). Las ocultas o vacías no salen.' }),
         cardList(s.aboutCols, {
