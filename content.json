@@ -104,6 +104,8 @@
         "images/la-despensa.jpg",
         "images/la-despensa-fachada.jpg",
         "row:images/la-despensa-cartel.jpg|images/la-despensa-entrada.jpg",
+        "images/la-despensa-carta-sandwiches.webp",
+        "images/la-despensa-carta-cafes.webp",
         "images/la-despensa-cafe.jpg",
         "images/la-despensa-packaging.jpg"
       ],
@@ -113,6 +115,8 @@
         "images/la-despensa-fachada.jpg",
         "row:images/la-despensa-cartel.jpg|images/la-despensa-cafe.jpg",
         "images/la-despensa-entrada.jpg",
+        "images/la-despensa-carta-sandwiches.webp",
+        "images/la-despensa-carta-cafes.webp",
         "images/la-despensa-packaging.jpg"
       ],
       "cardSkip": []
