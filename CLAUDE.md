@@ -1,0 +1,102 @@
+# CLAUDE.md · Contexto del portfolio de Pablo Martín
+
+Pablo es diseñador visual y de marca (Visual & Brand Designer). **Responde siempre en español.**
+No es programador: explícale los pasos técnicos con calma y en orden, y pídele capturas cuando haga falta.
+
+## La web
+
+- **Dirección:** https://pablomartin.work (dominio comprado en Porkbun, con renovación automática).
+  La antigua `pablomrt91-lang.github.io` redirige a la nueva.
+- **Repositorio:** `pablomrt91-lang/pablomrt91-lang.github.io`, rama `main`.
+  Se publica con GitHub Pages ("Deploy from a branch", `main` / root) y lleva `.nojekyll`.
+- **Tecnología:** web estática en HTML, CSS y JS sin frameworks, sin proceso de compilación.
+  - `index.html`: estructura. Los recursos llevan `?v=N` para saltarse la caché (ahora `?v=91`). Hay que subir el número cada vez que cambien `styles.css` o `script.js`.
+  - `styles.css`: estilos.
+  - `script.js`: pinta todo a partir de `content.json`. Incluye las animaciones, el visor con zoom y la foto de la intro que cae.
+  - `content.json`: todo el contenido, con `site` (cabecera, about, pie…) y `projects`.
+  - `images/`: fotos y vídeos.
+  - `admin/`: el CMS.
+- **Alojamiento:** gratis en GitHub Pages; solo se paga el dominio.
+- **Correo:** `hola@pablomartin.work` se reenvía a su Gmail mediante el reenvío gratuito de Porkbun. Solo sirve para recibir.
+- **DNS en Porkbun:**
+  - 4 registros A hacia GitHub (185.199.108–111.153).
+  - CNAME `www` → `pablomrt91-lang.github.io`.
+  - MX y TXT (SPF) del reenvío de correo.
+  - No hay que borrar ninguno.
+
+## El CMS (https://pablomartin.work/admin)
+
+- Guarda los cambios en el repositorio mediante la API de GitHub. Para entrar pide un token de GitHub de grano fino, solo para este repositorio y con permiso *Contents: Read and write*.
+- El token se queda guardado en el navegador de Pablo. **Nunca** se pide ni se escribe en el chat.
+- Desde el CMS se puede:
+  - editar los textos;
+  - mostrar u ocultar proyectos y columnas;
+  - elegir la portada;
+  - subir fotos;
+  - ordenarlas (arrastrando por ⠿, también con el dedo, con flechas o con el selector «Posición N»);
+  - unir fotos en una fila;
+  - tener un orden distinto para móvil;
+  - decidir qué fotos salen al pasar el ratón por la tarjeta.
+- **Pablo también publica desde el CMS mientras trabajas.** Antes de cada `push` hay que hacer `git fetch origin main`, revisar `git log HEAD..FETCH_HEAD` y hacer rebase si hay cambios.
+  Si él ha quitado o reordenado algo desde el CMS, **se respeta**.
+
+## Cómo se describen las fotos de un proyecto (`media` en content.json)
+
+- `images/x.jpg`: foto con maquetación automática. Dos verticales seguidas van en pareja, en 2 columnas. Las horizontales y las cuadradas ocupan todo el ancho.
+- `full:images/x.jpg`: siempre a todo el ancho.
+- `row:a.jpg|b.jpg`: fila de fotos a la misma altura, cada una con su proporción. Puede incluir `anim:`.
+- `.mp4`: vídeo. Su póster es `nombre-poster.jpg`.
+  - Los horizontales van al 70 % del ancho sobre blanco.
+  - Los verticales ocupan su hueco.
+- `flip:`: logos que giran. `^` indica boceto a lápiz y `~` fundido.
+- `build:`: construcción del logotipo por capas.
+- `anim:jt-curva`: animación SVG de los nodos vectoriales de Josema.
+
+Otros campos de cada proyecto:
+- `mediaMobile`: orden propio para móvil.
+- `hidden`: oculta el proyecto.
+- `cover` y `coverAlt`: portada y su descripción.
+- `cardSkip`: fotos que no salen al pasar el ratón por la tarjeta.
+- `title`, `tags`, `subtitle`, `category`, `client`, `year` y `desc`.
+
+## Proyectos actuales
+
+- **Lavara (p1):** aceite. Logos que giran con boceto a lápiz, vídeo de la botella girando a 60 fps, y una imagen «lujo» con trazo a mano que se dibuja en bucle.
+- **La Despensa de Victoria (p3):** colmado. Vídeo horizontal del logo; la portada es la carta de sandwiches.
+- **Josema Trujillo (p4):** peluquería. Animación de los nodos vectoriales (`jt-curva`) y construcción del logo.
+- **Botón Rojo (p2).**
+- **Yaki (p5):** restaurante izakaya en Málaga.
+  - Vídeo del logo en horizontal 16:9 a 60 fps sobre blanco puro.
+  - Los mockups están en alta resolución.
+  - El año está vacío: Pablo aún no lo ha dicho.
+
+## Home
+
+- La tarjeta de cada proyecto cambia de foto al pasar el ratón (solo en ordenador).
+- La rejilla es de 4 columnas en ordenador y 2 en móvil.
+- La foto de Pablo cae desde arriba y se apoya en el texto de presentación, que hace de obstáculo. Se puede arrastrar hasta el pie y en el móvil se mueve al inclinarlo.
+- Al pulsar una foto de un proyecto se abre un visor con zoom.
+
+## Pendiente
+
+- Los enlaces reales de **Instagram** y **Behance** del pie. Ahora son genéricos y él puede cambiarlos desde el CMS → Pie.
+- El año del proyecto Yaki.
+
+## Forma de trabajar que le ha funcionado
+
+- Antes de publicar, prueba la web en local con `python3 -m http.server` y Playwright, en ordenador (1300 px) y en iPhone 13, y mira las capturas.
+- Al rehacer fotos o vídeos, no te inventes detalle.
+  - Reescalar no añade resolución real.
+  - La interpolación a 60 fps estropeó el vídeo de Yaki (letras dobles), así que allí se usó duplicado de fotogramas.
+  - Si hace falta calidad, pídele el original en alta.
+- Imágenes: webp o jpg de buena calidad. Si la imagen tiene transparencia, aplánala sobre blanco.
+- Sus reglas de maquetación:
+  - Dos verticales juntas, en 2 columnas.
+  - Una horizontal ocupa las dos columnas.
+  - Las animaciones, horizontales y proporcionadas como las de los demás proyectos, sobre blanco.
+- Commits: con el usuario `pablomrt91-lang` y el email `pablomrt91-lang@users.noreply.github.com`, mensaje en español.
+
+## Mantener este archivo
+
+Cuando cambie algo importante (proyectos, dominio, cómo funciona el CMS, reglas de maquetación o pendientes), actualiza este archivo en el mismo commit.
+Es público: se puede leer en pablomartin.work/CLAUDE.md, así que no pongas aquí datos privados, como emails personales o tokens.
