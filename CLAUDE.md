@@ -80,12 +80,13 @@ Otros campos de cada proyecto:
 
 ## Negocio (fuera de la web)
 
-- **CRM en Notion:** una página privada en el Notion de Pablo, «Estudio · Pablo Martín», con cuatro bases de datos enlazadas:
+- **CRM en Notion:** una página privada en el Notion de Pablo, «Estudio · Pablo Martín», con cinco bases de datos enlazadas:
   - Clientes, que incluye a los posibles clientes;
   - Proyectos, con estado, entrega, importe y facturación;
-  - Presupuestos;
+  - Presupuestos, con una plantilla de ficha (briefing y lista de pasos);
+  - Facturas (Borrador/Enviada/Vencida/Cobrada), también con plantilla de ficha;
   - Tareas.
-  En el inicio están las vistas de proyectos en curso, tareas pendientes, posibles clientes y presupuestos enviados.
+  En el inicio están la página «Plantillas de presupuesto y factura» y las vistas de proyectos en curso, tareas pendientes, posibles clientes, presupuestos enviados y facturas por cobrar.
 - **Botón de contacto:** en content.json, `site.ctaUrl` (CMS → «Enlace del botón de contacto») hace que «Háblame de tu proyecto» abra el formulario de Notion en otra pestaña. Si está vacío, abre el correo. El email del pie sigue siendo un enlace al correo.
 - **Siguiente paso previsto:** un formulario de contacto en la web (por ejemplo con Tally) que cree automáticamente un posible cliente en Notion.
 - **Presupuestos:** plantilla en pablomartin.work/presupuesto (`presupuesto/index.html`, no se indexa), con la estética de su CV. Se edita en el navegador (guarda en localStorage), suma IVA 21 % y IRPF opcional (0/7/15 %) y se exporta a PDF con «Guardar PDF». Caben unas 5 partidas en la hoja 2. Los precios del menú de servicios son de ejemplo.
