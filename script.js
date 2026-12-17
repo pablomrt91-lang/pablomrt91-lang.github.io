@@ -727,6 +727,9 @@ function renderSite(c) {
   }));
   $('footerCopy').textContent = site.copyright;
 
+  // Google Analytics: solo con un ID en el CMS y si el visitante acepta las cookies
+  setupAnalytics((site.gaId || '').trim());
+
   // los proyectos marcados como ocultos en el CMS no salen en la web
   $('projectsGrid').replaceChildren(...c.projects.filter((p) => !p.hidden).map((p) => {
     const a = document.createElement('a');
@@ -1409,4 +1412,43 @@ function initSite() {
     sel.addRange(range);
     show('Selecciona y copia el email');
   }
+}
+
+
+// ---------- Cookies y Google Analytics ----------
+function setupAnalytics(id) {
+  const bar = document.getElementById('cookieBar');
+  const open = document.getElementById('cookieOpen');
+  if (!bar || !open) return;
+  const valid = /^G-[A-Z0-9]+$/i.test(id);
+  document.getElementById('cookieOpenWrap').hidden = !valid;
+  if (!valid) { bar.hidden = true; return; }
+  const KEY = 'cookies-analytics';
+  const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const set = (v) => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+  let loaded = false;
+  const load = () => {
+    if (loaded) return; loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id, { anonymize_ip: true });
+    const sc = document.createElement('script');
+    sc.async = true;
+    sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(sc);
+  };
+  const choice = get();
+  if (choice === 'si') load();
+  bar.hidden = choice === 'si' || choice === 'no';
+  document.getElementById('cookieYes').onclick = () => { set('si'); bar.hidden = true; load(); };
+  document.getElementById('cookieNo').onclick = () => {
+    set('no'); bar.hidden = true;
+    // si ya estaban activas, se borran y se deja de medir al recargar
+    if (loaded) {
+      document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga/.test(n))
+        .forEach((n) => { document.cookie = `${n}=; Max-Age=0; path=/; domain=.${location.hostname}`; document.cookie = `${n}=; Max-Age=0; path=/`; });
+    }
+  };
+  open.onclick = () => { bar.hidden = false; };
 }

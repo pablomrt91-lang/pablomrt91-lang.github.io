@@ -10,13 +10,15 @@ No es programador: explícale los pasos técnicos con calma y en orden, y pídel
 - **Repositorio:** `pablomrt91-lang/pablomrt91-lang.github.io`, rama `main`.
   Se publica con GitHub Pages ("Deploy from a branch", `main` / root) y lleva `.nojekyll`.
 - **Tecnología:** web estática en HTML, CSS y JS sin frameworks, sin proceso de compilación.
-  - `index.html`: estructura. Los recursos llevan `?v=N` para saltarse la caché (ahora `?v=92`). Hay que subir el número cada vez que cambien `styles.css` o `script.js`.
+  - `index.html`: estructura. Los recursos llevan `?v=N` para saltarse la caché (ahora `?v=93`). Hay que subir el número cada vez que cambien `styles.css` o `script.js`.
   - `styles.css`: estilos.
   - `script.js`: pinta todo a partir de `content.json`. Incluye las animaciones, el visor con zoom y la foto de la intro que cae.
   - `content.json`: todo el contenido, con `site` (cabecera, about, pie…) y `projects`.
   - `images/`: fotos y vídeos.
   - `admin/`: el CMS.
   - `presupuesto/` y `factura/`: plantillas de presupuestos y facturas.
+  - `privacidad/`: página de privacidad y cookies (enlazada en el pie).
+  - `robots.txt` y `sitemap.xml`: para Google. Si se añade una página pública, va al sitemap.
 - **Alojamiento:** gratis en GitHub Pages; solo se paga el dominio.
 - **Correo:** `hola@pablomartin.work` se reenvía a su Gmail mediante el reenvío gratuito de Porkbun. Solo sirve para recibir.
 - **DNS en Porkbun:**
@@ -70,6 +72,12 @@ Otros campos de cada proyecto:
   - Vídeo del logo en horizontal 16:9 a 60 fps sobre blanco puro.
   - Los mockups están en alta resolución.
   - El año está vacío: Pablo aún no lo ha dicho.
+
+## Google
+
+- **Analytics:** el ID de medición (G-…) va en content.json `site.gaId` (CMS → Pie → Google Analytics). Si está vacío, no se carga nada ni sale el aviso.
+  Con ID, sale un aviso de cookies y Analytics solo se carga si el visitante acepta (obligatorio en España). La elección se guarda en el navegador; «Cookies» en el pie la vuelve a abrir.
+- **Search Console:** propiedad de dominio verificada con un registro TXT en Porkbun; hay que enviar `sitemap.xml`.
 
 ## Home
 

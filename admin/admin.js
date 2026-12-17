@@ -420,6 +420,8 @@
         linkList(s.links, { placeholder: 'Nombre (p. ej. Instagram)' })),
       h('div', { class: 'section' }, h('h3', { text: 'Copyright' }),
         field('Texto', s, 'copyright')),
+      h('div', { class: 'section' }, h('h3', { text: 'Google Analytics' }),
+        field('ID de medición', s, 'gaId', { hint: 'empieza por G-; vacío = sin estadísticas ni aviso de cookies' })),
     );
   }
 

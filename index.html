@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Pablo Martín — Visual & Brand Designer</title>
   <meta name="description" content="Portfolio de Pablo Martín, Visual & Brand Designer. Identidad de marca, cartelería, packaging y merchandising.">
+  <link rel="canonical" href="https://pablomartin.work/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=92">
+  <link rel="stylesheet" href="styles.css?v=93">
   <script>
     // Animación de entrada (no se activa si el sistema pide reducir movimiento)
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
@@ -70,7 +71,7 @@
       <button type="button" class="copy-btn" id="copyEmailBtn">Copiar</button>
     </div>
     <ul class="footer-links" id="footerLinks"></ul>
-    <p class="footer-copy" id="footerCopy"></p>
+    <p class="footer-copy"><span id="footerCopy"></span> · <a href="/privacidad/">Privacidad</a><span id="cookieOpenWrap" hidden> · <button type="button" class="cookie-open" id="cookieOpen">Cookies</button></span></p>
   </footer>
 
   <!-- VISTA DE PROYECTO -->
@@ -114,6 +115,15 @@
 
   <div class="toast" id="toast" role="status">Email copiado</div>
 
-  <script src="script.js?v=92"></script>
+  <!-- Aviso de cookies: solo aparece si hay Google Analytics configurado en el CMS -->
+  <div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Cookies" hidden>
+    <p>Uso cookies de Google Analytics para saber cuánta gente visita la web. Solo se activan si aceptas. <a href="/privacidad/">Más info</a></p>
+    <div class="cookie-actions">
+      <button type="button" id="cookieNo">Rechazar</button>
+      <button type="button" id="cookieYes" class="is-main">Aceptar</button>
+    </div>
+  </div>
+
+  <script src="script.js?v=93"></script>
 </body>
 </html>
