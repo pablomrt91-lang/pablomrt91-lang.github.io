@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Factura · Pablo Martín</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f1f1f;--soft:#5c5c5c;--mute:#8a8a8a;--line:#d9d9d9;--chip:#ececec;--dark:#1f1f1f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#e9e9e9;color:var(--ink);font:300 13px/1.5 Poppins,"Helvetica Neue",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+b,strong{font-weight:500}
+
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .t{font-weight:500;margin-right:auto}
+.bar button,.bar select{font:400 13px Poppins,sans-serif;min-height:38px;padding:0 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:0;cursor:pointer}
+.bar .main{background:var(--ink);color:#fff}
+.bar label{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--soft)}
+.hint{width:100%;font-size:11.5px;color:var(--mute);margin:0}
+.msg{width:100%;font-size:12px;margin:0;color:var(--ink)}
+
+.sheets{padding:28px 16px 60px;display:grid;gap:28px;justify-content:center}
+.sheet{width:210mm;min-height:297mm;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.08);position:relative;display:flex;flex-direction:column}
+.pad{padding:0 18mm}
+
+.head{background:var(--dark);color:#fff;display:grid;grid-template-columns:1fr 62mm;min-height:48mm}
+.head .who{padding:14mm 0 10mm 18mm}
+.head h1{font:300 44px/1.05 Poppins,sans-serif;margin:0 0 6px;letter-spacing:-.5px}
+.head .sub{color:#cfcfcf;font-size:14px;margin:0 0 14px}
+.head a{color:#fff;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.head .doc{background:#2b2b2b;padding:12mm 9mm 9mm;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.head .doc .k{color:#a9a9a9;font-size:11px}
+.head .doc .v{font-size:13px;margin-bottom:6px}
+.head .doc .big{font:300 26px/1.1 Poppins,sans-serif;margin-bottom:10px}
+
+h2{font:300 24px/1.2 Poppins,sans-serif;margin:0 0 8px}
+h3{font:500 13.5px/1.4 Poppins,sans-serif;margin:0}
+p{margin:0}
+.muted{color:var(--mute)}
+.sec{margin-bottom:8mm}
+
+.parties{display:grid;grid-template-columns:1fr 1px 1fr;gap:0 8mm;margin-top:10mm}
+.vr{background:var(--line)}
+.kv{display:grid;grid-template-columns:24mm 1fr;gap:3px 6px;font-size:12.5px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-weight:400;color:var(--mute);text-align:left;padding:0 0 6px;border-bottom:1px solid var(--ink)}
+td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th.n,td.n{text-align:right;white-space:nowrap;padding-left:10px}
+td .c{font-weight:500}
+td .d{color:var(--soft);font-size:11.5px}
+.del{border:0;background:none;color:#bbb;cursor:pointer;font-size:14px;padding:0 0 0 6px}
+.del:hover{color:#c00}
+
+.sum{display:grid;grid-template-columns:1fr 78mm;gap:10mm;margin-top:6mm;align-items:start}
+.tot{font-size:12.5px}
+.tot div{display:flex;justify-content:space-between;padding:3px 0}
+.tot .g{border-top:1px solid var(--ink);margin-top:4px;padding-top:8px;font-size:15px;font-weight:500}
+.pay{background:#f4f4f4;padding:5mm 6mm;font-size:12.5px}
+.pay h3{margin-bottom:4px}
+.pay .kv{grid-template-columns:22mm 1fr}
+.note{color:var(--soft);font-size:11.5px;margin-top:4mm}
+
+.foot{margin-top:auto;padding:0 18mm 11mm}
+.foot .rule{border-top:1px solid var(--line);padding-top:6mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6mm;font-size:12.5px}
+.foot h2{margin-bottom:4px}
+.foot a{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+
+[contenteditable]{outline:none;border-radius:2px}
+[contenteditable]:hover{background:#fff6d6}
+[contenteditable]:focus{background:#fff1bf}
+.head [contenteditable]:hover,.head [contenteditable]:focus{background:#3a3a3a}
+input.num{font:inherit;width:52px;border:0;border-bottom:1px dashed #ccc;text-align:right;background:transparent;color:inherit;padding:0}
+input.num:focus{outline:none;border-bottom-color:var(--ink);background:#fff1bf}
+
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .bar,.del{display:none!important}
+  .sheets{padding:0;display:block}
+  .sheet{box-shadow:none;width:210mm;height:297mm;min-height:0;overflow:hidden}
+  [contenteditable]:hover,[contenteditable]:focus{background:none!important}
+  input.num{border:0}
+}
+@media screen and (max-width:860px){.sheets{justify-content:start;overflow-x:auto}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="t">Factura · editor</span>
+  <button id="fromBudget">Copiar del presupuesto</button>
+  <button id="addRow">+ Línea</button>
+  <label>IRPF
+    <select id="irpf">
+      <option value="0">No aplicar (particular)</option>
+      <option value="7">7 % (nuevo autónomo)</option>
+      <option value="15">15 %</option>
+    </select>
+  </label>
+  <button id="next">Siguiente factura</button>
+  <button id="print" class="main">Guardar PDF</button>
+  <p class="hint">Pulsa cualquier texto para cambiarlo. Tus datos (nombre completo, NIF, dirección, IBAN) se rellenan una vez y se recuerdan en este navegador. «Siguiente factura» sube el número y vacía cliente y líneas. «Guardar PDF»: «Guardar como PDF», A4, márgenes «Ninguno» y «Gráficos de fondo» activado.</p>
+  <p class="msg" id="msg" hidden></p>
+</div>
+
+<main class="sheets">
+  <section class="sheet">
+    <header class="head">
+      <div class="who">
+        <h1>Pablo Martín</h1>
+        <p class="sub">Diseño visual y de marca</p>
+        <a href="https://pablomartin.work">pablomartin.work</a>
+      </div>
+      <div class="doc">
+        <span class="big">Factura</span>
+        <span class="k">Número</span><span class="v" contenteditable data-k="num">2026-001</span>
+        <span class="k">Fecha de expedición</span><span class="v" contenteditable data-k="fecha" id="fecha"></span>
+        <span class="k">Vencimiento</span><span class="v" contenteditable data-k="vence" id="vence"></span>
+      </div>
+    </header>
+
+    <div class="pad">
+      <div class="parties">
+        <div class="sec">
+          <h2>Emisor</h2>
+          <dl class="kv">
+            <dt>Nombre</dt><dd contenteditable data-k="eNom" data-keep>Pablo Martín Muñoz</dd>
+            <dt>NIF</dt><dd contenteditable data-k="eNif" data-keep>00000000X</dd>
+            <dt>Dirección</dt><dd contenteditable data-k="eDir" data-keep>Calle, número, piso<br>29000 Málaga</dd>
+            <dt>Email</dt><dd contenteditable data-k="eMail" data-keep>hola@pablomartin.work</dd>
+          </dl>
+        </div>
+        <div class="vr"></div>
+        <div class="sec">
+          <h2>Cliente</h2>
+          <dl class="kv">
+            <dt>Nombre</dt><dd contenteditable data-k="cEmp">Café Brote S.L.</dd>
+            <dt>NIF</dt><dd contenteditable data-k="cNif">B00000000</dd>
+            <dt>Dirección</dt><dd contenteditable data-k="cDir">Calle, número<br>29000 Málaga</dd>
+            <dt>Contacto</dt><dd contenteditable data-k="cNom">Lucía Ramos</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2>Conceptos</h2>
+        <table>
+          <thead><tr><th>Descripción</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Importe</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+
+        <div class="sum">
+          <div class="pay">
+            <h3>Forma de pago</h3>
+            <dl class="kv">
+              <dt>Método</dt><dd contenteditable data-k="pMet" data-keep>Transferencia bancaria</dd>
+              <dt>IBAN</dt><dd contenteditable data-k="pIban" data-keep>ES00 0000 0000 0000 0000 0000</dd>
+              <dt>Titular</dt><dd contenteditable data-k="pTit" data-keep>Pablo Martín Muñoz</dd>
+              <dt>Concepto</dt><dd>Factura <span data-mirror="num"></span></dd>
+            </dl>
+          </div>
+          <div class="tot">
+            <div><span>Base imponible</span><span id="tBase"></span></div>
+            <div><span>IVA 21 %</span><span id="tIva"></span></div>
+            <div id="irpfRow"><span>Retención IRPF <span id="irpfPct"></span></span><span id="tIrpf"></span></div>
+            <div class="g"><span>Total a pagar</span><span id="tTotal"></span></div>
+          </div>
+        </div>
+        <p class="note" contenteditable data-k="nota">Referencia: presupuesto P-2026-001, aceptado. Segundo pago (50 %) a la entrega de los archivos finales.</p>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <div class="rule">
+        <div><h2>Contacto</h2><span contenteditable data-k="mail" data-keep>hola@pablomartin.work</span><br><span contenteditable data-k="city" data-keep>Málaga, España</span></div>
+        <div><h2>&nbsp;</h2><span contenteditable data-k="tel" data-keep>+34 622 561 786</span></div>
+        <div><h2>&nbsp;</h2><a href="https://pablomartin.work">Portfolio</a><br><span>pablomartin.work</span></div>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<script>
+{
+const KEY = 'factura-pm-v1', BUDGET = 'presupuesto-pm-v1';
+const $ = (id) => document.getElementById(id);
+const eur = (n) => n.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
+const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const fmtDate = (d) => d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+const textOf = (html) => { const d = document.createElement('div'); d.innerHTML = html || ''; return d.textContent.trim(); };
+
+const EXAMPLE = [
+  { c: 'Identidad visual · 50 % final', d: 'Logotipo, versiones, paleta, tipografía y guía de uso', q: 1, p: 600 },
+  { c: 'Carta / menú · 50 % final', d: 'Carta de bebidas y comida, lista para imprenta', q: 1, p: 150 },
+];
+let state = { rows: EXAMPLE.map((r) => ({ ...r })), irpf: 15, text: {} };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.rows) state = s; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const say = (t) => { $('msg').textContent = t; $('msg').hidden = false; clearTimeout(say.t); say.t = setTimeout(() => { $('msg').hidden = true; }, 5000); };
+
+const today = new Date(); const due = new Date(today); due.setDate(due.getDate() + 15);
+$('fecha').textContent = fmtDate(today); $('vence').textContent = fmtDate(due);
+
+const fields = [...document.querySelectorAll('[data-k]')];
+function loadText() { fields.forEach((el) => { const v = state.text[el.dataset.k]; if (v != null) el.innerHTML = v; }); mirror(); }
+fields.forEach((el) => el.addEventListener('input', () => { state.text[el.dataset.k] = el.innerHTML; mirror(); save(); }));
+function mirror() {
+  document.querySelectorAll('[data-mirror]').forEach((m) => {
+    const src = document.querySelector(`[data-k="${m.dataset.mirror}"]`);
+    m.textContent = src ? src.textContent.trim() : '';
+  });
+}
+
+function render() {
+  $('rows').innerHTML = state.rows.map((r, i) => `
+    <tr>
+      <td><div class="c" contenteditable data-i="${i}" data-f="c">${esc(r.c)}</div><div class="d" contenteditable data-i="${i}" data-f="d">${esc(r.d)}</div></td>
+      <td class="n"><input class="num" type="number" min="0" step="1" value="${r.q}" data-i="${i}" data-f="q" aria-label="Cantidad"></td>
+      <td class="n"><input class="num" type="number" step="10" value="${r.p}" data-i="${i}" data-f="p" aria-label="Precio">&nbsp;€</td>
+      <td class="n">${eur(r.q * r.p)}<button class="del" data-del="${i}" title="Quitar">✕</button></td>
+    </tr>`).join('');
+  totals();
+}
+function totals() {
+  const base = state.rows.reduce((s, r) => s + (Number(r.q) || 0) * (Number(r.p) || 0), 0);
+  const iva = base * 0.21, ir = base * state.irpf / 100;
+  $('tBase').textContent = eur(base); $('tIva').textContent = eur(iva);
+  $('irpfRow').hidden = !state.irpf; $('irpfPct').textContent = state.irpf + ' %'; $('tIrpf').textContent = '−' + eur(ir);
+  $('tTotal').textContent = eur(base + iva - ir);
+  $('irpf').value = String(state.irpf);
+}
+$('rows').addEventListener('input', (e) => {
+  const t = e.target, i = +t.dataset.i, f = t.dataset.f; if (!f) return;
+  state.rows[i][f] = (f === 'q' || f === 'p') ? Number(t.value) || 0 : t.textContent;
+  if (f === 'q' || f === 'p') t.closest('tr').lastElementChild.firstChild.textContent = eur(state.rows[i].q * state.rows[i].p);
+  totals(); save();
+});
+$('rows').addEventListener('click', (e) => { const d = e.target.dataset.del; if (d == null) return; state.rows.splice(+d, 1); render(); save(); });
+$('addRow').addEventListener('click', () => { state.rows.push({ c: 'Concepto', d: 'Descripción', q: 1, p: 0 }); render(); save(); });
+$('irpf').addEventListener('change', (e) => { state.irpf = Number(e.target.value); totals(); save(); });
+
+// copiar cliente, líneas e IRPF del presupuesto guardado en este navegador
+$('fromBudget').addEventListener('click', () => {
+  let b = null; try { b = JSON.parse(localStorage.getItem(BUDGET)); } catch (e) {}
+  if (!b || !b.rows) { say('No hay ningún presupuesto guardado en este navegador. Ábrelo antes en pablomartin.work/presupuesto.'); return; }
+  const t = b.text || {};
+  const put = (k, v) => { if (v) state.text[k] = esc(v); };
+  put('cEmp', textOf(t.cEmp) || 'Café Brote S.L.'); put('cNif', textOf(t.cNif)); put('cNom', textOf(t.cNom));
+  state.text.nota = esc(`Referencia: presupuesto ${textOf(t.num) || 'P-2026-001'}${t.titulo ? ' · ' + textOf(t.titulo) : ''}.`);
+  state.rows = b.rows.map((r) => ({ c: r.c, d: r.d, q: r.q, p: r.p }));
+  state.irpf = b.irpf || 0;
+  loadText(); render(); save();
+  say('Copiado del presupuesto. Si facturas solo una parte (por ejemplo el 50 %), cambia los precios.');
+});
+
+let armed = false;
+$('next').addEventListener('click', (e) => {
+  if (!armed) { armed = true; e.target.textContent = '¿Seguro? Pulsa otra vez'; setTimeout(() => { armed = false; e.target.textContent = 'Siguiente factura'; }, 3000); return; }
+  armed = false; e.target.textContent = 'Siguiente factura';
+  const cur = document.querySelector('[data-k="num"]').textContent.trim();
+  const m = cur.match(/^(.*?)(\d+)$/);
+  const nextNum = m ? m[1] + String(Number(m[2]) + 1).padStart(m[2].length, '0') : cur;
+  const keep = {};
+  document.querySelectorAll('[data-keep]').forEach((el) => { keep[el.dataset.k] = el.innerHTML; });
+  state = { rows: [{ c: 'Concepto', d: 'Descripción', q: 1, p: 0 }], irpf: state.irpf, text: { ...keep, num: esc(nextNum), cEmp: 'Nombre o razón social', cNif: 'NIF del cliente', cDir: 'Dirección', cNom: '', nota: '' } };
+  save(); location.reload();
+});
+$('print').addEventListener('click', () => window.print());
+
+loadText(); render();
+}
+</script>
+</body>
+</html>
