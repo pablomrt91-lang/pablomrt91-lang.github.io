@@ -77,6 +77,17 @@ Otros campos de cada proyecto:
 - La foto de Pablo cae desde arriba y se apoya en el texto de presentación, que hace de obstáculo. Se puede arrastrar hasta el pie y en el móvil se mueve al inclinarlo.
 - Al pulsar una foto de un proyecto se abre un visor con zoom.
 
+## Negocio (fuera de la web)
+
+- **CRM en Notion:** una página privada en el Notion de Pablo, «Estudio · Pablo Martín», con cuatro bases de datos enlazadas:
+  - Clientes, que incluye a los posibles clientes;
+  - Proyectos, con estado, entrega, importe y facturación;
+  - Presupuestos;
+  - Tareas.
+  En el inicio están las vistas de proyectos en curso, tareas pendientes, posibles clientes y presupuestos enviados.
+- **Siguiente paso previsto:** un formulario de contacto en la web (por ejemplo con Tally) que cree automáticamente un posible cliente en Notion.
+- **Facturación:** Notion solo sirve para el seguimiento. Las facturas legales salen de un programa que cumpla Veri*factu.
+
 ## Pendiente
 
 - Los enlaces reales de **Instagram** y **Behance** del pie. Ahora son genéricos y él puede cambiarlos desde el CMS → Pie.
