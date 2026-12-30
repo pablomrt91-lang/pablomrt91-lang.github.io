@@ -146,6 +146,22 @@ const Version = (() => {
     return box;
   }
 
+  // Capítulo de un caso narrado: etiqueta, titular, texto, lista y una imagen o un visor
+  function chapter(c, title) {
+    const s = el('section', 'case-ch');
+    if (c.label) s.append(el('h3', '', c.label));
+    if (c.title) s.append(el('p', 'ch-title', c.title));
+    [].concat(c.text || []).forEach((t) => s.append(el('p', 'ch-text', t)));
+    if (c.items) {
+      const l = el('dl', `ch-items${c.items.length % 3 === 0 ? ' is-3' : ''}`);
+      c.items.forEach((it) => { const d = el('div'); d.append(el('dt', '', it.t), el('dd', '', it.d)); l.append(d); });
+      s.append(l);
+    }
+    if (c.image) { const f = el('figure', 'ch-fig'); f.append(image(c.image, c.alt || `${title}: ${c.label || ''}`)); if (c.caption) f.append(el('figcaption', '', c.caption)); s.append(f); }
+    if (c.viewer) s.append(c.viewer.type === 'paginas' ? pages(c.viewer, title) : tabs(c.viewer, title));
+    return s;
+  }
+
   // Un caso por dentro
   function renderCase(p) {
     const k = p.case;
@@ -154,12 +170,13 @@ const Version = (() => {
     const duo = el('section', 'case-duo');
     [['Contexto', k.context], ['Reto', k.challenge]].forEach(([t, x]) => { const d = el('div'); d.append(el('h3', '', t), el('p', '', x)); duo.append(d); });
     if (k.sample) body.append(el('p', 'sample-note', 'Marca, textos e imágenes de ejemplo'));
-    body.append(
+    if (k.chapters) body.append(...k.chapters.map((c) => chapter(c, p.title)));
+    else body.append(
       sec('Aplicaciones', k.applications, k.viewer.type === 'paginas' ? pages(k.viewer, p.title) : tabs(k.viewer, p.title)),
       duo,
       sec('Sistema', k.system, ...(k.systemImage ? [image(k.systemImage, `${p.title}: sistema visual`)] : [])),
     );
-    if (k.result) body.append(sec('Resultado', k.result));
+    if (k.result && !k.chapters) body.append(sec('Resultado', k.result));
     const nx = cases[(cases.indexOf(p) + 1) % cases.length];
     if (nx && nx !== p) {
       const b = el('button', 'next-case'); b.type = 'button';
