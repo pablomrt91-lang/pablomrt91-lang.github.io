@@ -105,8 +105,7 @@ Otros campos de cada proyecto:
 
 - Los enlaces reales de **Instagram** y **Behance** del pie. Ahora son genéricos y él puede cambiarlos desde el CMS → Pie.
 - El año del proyecto Yaki.
-- **Portfolio interactivo para empresas (prueba, sin publicar):** web con dos versiones. `pablomartin.work/` sigue siendo la de clientes freelance; `pablomartin.work/portfolio` sería la de empresas (casos interactivos primero y una selección de branding debajo; no se indexa ni se enlaza desde la freelance). La prueba está en un artefacto privado de Claude (22/12/2026) y en un zip que Pablo tiene; usa `portfolio.js`, `portfolio.css`, `versions.portfolio` y el campo `in` de cada proyecto (`["web"]`, `["portfolio"]` o ambos) y `case` para los casos. Parte de la web del 17/12: antes de subirla hay que integrar lo publicado después (Analytics, aviso de cookies, privacidad) y guardar copia. Sus casos (Norte, Rumbo, Suma) son inventados; se sustituirán por reales.
-- **ELOJO** (proyecto propio de producto, UX/UI; artefactos «ELOJO…» de su cuenta de Claude): cuando Pablo lo diga, va como caso en la versión **de empresas** (`/portfolio`), **no** en la freelance ni en la parte de negocio.
+- **ELOJO** (proyecto propio de producto, UX/UI): Pablo está trabajando en él. Se subirá cuando lo diga; dónde va está en sus notas privadas, no aquí (este archivo es público).
 
 ## Forma de trabajar que le ha funcionado
 
