@@ -20,6 +20,11 @@ let EMAIL = '';
 let PREVIEW_MAP = {};
 // Las rutas de content.json parten de la raíz de la web; /portfolio/ está una carpeta más adentro
 const ROOT = document.documentElement.dataset.root || '';
+// La versión de empresas (portfolio.js) solo se carga en su propia página; aquí, sin ella, todo es la web freelance
+const V = typeof Version !== 'undefined' ? Version : {
+  apply: (c) => ({ ...c, extra: {}, projects: c.projects.filter((p) => (p.in || ['web']).includes('web')) }),
+  render() {}, renderCase: () => document.createDocumentFragment(), ready() {},
+};
 const R = (src) => PREVIEW_MAP[src] || (/^(https?:|blob:|data:|\/)/.test(src) ? src : ROOT + src);
 
 const isVideo = (src) => /\.mp4$/i.test(src);
@@ -650,7 +655,7 @@ function loadContent() {
 }
 
 function renderSite(c) {
-  c = Version.apply(c);   // proyectos y textos de esta versión (web o portfolio)
+  c = V.apply(c);   // proyectos y textos de esta versión (web o portfolio)
   const $ = (id) => document.getElementById(id);
   const site = c.site;
   EMAIL = site.email;
@@ -712,8 +717,13 @@ function renderSite(c) {
   const mail = `mailto:${site.email}`;
   $('mailLink').textContent = site.email;
   $('mailLink').href = mail;
-  $('footerCta').href = site.ctaUrl ? R(site.ctaUrl) : mail;
-  $('stickyCta').href = $('footerCta').href;
+  // el botón de contacto abre el formulario si hay enlace; si no, el correo
+  const ctaUrl = (site.ctaUrl || '').trim();
+  ['footerCta', 'stickyCta'].forEach((id) => {
+    const a = $(id);
+    a.href = ctaUrl ? R(ctaUrl) : mail;
+    if (ctaUrl) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); }
+  });
   $('footerCtaText').textContent = site.cta;
   $('stickyCtaText').textContent = site.cta;
   $('footerLinks').replaceChildren(...site.links.map((l) => {
@@ -724,6 +734,9 @@ function renderSite(c) {
     return item;
   }));
   $('footerCopy').textContent = site.copyright;
+
+  // Google Analytics: solo con un ID en el CMS y si el visitante acepta las cookies
+  setupAnalytics((site.gaId || '').trim());
 
   // los proyectos marcados como ocultos en el CMS no salen en la web
   $('projectsGrid').replaceChildren(...c.projects.filter((p) => !p.hidden && !p.case).map((p) => {
@@ -747,7 +760,7 @@ function renderSite(c) {
     a.append(m, h, t);
     return a;
   }));
-  Version.render(c);
+  V.render(c);
 }
 
 // ---------- Foto de la home: cae con gravedad y se puede arrastrar y lanzar ----------
@@ -1001,7 +1014,7 @@ function initSite() {
     stopBuilds();
     // en móvil, un proyecto puede tener otro orden de fotos (mediaMobile en content.json)
     const list = (p.mediaMobile && matchMedia('(max-width: 760px)').matches) ? p.mediaMobile : p.media;
-    media.replaceChildren(...(p.case ? [Version.renderCase(p)] : []), ...list.map((src, i) => {
+    media.replaceChildren(...(p.case ? [V.renderCase(p)] : []), ...list.map((src, i) => {
       const fig = document.createElement('figure');
       if (isFlip(src)) {
         buildFlip(fig, src, p.title);
@@ -1084,7 +1097,7 @@ function initSite() {
     $('pvClose').focus();
   }
 
-  Version.ready(openProject);
+  V.ready(openProject);
 
   function closeProject({ restoreFocus = true } = {}) {
     stopFlips();
@@ -1410,4 +1423,43 @@ function initSite() {
     sel.addRange(range);
     show('Selecciona y copia el email');
   }
+}
+
+
+// ---------- Cookies y Google Analytics ----------
+function setupAnalytics(id) {
+  const bar = document.getElementById('cookieBar');
+  const open = document.getElementById('cookieOpen');
+  if (!bar || !open) return;
+  const valid = /^G-[A-Z0-9]+$/i.test(id);
+  document.getElementById('cookieOpenWrap').hidden = !valid;
+  if (!valid) { bar.hidden = true; return; }
+  const KEY = 'cookies-analytics';
+  const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const set = (v) => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+  let loaded = false;
+  const load = () => {
+    if (loaded) return; loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id, { anonymize_ip: true });
+    const sc = document.createElement('script');
+    sc.async = true;
+    sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(sc);
+  };
+  const choice = get();
+  if (choice === 'si') load();
+  bar.hidden = choice === 'si' || choice === 'no';
+  document.getElementById('cookieYes').onclick = () => { set('si'); bar.hidden = true; load(); };
+  document.getElementById('cookieNo').onclick = () => {
+    set('no'); bar.hidden = true;
+    // si ya estaban activas, se borran y se deja de medir al recargar
+    if (loaded) {
+      document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga/.test(n))
+        .forEach((n) => { document.cookie = `${n}=; Max-Age=0; path=/; domain=.${location.hostname}`; document.cookie = `${n}=; Max-Age=0; path=/`; });
+    }
+  };
+  open.onclick = () => { bar.hidden = false; };
 }

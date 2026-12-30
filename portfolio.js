@@ -10,7 +10,7 @@
  */
 const Version = (() => {
   const html = document.documentElement;
-  if (!html.dataset.version) html.dataset.version = location.hash === '#portfolio' ? 'portfolio' : 'web';
+  if (!html.dataset.version) html.dataset.version = 'portfolio';
   const name = html.dataset.version;
   const isPortfolio = name === 'portfolio';
   const $ = (id) => document.getElementById(id);

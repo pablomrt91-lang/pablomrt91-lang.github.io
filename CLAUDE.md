@@ -10,13 +10,15 @@ No es programador: explícale los pasos técnicos con calma y en orden, y pídel
 - **Repositorio:** `pablomrt91-lang/pablomrt91-lang.github.io`, rama `main`.
   Se publica con GitHub Pages ("Deploy from a branch", `main` / root) y lleva `.nojekyll`.
 - **Tecnología:** web estática en HTML, CSS y JS sin frameworks, sin proceso de compilación.
-  - `index.html`: estructura. Los recursos llevan `?v=N` para saltarse la caché (ahora `?v=92`). Hay que subir el número cada vez que cambien `styles.css` o `script.js`.
+  - `index.html`: estructura. Los recursos llevan `?v=N` para saltarse la caché (ahora `?v=93`). Hay que subir el número cada vez que cambien `styles.css` o `script.js`.
   - `styles.css`: estilos.
   - `script.js`: pinta todo a partir de `content.json`. Incluye las animaciones, el visor con zoom y la foto de la intro que cae.
   - `content.json`: todo el contenido, con `site` (cabecera, about, pie…) y `projects`.
   - `images/`: fotos y vídeos.
   - `admin/`: el CMS.
   - `presupuesto/` y `factura/`: plantillas de presupuestos y facturas.
+  - `privacidad/`: página de privacidad y cookies (enlazada en el pie).
+  - `robots.txt` y `sitemap.xml`: para Google. Si se añade una página pública, va al sitemap.
 - **Alojamiento:** gratis en GitHub Pages; solo se paga el dominio.
 - **Correo:** `hola@pablomartin.work` se reenvía a su Gmail mediante el reenvío gratuito de Porkbun. Solo sirve para recibir.
 - **DNS en Porkbun:**
@@ -71,6 +73,12 @@ Otros campos de cada proyecto:
   - Los mockups están en alta resolución.
   - El año está vacío: Pablo aún no lo ha dicho.
 
+## Google
+
+- **Analytics:** el ID de medición (G-…) va en content.json `site.gaId` (CMS → Pie → Google Analytics). Si está vacío, no se carga nada ni sale el aviso.
+  Con ID, sale un aviso de cookies y Analytics solo se carga si el visitante acepta (obligatorio en España). La elección se guarda en el navegador; «Cookies» en el pie la vuelve a abrir.
+- **Search Console:** propiedad de dominio verificada con un registro TXT en Porkbun; hay que enviar `sitemap.xml`.
+
 ## Home
 
 - La tarjeta de cada proyecto cambia de foto al pasar el ratón (solo en ordenador).
@@ -86,7 +94,7 @@ Otros campos de cada proyecto:
   - Presupuestos, con una plantilla de ficha (briefing y lista de pasos);
   - Facturas (Borrador/Enviada/Vencida/Cobrada), también con plantilla de ficha;
   - Tareas.
-  En el inicio, bajo «Documentos», están las páginas «Plantillas y condiciones» (enlaces, pasos y condiciones del estudio), «Cuestionario de marca para clientes» (se envía al aceptar el presupuesto) y «Recursos & Inspiración». Debajo, las vistas de proyectos en curso, tareas pendientes, posibles clientes, presupuestos enviados y facturas por cobrar.
+  En el inicio, bajo «Documentos», están las páginas «Plantillas y condiciones» (enlaces, pasos y condiciones del estudio), «Cuestionario de marca para clientes» (se envía al aceptar el presupuesto), «Recursos & Inspiración» y «Guía del estudio» (cómo llevar el negocio en España: alta, impuestos, precios, clientes; con el PDF adjunto). Debajo, las vistas de proyectos en curso, tareas pendientes, posibles clientes, presupuestos enviados y facturas por cobrar.
 - **Botón de contacto:** en content.json, `site.ctaUrl` (CMS → «Enlace del botón de contacto») hace que «Háblame de tu proyecto» abra el formulario de Notion en otra pestaña. Si está vacío, abre el correo. El email del pie sigue siendo un enlace al correo.
 - **Formulario de contacto:** formulario de Notion «Cuéntame tu proyecto» (vista de formulario de Clientes). Cada respuesta crea un posible cliente. Su enlace público está en `site.ctaUrl`.
 - **Presupuestos:** plantilla en pablomartin.work/presupuesto (`presupuesto/index.html`, no se indexa), con la estética de su CV. Se edita en el navegador (guarda en localStorage), suma IVA 21 % y IRPF opcional (0/7/15 %) y se exporta a PDF con «Guardar PDF». Caben unas 5 partidas en la hoja 2. Los precios del menú de servicios son de ejemplo.
@@ -97,6 +105,7 @@ Otros campos de cada proyecto:
 
 - Los enlaces reales de **Instagram** y **Behance** del pie. Ahora son genéricos y él puede cambiarlos desde el CMS → Pie.
 - El año del proyecto Yaki.
+- **ELOJO** (proyecto propio de producto, UX/UI): Pablo está trabajando en él. Se subirá cuando lo diga; dónde va está en sus notas privadas, no aquí (este archivo es público).
 
 ## Forma de trabajar que le ha funcionado
 

@@ -660,3 +660,42 @@ html.anim .project.in .project-tags { opacity: 1; }
 /* Bloques extra (CMS) */
 .extra-block { padding-top: 0; }
 .extra-text { color: var(--muted); max-width: 60ch; margin-top: -12px; margin-bottom: 16px; white-space: pre-line; }
+
+/* ---------- Aviso de cookies ---------- */
+.footer-copy a, .cookie-open { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.cookie-open { background: none; border: 0; padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.footer-copy a:hover, .cookie-open:hover { color: var(--ink); }
+.cookie-bar {
+  position: fixed;
+  left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 300;
+  max-width: 560px;
+  margin-inline: auto;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .08);
+  padding: 16px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.cookie-bar p { flex: 1 1 260px; margin: 0; }
+.cookie-bar a { text-decoration: underline; text-underline-offset: 2px; }
+.cookie-actions { display: flex; gap: 8px; }
+.cookie-actions button {
+  font: 600 0.8rem var(--sans);
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.cookie-actions .is-main { background: var(--ink); color: var(--bg); }
