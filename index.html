@@ -1,9 +1,11 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Pablo Martín — Visual & Brand Designer</title>
+  <title>Web de Pablo Martín: prueba con dos versiones</title>
+  <meta name="claude:search" content="Versión de prueba del portfolio de diseño de Pablo Martín, con dos versiones: freelance y empresas. Un selector cambia entre ellas. La de empresas tiene casos interactivos de ejemplo, un resumen en un minuto y trabajos de marca y packaging.">
   <meta name="description" content="Portfolio de Pablo Martín, Visual & Brand Designer. Identidad de marca, cartelería, packaging y merchandising.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css?v=92">
+  <link rel="stylesheet" href="portfolio.css?v=1">
   <script>
     // Animación de entrada (no se activa si el sistema pide reducir movimiento)
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
@@ -39,13 +42,30 @@
     <section class="intro">
       <img class="intro-photo" id="introPhoto" src="images/pablo.jpg" alt="Pablo Martín" width="704" height="704" draggable="false">
       <h1 class="intro-text" id="introText"></h1>
+      <button type="button" class="quick-btn solo-portfolio" id="quickBtn">Verlo en un minuto</button>
+    </section>
+
+    <!-- CASOS (solo en /portfolio) -->
+    <section class="cases solo-portfolio" id="cases" aria-labelledby="casesTitle">
+      <div class="block-head"><h2 class="section-label" id="casesTitle">Casos</h2><span class="sample-note" id="casesNote" hidden>Contenido de ejemplo</span></div>
+      <div class="cases-grid">
+        <div class="cases-list" id="casesList"></div>
+        <div class="cases-stage" id="casesStage" aria-hidden="true"></div>
+      </div>
     </section>
 
     <!-- TRABAJOS -->
     <section class="work" aria-label="Trabajos">
+      <div class="block-head solo-portfolio"><h2 class="section-label">Marca y packaging</h2></div>
       <div class="work-grid" id="projectsGrid">
         <!-- Las cards se crean desde content.json (se editan en /admin) -->
       </div>
+    </section>
+
+    <!-- CÓMO TRABAJO (solo en /portfolio) -->
+    <section class="process solo-portfolio" id="process" aria-labelledby="processTitle">
+      <div class="block-head"><h2 class="section-label" id="processTitle">Cómo trabajo</h2></div>
+      <ul class="process-list" id="processList"></ul>
     </section>
 
     <!-- ABOUT -->
@@ -72,6 +92,14 @@
     <ul class="footer-links" id="footerLinks"></ul>
     <p class="footer-copy" id="footerCopy"></p>
   </footer>
+
+  <!-- EN UN MINUTO (solo en /portfolio) -->
+  <dialog class="quick" id="quick" aria-label="Resumen en un minuto">
+    <div class="quick-bar"><span>En un minuto</span><button type="button" id="quickClose">Cerrar ✕</button></div>
+    <p class="quick-lead" id="quickLead"></p>
+    <div class="quick-cases" id="quickCases"></div>
+    <dl class="quick-facts" id="quickFacts"></dl>
+  </dialog>
 
   <!-- VISTA DE PROYECTO -->
   <div class="project-view" id="projectView" aria-hidden="true" role="dialog" aria-labelledby="pvTitle">
@@ -114,6 +142,10 @@
 
   <div class="toast" id="toast" role="status">Email copiado</div>
 
+  <script src="prueba.js"></script>
+  <script src="portfolio.js?v=1"></script>
   <script src="script.js?v=92"></script>
 </body>
 </html>
+
+</body></html>

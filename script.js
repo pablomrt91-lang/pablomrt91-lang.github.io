@@ -18,7 +18,9 @@ let PROJECTS = {};
 let EMAIL = '';
 // En la vista previa del admin, las fotos aún sin publicar llegan como blob: (ruta → url temporal)
 let PREVIEW_MAP = {};
-const R = (src) => PREVIEW_MAP[src] || src;
+// Las rutas de content.json parten de la raíz de la web; /portfolio/ está una carpeta más adentro
+const ROOT = document.documentElement.dataset.root || '';
+const R = (src) => PREVIEW_MAP[src] || (/^(https?:|blob:|data:|\/)/.test(src) ? src : ROOT + src);
 
 const isVideo = (src) => /\.mp4$/i.test(src);
 const isFlip = (src) => src.startsWith('flip:');
@@ -342,14 +344,14 @@ function buildDrawn(fig, img, cfg) {
   const id = `ink${Math.random().toString(36).slice(2, 8)}`;
   const wrap = document.createElement('span');
   wrap.className = 'drawn';
-  img.src = cfg.base;
+  img.src = R(cfg.base);
   wrap.appendChild(img);
   wrap.insertAdjacentHTML('beforeend',
     `<svg class="drawn-ink" viewBox="0 0 ${w} ${h}" aria-hidden="true">` +
     `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}">` +
     `<path d="${cfg.d}" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>` +
     `</mask></defs>` +
-    `<image href="${cfg.ink}" x="${cfg.box[0]}" y="${cfg.box[1]}" width="${cfg.box[2]}" height="${cfg.box[3]}" mask="url(#${id})"/></svg>`);
+    `<image href="${R(cfg.ink)}" x="${cfg.box[0]}" y="${cfg.box[1]}" width="${cfg.box[2]}" height="${cfg.box[3]}" mask="url(#${id})"/></svg>`);
   fig.appendChild(wrap);
 
   const svg = wrap.querySelector('svg');
@@ -429,7 +431,7 @@ const ANIMS = {
         <line class="c-jl" x1="${J_NODE[0]}" y1="${J_NODE[1]}" y2="${J_NODE[1]}"/><circle class="c-jd" cy="${J_NODE[1]}"/>
       </g>
       <g class="c-nodes" fill="#fff" stroke="${BLUE}">${NODES.map(() => '<rect/>').join('')}</g>
-      <image class="c-cursor" href="images/cursor-pluma@2x.png"/>`;
+      <image class="c-cursor" href="${ROOT}images/cursor-pluma@2x.png"/>`;
     fig.appendChild(svg);
     const q = (c) => svg.querySelector(c);
     const pj = q('.c-j'), pt = q('.c-t'), ink = q('.c-ink'), hand = q('.c-hand');
@@ -644,10 +646,11 @@ function loadContent() {
       window.parent.postMessage({ type: 'cms-ready' }, location.origin);
     });
   }
-  return fetch('content.json', { cache: 'no-cache' }).then((r) => r.json());
+  return fetch(`${ROOT}content.json`, { cache: 'no-cache' }).then((r) => r.json());
 }
 
 function renderSite(c) {
+  c = Version.apply(c);   // proyectos y textos de esta versión (web o portfolio)
   const $ = (id) => document.getElementById(id);
   const site = c.site;
   EMAIL = site.email;
@@ -709,13 +712,8 @@ function renderSite(c) {
   const mail = `mailto:${site.email}`;
   $('mailLink').textContent = site.email;
   $('mailLink').href = mail;
-  // el botón de contacto abre el formulario si hay enlace; si no, el correo
-  const ctaUrl = (site.ctaUrl || '').trim();
-  ['footerCta', 'stickyCta'].forEach((id) => {
-    const a = $(id);
-    a.href = ctaUrl || mail;
-    if (ctaUrl) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); }
-  });
+  $('footerCta').href = site.ctaUrl ? R(site.ctaUrl) : mail;
+  $('stickyCta').href = $('footerCta').href;
   $('footerCtaText').textContent = site.cta;
   $('stickyCtaText').textContent = site.cta;
   $('footerLinks').replaceChildren(...site.links.map((l) => {
@@ -728,7 +726,7 @@ function renderSite(c) {
   $('footerCopy').textContent = site.copyright;
 
   // los proyectos marcados como ocultos en el CMS no salen en la web
-  $('projectsGrid').replaceChildren(...c.projects.filter((p) => !p.hidden).map((p) => {
+  $('projectsGrid').replaceChildren(...c.projects.filter((p) => !p.hidden && !p.case).map((p) => {
     const a = document.createElement('a');
     a.href = '#';
     a.className = 'project';
@@ -749,6 +747,7 @@ function renderSite(c) {
     a.append(m, h, t);
     return a;
   }));
+  Version.render(c);
 }
 
 // ---------- Foto de la home: cae con gravedad y se puede arrastrar y lanzar ----------
@@ -1002,7 +1001,7 @@ function initSite() {
     stopBuilds();
     // en móvil, un proyecto puede tener otro orden de fotos (mediaMobile en content.json)
     const list = (p.mediaMobile && matchMedia('(max-width: 760px)').matches) ? p.mediaMobile : p.media;
-    media.replaceChildren(...list.map((src, i) => {
+    media.replaceChildren(...(p.case ? [Version.renderCase(p)] : []), ...list.map((src, i) => {
       const fig = document.createElement('figure');
       if (isFlip(src)) {
         buildFlip(fig, src, p.title);
@@ -1034,7 +1033,7 @@ function initSite() {
         fig.classList.add('is-video');
         const video = document.createElement('video');
         video.src = R(src);
-        if (!PREVIEW_MAP[src]) video.poster = src.replace(/\.mp4$/, '-poster.jpg');
+        if (!PREVIEW_MAP[src]) video.poster = R(src.replace(/\.mp4$/, '-poster.jpg'));
         video.muted = true;
         video.loop = true;
         video.autoplay = true;
@@ -1078,12 +1077,14 @@ function initSite() {
     view.scrollTop = 0;
     if (pageReady) media.querySelectorAll(':scope > figure').forEach((fig) => reveal(fig));
 
-    lastTrigger = trigger;
+    if (trigger) lastTrigger = trigger;
     view.classList.add('active');
     view.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     $('pvClose').focus();
   }
+
+  Version.ready(openProject);
 
   function closeProject({ restoreFocus = true } = {}) {
     stopFlips();
@@ -1127,7 +1128,7 @@ function initSite() {
     const frames = [cover, ...p.media.flatMap((src) => (isRow(src) ? src.slice(4).split('|') : [src]))
       .map((src) => src.replace(/^full:/, ''))
       .filter((src) => src !== p.cover && !isVideo(src) && !isFlip(src) && !isBuild(src) && !isAnim(src) && !skip.includes(src))
-      .map((src) => R(CARD_ALT[src] || src)), ...(CARD_EXTRA[el.dataset.id] || [])];
+      .map((src) => R(CARD_ALT[src] || src)), ...(CARD_EXTRA[el.dataset.id] || []).map(R)];
     if (frames.length < 2) return;
 
     let timer = null;

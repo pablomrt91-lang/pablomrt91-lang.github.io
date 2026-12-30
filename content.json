@@ -48,8 +48,7 @@
         "url": "https://behance.net"
       }
     ],
-    "copyright": "©2026",
-    "ctaUrl": "https://lilac-fluorine-57d.notion.site/43937a3cda8f81958aa6fc11ba954dc5?pvs=105"
+    "copyright": "©2026"
   },
   "projects": [
     {
@@ -87,6 +86,10 @@
       ],
       "cardSkip": [
         "images/lavara-etiqueta.webp"
+      ],
+      "in": [
+        "web",
+        "portfolio"
       ]
     },
     {
@@ -102,10 +105,13 @@
       "desc": "Identidad de marca para un colmado pensado para disfrutar del producto local y el tardeo en pleno centro de Málaga. Un concepto visual cálido y auténtico.",
       "media": [
         "images/la-despensa-video.mp4",
-        "row:images/la-despensa-carta-sandwiches.webp|images/la-despensa-cafe.jpg",
+        "images/la-despensa.jpg",
+        "images/la-despensa-fachada.jpg",
         "row:images/la-despensa-cartel.jpg|images/la-despensa-entrada.jpg",
-        "row:images/la-despensa.jpg|images/la-despensa-carta-cafes.webp",
-        "row:images/la-despensa-fachada.jpg|images/la-despensa-packaging.jpg"
+        "images/la-despensa-carta-sandwiches.webp",
+        "images/la-despensa-carta-cafes.webp",
+        "images/la-despensa-cafe.jpg",
+        "images/la-despensa-packaging.jpg"
       ],
       "mediaMobile": [
         "images/la-despensa-video.mp4",
@@ -117,7 +123,11 @@
         "images/la-despensa-carta-cafes.webp",
         "images/la-despensa-packaging.jpg"
       ],
-      "cardSkip": []
+      "cardSkip": [],
+      "in": [
+        "web",
+        "portfolio"
+      ]
     },
     {
       "id": "p4",
@@ -136,7 +146,11 @@
         "row:anim:jt-curva|images/jt-tarjetas.jpg",
         "images/jt-delantal.jpg"
       ],
-      "cardSkip": []
+      "cardSkip": [],
+      "in": [
+        "web",
+        "portfolio"
+      ]
     },
     {
       "id": "p2",
@@ -154,7 +168,10 @@
         "images/boton-rojo-cine-2.webp",
         "row:images/boton-rojo.png|images/boton-rojo-esquina.webp"
       ],
-      "cardSkip": []
+      "cardSkip": [],
+      "in": [
+        "web"
+      ]
     },
     {
       "id": "p5",
@@ -187,7 +204,205 @@
         "images/yaki-redes.webp",
         "images/yaki-rotulo.webp"
       ],
-      "cardSkip": []
+      "cardSkip": [],
+      "in": [
+        "web",
+        "portfolio"
+      ]
+    },
+    {
+      "id": "c1",
+      "title": "Norte",
+      "tags": "Marca en todos los canales",
+      "cover": "images/ejemplo/norte-web.webp",
+      "coverAlt": "",
+      "subtitle": "Escuela de negocios en remoto",
+      "category": "Marca en todos los canales",
+      "client": "Norte (ejemplo)",
+      "year": "2026",
+      "desc": "Una identidad que se reconoce igual en la web, en redes y en una feria.",
+      "media": [],
+      "cardSkip": [],
+      "in": [
+        "portfolio"
+      ],
+      "case": {
+        "sample": true,
+        "short": "Una sola flecha une la web, las redes y los eventos de una escuela.",
+        "context": "Norte es una escuela de negocios que crece rápido. Cada equipo hacía sus propias piezas y la marca cambiaba de un canal a otro.",
+        "challenge": "Crear un sistema que cualquier persona del equipo pueda usar, sin que cada pieza empiece de cero.",
+        "system": "La N es una flecha. Se amplía, se recorta y cambia de color, y con eso se construye todo lo demás.",
+        "systemImage": "images/ejemplo/norte-sistema.webp",
+        "applications": "La misma marca, vista en cada canal.",
+        "viewer": {
+          "type": "canales",
+          "items": [
+            {
+              "label": "Web",
+              "image": "images/ejemplo/norte-web.webp",
+              "text": "La portada deja claro qué se estudia y lleva directamente a solicitar plaza."
+            },
+            {
+              "label": "Redes",
+              "image": "images/ejemplo/norte-redes.webp",
+              "text": "Seis plantillas que se combinan sin que el perfil se vea repetido."
+            },
+            {
+              "label": "Stand",
+              "image": "images/ejemplo/norte-stand.webp",
+              "text": "La flecha gana escala y se reconoce desde lejos."
+            }
+          ]
+        },
+        "result": "Espacio para un dato real: solicitudes, alcance o tiempo ahorrado al equipo."
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Rumbo",
+      "tags": "Diseño editorial",
+      "cover": "images/ejemplo/rumbo-sistema.webp",
+      "coverAlt": "",
+      "subtitle": "Guía de un programa de empleo",
+      "category": "Diseño editorial",
+      "client": "Rumbo (ejemplo)",
+      "year": "2026",
+      "desc": "Un documento largo convertido en una guía fácil de seguir.",
+      "media": [],
+      "cardSkip": [],
+      "in": [
+        "portfolio"
+      ],
+      "case": {
+        "sample": true,
+        "short": "Un programa complejo explicado paso a paso en una guía clara.",
+        "context": "Rumbo acompaña a personas que buscan trabajo. La información estaba repartida en documentos largos y difíciles de consultar.",
+        "challenge": "Reunirlo todo en una guía que se entienda a la primera, también impresa en blanco y negro.",
+        "system": "Un camino de escalones ordena el contenido y marca en qué etapa está cada persona.",
+        "systemImage": "images/ejemplo/rumbo-sistema.webp",
+        "applications": "Pasa las páginas o pulsa en una para ampliarla.",
+        "viewer": {
+          "type": "paginas",
+          "text": "Portada, índice, etapas y calendario.",
+          "items": [
+            {
+              "label": "Portada",
+              "image": "images/ejemplo/rumbo-1.webp"
+            },
+            {
+              "label": "Índice",
+              "image": "images/ejemplo/rumbo-2.webp"
+            },
+            {
+              "label": "Etapas",
+              "image": "images/ejemplo/rumbo-3.webp"
+            },
+            {
+              "label": "Calendario",
+              "image": "images/ejemplo/rumbo-4.webp"
+            }
+          ]
+        },
+        "result": "Espacio para un dato real: ejemplares, descargas o consultas resueltas."
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Suma",
+      "tags": "Producto digital",
+      "cover": "images/ejemplo/suma-1.webp",
+      "coverAlt": "",
+      "subtitle": "Programa de puntos para equipos",
+      "category": "Producto digital",
+      "client": "Suma (ejemplo)",
+      "year": "2026",
+      "desc": "Un sistema de recompensas que se entiende sin leer las instrucciones.",
+      "media": [],
+      "cardSkip": [],
+      "in": [
+        "portfolio"
+      ],
+      "case": {
+        "sample": true,
+        "short": "Puntos, niveles y premios contados en cuatro pantallas.",
+        "context": "Suma premia lo que las personas aportan a su equipo. Las reglas eran buenas, pero nadie las recordaba.",
+        "challenge": "Explicar puntos, niveles y premios en el momento en que hacen falta, no en un manual.",
+        "system": "El signo más y cuatro colores planos. Cada parte del recorrido tiene el suyo.",
+        "systemImage": "images/ejemplo/suma-sistema.webp",
+        "applications": "El recorrido completo, de ganar puntos a canjearlos.",
+        "viewer": {
+          "type": "pasos",
+          "items": [
+            {
+              "label": "Ganar",
+              "image": "images/ejemplo/suma-1.webp",
+              "text": "Cada acción muestra cuántos puntos vale."
+            },
+            {
+              "label": "Sumar",
+              "image": "images/ejemplo/suma-2.webp",
+              "text": "El saldo y la evolución semanal, en una sola pantalla."
+            },
+            {
+              "label": "Subir",
+              "image": "images/ejemplo/suma-3.webp",
+              "text": "El nivel siguiente siempre está a la vista."
+            },
+            {
+              "label": "Canjear",
+              "image": "images/ejemplo/suma-4.webp",
+              "text": "Los premios se eligen viendo su precio en puntos."
+            }
+          ]
+        },
+        "result": "Espacio para un dato real: personas activas, premios canjeados o participación."
+      }
     }
-  ]
+  ],
+  "versions": {
+    "portfolio": {
+      "site": {
+        "role": "Diseñador visual",
+        "intro": "Diseño marcas que funcionan en una pantalla y en un stand.",
+        "aboutLead": "Soy Pablo, diseñador visual de Málaga. Llevo 4 años diseñando marcas, campañas y páginas web. Busco un equipo en el que cuidar una marca a largo plazo.",
+        "cta": "Escríbeme",
+        "ctaUrl": "",
+        "links": [
+          {
+            "label": "LinkedIn",
+            "url": "https://www.linkedin.com/in/pablo-m-715541212"
+          }
+        ]
+      },
+      "quickLead": "Diseñador visual con 4 años de experiencia en marca, campañas y web.",
+      "facts": [
+        {
+          "label": "Dónde",
+          "value": "Málaga"
+        },
+        {
+          "label": "Herramientas",
+          "value": "Figma, Illustrator, Photoshop, InDesign, After Effects y CSS"
+        }
+      ],
+      "process": [
+        {
+          "title": "Entender",
+          "text": "Quién lo va a usar, dónde se verá y qué tiene que conseguir."
+        },
+        {
+          "title": "Ordenar",
+          "text": "Decido las reglas antes de diseñar la primera pieza."
+        },
+        {
+          "title": "Diseñar",
+          "text": "Pruebo el sistema en los casos difíciles, no solo en el bonito."
+        },
+        {
+          "title": "Entregar",
+          "text": "Plantillas y archivos ordenados para que el equipo siga sin mí."
+        }
+      ]
+    }
+  }
 }
