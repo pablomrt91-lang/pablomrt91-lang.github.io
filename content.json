@@ -213,6 +213,62 @@
       ]
     },
     {
+      "id": "elojo",
+      "title": "ELOJO",
+      "tags": "Producto digital · UX/UI",
+      "cover": "images/elojo/elojo-portada.webp",
+      "coverAlt": "Tres pantallas móviles de ELOJO: la sugerencia del día, las tres películas de Afinidad y una ficha",
+      "subtitle": "Una película al día, o tres según lo que necesitas",
+      "category": "Producto digital · UX/UI",
+      "client": "Proyecto propio",
+      "year": "2026",
+      "desc": "Concepto de producto que recomienda pocas películas de cine independiente y explica por qué.",
+      "media": [],
+      "cardSkip": [],
+      "in": [
+        "portfolio"
+      ],
+      "case": {
+        "short": "Menos opciones para decidir mejor: una película al día, o tres que explican por qué están.",
+        "context": "Elegir qué ver lleva tiempo, y el cine independiente compite con el que se promociona solo. ELOJO es un concepto propio: propone una película al día, o tres según lo que necesitas, añade el contexto para apreciarla y te lleva a la plataforma donde verla.",
+        "challenge": "Con tan pocas sugerencias, cada una tiene que ganarse la confianza. Por eso cada película enseña por qué está, su duración y su edad recomendada, y dice antes de salir si la tienes en tus plataformas.",
+        "system": "Fondo negro, como una sala a oscuras, y un color para cada mundo: amarillo para películas, azul para artículos y verde para eventos. El rojo se reserva para avisar. Lo que se puede elegir tiene esquinas rectas; al elegirlo se redondea y toma color.",
+        "systemImage": "images/elojo/elojo-sistema.webp",
+        "applications": "El recorrido, de la portada a la película.",
+        "viewer": {
+          "type": "pasos",
+          "items": [
+            {
+              "label": "Hoy",
+              "image": "images/elojo/elojo-hoy.webp",
+              "text": "Nada más entrar, la película del día con su duración y su edad. Sin nada que configurar."
+            },
+            {
+              "label": "Afinidad",
+              "image": "images/elojo/elojo-afinidad.webp",
+              "text": "Eliges tres emociones y, solo la primera vez, qué plataformas tienes."
+            },
+            {
+              "label": "Las tres",
+              "image": "images/elojo/elojo-resultados.webp",
+              "text": "Las tres juntas, cada una con las emociones con las que coincide. «Ya la he visto» la cambia por otra."
+            },
+            {
+              "label": "Ficha",
+              "image": "images/elojo/elojo-ficha.webp",
+              "text": "Arriba, lo necesario para decidir; debajo, crítica y contexto para quien quiera más."
+            },
+            {
+              "label": "Web",
+              "image": "images/elojo/elojo-escritorio.webp",
+              "text": "En pantalla grande, las tres en columnas: comparar es mirar en horizontal."
+            }
+          ]
+        },
+        "result": "Concepto, marca, investigación documental, wireframes, prototipo navegable en móvil, tableta y escritorio, y sistema de diseño en Figma. El siguiente paso es probarlo con cinco personas."
+      }
+    },
+    {
       "id": "c1",
       "title": "Norte",
       "tags": "Marca en todos los canales",
