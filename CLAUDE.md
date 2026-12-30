@@ -10,7 +10,7 @@ No es programador: explícale los pasos técnicos con calma y en orden, y pídel
 - **Repositorio:** `pablomrt91-lang/pablomrt91-lang.github.io`, rama `main`.
   Se publica con GitHub Pages ("Deploy from a branch", `main` / root) y lleva `.nojekyll`.
 - **Tecnología:** web estática en HTML, CSS y JS sin frameworks, sin proceso de compilación.
-  - `index.html`: estructura. Los recursos llevan `?v=N` para saltarse la caché (ahora `?v=93`). Hay que subir el número cada vez que cambien `styles.css` o `script.js`.
+  - `index.html`: estructura. Los recursos llevan `?v=N` para saltarse la caché (ahora `?v=94`). Hay que subir el número cada vez que cambien `styles.css` o `script.js`.
   - `styles.css`: estilos.
   - `script.js`: pinta todo a partir de `content.json`. Incluye las animaciones, el visor con zoom y la foto de la intro que cae.
   - `content.json`: todo el contenido, con `site` (cabecera, about, pie…) y `projects`.
@@ -64,7 +64,7 @@ Otros campos de cada proyecto:
 
 ## Proyectos actuales
 
-- **Lavara (p1):** aceite. Logos que giran con boceto a lápiz, vídeo de la botella girando a 60 fps, y una imagen «lujo» con trazo a mano que se dibuja en bucle.
+- **Lavara (p1):** aceite. Logos que giran con boceto a lápiz, vídeo de la botella girando a 60 fps, y la imagen «lujo» (foto en blanco y negro con la frase, sin animación).
 - **La Despensa de Victoria (p3):** colmado. Vídeo horizontal del logo; la portada es la carta de sandwiches.
 - **Josema Trujillo (p4):** peluquería. Animación de los nodos vectoriales (`jt-curva`) y construcción del logo.
 - **Botón Rojo (p2).**
