@@ -157,7 +157,8 @@ const Version = (() => {
       c.items.forEach((it) => { const d = el('div'); d.append(el('dt', '', it.t), el('dd', '', it.d)); l.append(d); });
       s.append(l);
     }
-    if (c.image) { const f = el('figure', 'ch-fig'); f.append(image(c.image, c.alt || `${title}: ${c.label || ''}`)); if (c.caption) f.append(el('figcaption', '', c.caption)); s.append(f); }
+    if (c.image) { const f = el('figure', 'ch-fig'); const im = image(c.image, c.alt || `${title}: ${c.label || ''}`);
+      if (c.imageMobile) { const pic = el('picture'), so = el('source'); so.media = '(max-width: 700px)'; so.srcset = R(c.imageMobile); pic.append(so, im); f.append(pic); } else f.append(im); if (c.caption) f.append(el('figcaption', '', c.caption)); s.append(f); }
     if (c.viewer) s.append(c.viewer.type === 'paginas' ? pages(c.viewer, title) : tabs(c.viewer, title));
     return s;
   }
