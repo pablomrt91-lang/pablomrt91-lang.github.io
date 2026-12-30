@@ -105,6 +105,7 @@ Otros campos de cada proyecto:
 
 - Los enlaces reales de **Instagram** y **Behance** del pie. Ahora son genéricos y él puede cambiarlos desde el CMS → Pie.
 - El año del proyecto Yaki.
+- **ELOJO** (proyecto propio de producto, UX/UI): Pablo está trabajando en él (los artefactos «ELOJO…» de su cuenta de Claude). Cuando lo diga, se sube al portfolio web como proyecto propio, **no** como trabajo freelance para cliente ni en la parte de negocio.
 
 ## Forma de trabajar que le ha funcionado
 
