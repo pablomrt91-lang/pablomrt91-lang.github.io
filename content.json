@@ -271,57 +271,58 @@
             "label": "El punto de partida",
             "title": "Elegir película también es parte de verla",
             "text": [
-              "ELOJO es un concepto propio: una película al día, o tres según lo que necesitas, con el contexto para apreciarla y el enlace a donde verla."
-            ],
-            "image": "images/elojo/elojo-objetivos.webp",
-            "alt": "Tres objetivos y cómo medirlos",
-            "imageMobile": "images/elojo/elojo-objetivos-movil.webp"
+              "Concepto propio: una película al día, o tres según lo que necesitas, con contexto y enlace a donde verla."
+            ]
           },
           {
             "label": "Investigación",
-            "title": "Seis datos, seis decisiones",
-            "text": [
-              "Estudios, datos de consumo y otros servicios. Unos apoyan la idea; otros obligan a matizarla."
-            ],
-            "image": "images/elojo/elojo-investigacion.webp",
-            "alt": "Seis hallazgos de la investigación y la decisión de diseño que sale de cada uno",
-            "imageMobile": "images/elojo/elojo-investigacion-movil.webp"
-          },
-          {
-            "label": "Referentes",
-            "title": "Ninguno reúne selección corta, emociones y salida a la plataforma",
-            "image": "images/elojo/elojo-referentes.webp",
-            "alt": "MUBI, JustWatch, Letterboxd y StayIn, y qué se llevó ELOJO de cada uno",
-            "imageMobile": "images/elojo/elojo-referentes-movil.webp"
+            "title": "Lo que dicen los datos",
+            "items": [
+              {
+                "t": "5 ≈ 20",
+                "d": "Cinco películas variadas satisfacen casi igual que veinte → pocas, pero distintas."
+              },
+              {
+                "t": "14 min",
+                "d": "Tiempo medio buscando qué ver → una sugerencia lista al entrar."
+              },
+              {
+                "t": "34 %",
+                "d": "Hogares con una sola plataforma de pago → decir antes si puedes verla."
+              },
+              {
+                "t": "≈ 0",
+                "d": "Efecto medio del exceso de opciones → cada película justifica su sitio."
+              },
+              {
+                "t": "Cine triste",
+                "d": "También atrae → Tristeza y Miedo se pueden elegir."
+              },
+              {
+                "t": "Motivo breve",
+                "d": "Se valora mejor → cada resultado dice con qué coincide."
+              }
+            ]
           },
           {
             "label": "Público",
             "title": "Uno quiere profundizar; otra, decidir rápido",
-            "text": [
-              "Protopersonas para ordenar supuestos, no salidas de entrevistas."
-            ],
-            "image": "images/elojo/elojo-publico.webp",
-            "alt": "Protopersonas Jorge y Silvia",
-            "imageMobile": "images/elojo/elojo-publico-movil.webp"
-          },
-          {
-            "label": "Supuestos",
-            "title": "Lo que se sabe, lo que se supone y lo que falta",
-            "image": "images/elojo/elojo-supuestos.webp",
-            "alt": "Tres columnas: con respaldo, supuesto razonado y sin respuesta"
-          },
-          {
-            "label": "Problema",
-            "title": "No faltan títulos. Falta un motivo para confiar en uno que no conoces."
+            "items": [
+              {
+                "t": "Jorge, 46",
+                "d": "Pide contexto de verdad → la parte baja de la ficha."
+              },
+              {
+                "t": "Silvia, 24",
+                "d": "Pide pocas opciones y la duración a la vista → la parte alta."
+              }
+            ]
           },
           {
             "label": "Estrategia",
-            "title": "La propuesta cabe en tres números",
-            "text": [
-              "ELOJO recomienda y abre fuera: se centra en elegir y dar contexto."
-            ],
+            "title": "No faltan títulos: falta un motivo para confiar",
             "image": "images/elojo/elojo-estrategia.webp",
-            "alt": "1 sugerencia, 3 por Afinidad, 0 catálogos"
+            "alt": "1 sugerencia al día, 3 por Afinidad, 0 catálogos"
           },
           {
             "label": "Arquitectura",
@@ -331,25 +332,18 @@
           },
           {
             "label": "Flujos principales",
-            "title": "Dos caminos, el mismo destino: la película",
+            "title": "Dos caminos, el mismo destino",
             "image": "images/elojo/elojo-flujos.webp",
             "alt": "Flujos de Sugerencia del día y Afinidad"
           },
           {
             "label": "Wireframes",
-            "title": "Primero en gris, para discutir la estructura",
+            "title": "Primero en gris",
             "text": [
-              "29 pantallas móviles navegables."
+              "29 pantallas navegables."
             ],
             "image": "images/elojo/elojo-wireframes.webp",
             "alt": "Seis wireframes en gris"
-          },
-          {
-            "label": "Decisiones",
-            "title": "Seis dudas que dieron forma a la interfaz",
-            "image": "images/elojo/elojo-decisiones.webp",
-            "alt": "Seis preguntas de diseño y su respuesta",
-            "imageMobile": "images/elojo/elojo-decisiones-movil.webp"
           },
           {
             "label": "Del gris al color",
@@ -421,17 +415,8 @@
             "alt": "Aviso, cambio con deshacer y límite de tres"
           },
           {
-            "label": "Después de verla",
-            "title": "La recomendación no termina al salir",
-            "image": "images/elojo/elojo-despues.webp",
-            "alt": "Pregunta al volver, cuenta y eventos"
-          },
-          {
             "label": "Escritorio",
             "title": "En pantalla grande, cada decisión tiene su módulo",
-            "text": [
-              "En pantalla grande, cada decisión tiene su módulo."
-            ],
             "viewer": {
               "type": "canales",
               "items": [
@@ -459,10 +444,10 @@
             }
           },
           {
-            "label": "Identidad",
+            "label": "Sistema",
             "title": "Una identidad que deja hablar al cine",
             "text": [
-              "La O se abre como un ojo; el color dice en qué parte estás."
+              "El color dice en qué parte estás. Documentado en Figma."
             ],
             "image": "images/elojo/elojo-identidad.webp",
             "alt": "Paleta y tipografías de ELOJO"
@@ -470,41 +455,15 @@
           {
             "label": "Componentes",
             "title": "Lo elegible es recto; lo elegido, píldora",
-            "text": [
-              "Sistema documentado y montado en Figma."
-            ],
             "image": "images/elojo/elojo-pildora.webp",
             "alt": "Componente de emoción"
           },
           {
-            "label": "Iteraciones",
-            "title": "Lo que cambió al recorrerlo y medirlo",
-            "image": "images/elojo/elojo-iteraciones.webp",
-            "alt": "Tres mejoras, antes y después",
-            "imageMobile": "images/elojo/elojo-iteraciones-movil.webp"
-          },
-          {
-            "label": "Accesibilidad",
-            "title": "El texto se lee sobre cualquier fotograma",
-            "text": [
-              "Sin fallos automáticos en 34 estados; falta probarlo con lector de pantalla."
-            ],
-            "image": "images/elojo/elojo-contraste.webp",
-            "alt": "Contraste medido por pantalla"
-          },
-          {
-            "label": "Modelo de negocio",
-            "title": "Se paga por el criterio, no por la película",
-            "image": "images/elojo/elojo-negocio.webp",
-            "alt": "Plan gratuito y plan de pago",
-            "imageMobile": "images/elojo/elojo-negocio-movil.webp"
-          },
-          {
             "label": "Resultado",
             "title": "Ofrecer menos opciones obliga a tomar más decisiones",
-            "image": "images/elojo/elojo-resultado.webp",
-            "alt": "Estado del proyecto",
-            "imageMobile": "images/elojo/elojo-resultado-movil.webp"
+            "text": [
+              "Prototipo en alta fidelidad y sistema hechos. Siguiente paso: probarlo con cinco personas."
+            ]
           }
         ]
       }
