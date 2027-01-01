@@ -282,77 +282,45 @@
           },
           {
             "label": "Contexto",
-            "title": "La ficha del proyecto",
-            "blocks": [
-              {
-                "p": "ELOJO propone una película al día, o un máximo de tres según lo que necesitas en ese momento. Añade el contexto para apreciarla y te lleva a la plataforma donde verla.",
-                "big": true
-              },
-              {
-                "p": "Es un proyecto ficticio. No hay empresa, catálogo contratado ni acuerdos con las plataformas que aparecen en las pantallas."
-              },
-              {
-                "items": [
-                  {
-                    "t": "Título",
-                    "d": "ELOJO"
-                  },
-                  {
-                    "t": "Género",
-                    "d": "Concepto de producto digital"
-                  },
-                  {
-                    "t": "Formato",
-                    "d": "Plataforma web, diseñada primero en móvil"
-                  },
-                  {
-                    "t": "Entregables",
-                    "d": "Marca, investigación documental, sitemap, flujos, wireframes, prototipo y sistema de diseño"
-                  },
-                  {
-                    "t": "Público",
-                    "d": "De quien empieza a quien ya sabe mucho de cine"
-                  },
-                  {
-                    "t": "Estado",
-                    "d": "Prototipo navegable y sistema de diseño"
-                  }
-                ]
-              }
-            ]
-          },
-          {
             "title": "Elegir película también es parte de verla",
             "blocks": [
               {
-                "p": "A veces la noche empieza buscando qué ver. Entre comparar, dudar y volver atrás se va el rato, y el cine menos conocido compite con el que ya se promociona solo.",
+                "p": "Entre comparar, dudar y volver atrás se va la noche, y el cine menos conocido compite con el que ya se promociona solo.",
                 "big": true
-              },
-              {
-                "p": "Ese es el punto de partida del proyecto, no una conclusión. La investigación documental sirvió para ver qué parte se sostiene y qué parte sigue siendo una apuesta."
               },
               {
                 "items": [
                   {
                     "t": "El reto",
-                    "d": "¿Cómo ayudar a alguien a descubrir una película que no conoce, en poco tiempo y con motivos suficientes para darle una oportunidad?"
+                    "d": "Ayudar a descubrir una película desconocida en poco tiempo, con motivos para darle una oportunidad."
                   },
                   {
                     "t": "Lo difícil",
-                    "d": "Si ofreces muy poco, cada sugerencia tiene que ganarse la confianza. Con una sola película en pantalla, un dato equivocado o un texto ilegible pesa mucho más que en una parrilla de cien."
+                    "d": "Con pocas sugerencias, cada una tiene que ganarse la confianza: un dato equivocado pesa mucho más."
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "title": "Tres objetivos y cómo comprobar si se cumplen",
-            "blocks": [
-              {
-                "html": "<table class=\"alt\"> <thead><tr><th scope=\"col\">Objetivo</th><th scope=\"col\">Qué significa en el producto</th><th scope=\"col\">Qué medir en un test</th></tr></thead> <tbody> <tr><th scope=\"row\" data-l=\"Objetivo\">Decidir con menos esfuerzo</th><td data-l=\"Qué significa en el producto\">Una sugerencia, o tres como máximo</td><td data-l=\"Qué medir en un test\">Tiempo desde que se entra hasta que se abre una película</td></tr> <tr><th scope=\"row\" data-l=\"Objetivo\">Descubrir otro cine</th><td data-l=\"Qué significa en el producto\">Selección cuidada, alejada de las grandes producciones</td><td data-l=\"Qué medir en un test\">Cuántas sugerencias eran desconocidas y aun así interesan</td></tr> <tr><th scope=\"row\" data-l=\"Objetivo\">Entender lo que se ve</th><td data-l=\"Qué significa en el producto\">Sinopsis, crítica, premios y artículos</td><td data-l=\"Qué medir en un test\">Si la persona sabe explicar por qué le han propuesto esa película</td></tr> </tbody> </table>"
               },
               {
-                "p": "Son criterios de medición propuestos. Todavía no hay resultados."
+                "p": "Tres objetivos y cómo medirlos en un test:"
+              },
+              {
+                "items": [
+                  {
+                    "t": "Decidir con menos esfuerzo",
+                    "d": "Tiempo hasta abrir una película."
+                  },
+                  {
+                    "t": "Descubrir otro cine",
+                    "d": "Sugerencias desconocidas que aun así interesan."
+                  },
+                  {
+                    "t": "Entender lo que se ve",
+                    "d": "Saber explicar por qué se la han propuesto."
+                  }
+                ]
+              },
+              {
+                "p": "Proyecto ficticio: no hay empresa ni acuerdos con las plataformas que aparecen."
               }
             ]
           },
@@ -361,32 +329,92 @@
             "title": "Qué dice la investigación publicada",
             "blocks": [
               {
-                "p": "La investigación documental reúne estudios, datos de consumo y otros servicios. Unas fuentes apoyan la idea y otras obligan a matizarla.",
+                "p": "Estudios, datos de consumo y otros servicios. Unas fuentes apoyan la idea y otras obligan a matizarla.",
                 "big": true
               },
               {
-                "html": "<ul class=\"find\"> <li><h3>Una lista corta puede bastar si es variada</h3><p class=\"soft\">En <a href=\"https://hatlab.org/wp-content/uploads/2017/09/willemsen-graus-knijnenburg-2016.pdf\">un estudio de 2016 sobre recomendación de cine</a>, con 159 participantes, cinco películas diversas satisficieron más o menos igual que veinte. Probó cinco, no tres.</p><p class=\"so\">Pocas películas, pero distintas entre sí.</p></li> <li><h3>«Menos es mejor» no es una ley</h3><p class=\"soft\"><a href=\"https://ideas.repec.org/a/oup/jconrs/v37y2010i3p409-425.html\">Un metaanálisis de 50 experimentos</a> encontró un efecto medio casi nulo del exceso de opciones, con grandes diferencias entre estudios.</p><p class=\"so\">El límite de tres no se defiende solo: cada película tiene que justificar su sitio.</p></li> <li><h3>Buscar qué ver lleva tiempo</h3><p class=\"soft\"><a href=\"https://www.nielsen.com/news-center/2025/new-gracenote-report-highlights-impact-of-ineffective-content-discovery-on-consumer-happiness-with-streaming/\">Gracenote</a> calcula 14 minutos de media. La encuesta no incluye España, y la empresa vende datos para descubrir contenidos.</p><p class=\"so\">Una sugerencia lista nada más entrar.</p></li> <li><h3>Tener la plataforma importa</h3><p class=\"soft\">Según la <a href=\"https://blog.cnmc.es/2026/11/20/panel-de-hogares-cnmc-cuando-una-sola-plataforma-ya-no-basta/\">CNMC</a>, el 34,2 % de los hogares con plataformas de pago tiene solo una (segundo trimestre de 2026).</p><p class=\"so\">Decir antes de salir si puedes verla con lo que ya tienes.</p></li> <li><h3>Lo triste también atrae</h3><p class=\"soft\"><a href=\"https://pure.psu.edu/en/publications/tender-affective-states-as-predictors-of-entertainment-preference/\">Cuatro estudios de 2008</a> relacionan la ternura y la empatía con el interés por el cine triste. No demuestran que elegir por emociones acierte.</p><p class=\"so\">Tristeza o Miedo caben junto a Optimismo.</p></li> <li><h3>Un motivo breve se agradece</h3><p class=\"soft\">En <a href=\"https://arxiv.org/abs/2505.03376\">un estudio de 2025</a> con 129 participantes, las explicaciones breves y positivas de una recomendación de cine se valoraron mejor.</p><p class=\"so\">Cada resultado enseña con qué emociones coincide.</p></li> </ul>"
+                "items": [
+                  {
+                    "t": "Una lista corta puede bastar",
+                    "d": [
+                      "Cinco películas variadas satisficieron como veinte (estudio de 2016, 159 personas).",
+                      "→ Pocas, pero distintas entre sí."
+                    ]
+                  },
+                  {
+                    "t": "«Menos es mejor» no es una ley",
+                    "d": [
+                      "Un metaanálisis de 50 experimentos no encuentra un efecto claro del exceso de opciones.",
+                      "→ Cada película tiene que justificar su sitio."
+                    ]
+                  },
+                  {
+                    "t": "Buscar qué ver lleva tiempo",
+                    "d": [
+                      "14 minutos de media (Gracenote; sin datos de España).",
+                      "→ Una sugerencia lista nada más entrar."
+                    ]
+                  },
+                  {
+                    "t": "Tener la plataforma importa",
+                    "d": [
+                      "El 34,2 % de los hogares con plataformas de pago tiene solo una (CNMC, 2026).",
+                      "→ Decir antes de salir si puedes verla."
+                    ]
+                  },
+                  {
+                    "t": "Lo triste también atrae",
+                    "d": [
+                      "La ternura y la empatía explican el interés por el cine triste (estudios de 2008).",
+                      "→ Tristeza o Miedo junto a Optimismo."
+                    ]
+                  },
+                  {
+                    "t": "Un motivo breve se agradece",
+                    "d": [
+                      "Las explicaciones breves y positivas se valoran mejor (estudio de 2025, 129 personas).",
+                      "→ Cada resultado dice con qué emociones coincide."
+                    ]
+                  }
+                ]
               },
               {
-                "p": "En amarillo, lo que cada dato aporta al diseño. Del metaanálisis, los estudios de 2008 y el de 2025 solo se consultó el resumen."
+                "p": "Otros servicios resuelven una parte, pero ninguno reúne selección corta, emociones y salida a la plataforma. De cada uno, ELOJO toma una idea:"
               },
               {
-                "html": "<div style=\"margin-top:clamp(48px,6vw,80px)\"> <h3>Cómo lo resuelven otros servicios</h3> <table class=\"alt\"> <thead><tr><th scope=\"col\">Servicio</th><th scope=\"col\">Qué hace</th><th scope=\"col\">Qué se lleva ELOJO</th></tr></thead> <tbody> <tr><th scope=\"row\" data-l=\"Servicio\"><a href=\"https://help.mubi.com/article/261-how-do-i-find-what-to-watch\">MUBI</a></th><td data-l=\"Qué hace\">Selección humana, colecciones y buscador</td><td data-l=\"Qué se lleva ELOJO\">Una selección estricta necesita una salida para quien no encaja con ella</td></tr> <tr><th scope=\"row\" data-l=\"Servicio\"><a href=\"https://www.cloudwards.net/how-to-use-justwatch/\">JustWatch</a></th><td data-l=\"Qué hace\">Eliges tus servicios y sigues sus novedades</td><td data-l=\"Qué se lleva ELOJO\">Preguntar por las plataformas una sola vez</td></tr> <tr><th scope=\"row\" data-l=\"Servicio\"><a href=\"https://letterboxd.com/about/pro/\">Letterboxd Pro</a></th><td data-l=\"Qué hace\">Filtra por tus plataformas y avisa cuando llega algo de tu lista</td><td data-l=\"Qué se lleva ELOJO\">Guardar una película vale más si sabes dónde verla</td></tr> <tr><th scope=\"row\" data-l=\"Servicio\"><a href=\"https://www.genbeta.com/web/stayin-responde-par-preguntas-recibe-recomendacion-pelicula-que-ver-tu-estado-animo\">StayIn</a></th><td data-l=\"Qué hace\">De tres a cinco preguntas y unas tres películas (descrito en 2019)</td><td data-l=\"Qué se lleva ELOJO\">«Ya la he visto» cabe sin romper el límite de tres</td></tr> </tbody> </table> <p class=\"soft\" style=\"margin-top:24px\">Ninguno de los servicios revisados reúne selección corta, emociones y salida a la plataforma. Es una comparación hecha con páginas públicas, no un estudio de mercado.</p> </div>"
+                "items": [
+                  {
+                    "t": "MUBI",
+                    "d": "Una selección estricta necesita una salida para quien no encaja."
+                  },
+                  {
+                    "t": "JustWatch",
+                    "d": "Preguntar por las plataformas una sola vez."
+                  },
+                  {
+                    "t": "Letterboxd Pro",
+                    "d": "Guardar vale más si sabes dónde verla."
+                  },
+                  {
+                    "t": "StayIn",
+                    "d": "«Ya la he visto» cabe sin romper el límite de tres."
+                  }
+                ]
               }
             ]
           },
           {
             "label": "Público",
-            "title": "Dos perfiles hipotéticos que tiran en direcciones opuestas",
+            "title": "Dos perfiles que tiran en direcciones opuestas",
             "blocks": [
               {
-                "p": "Jorge y Silvia son protopersonas: personajes ficticios que ordenan los supuestos del proyecto. Ninguno sale de entrevistas, y sus frases están escritas para el proyecto."
+                "p": "Dos protopersonas, sin entrevistas detrás, que ordenan los supuestos del proyecto."
               },
               {
                 "html": "<div class=\"g2\"> <div class=\"per\"><img width=\"122\" height=\"172\" alt=\"Retrato que ilustra el perfil de Jorge\" data-src=\"images/elojo/img/jorge.webp\" loading=\"lazy\"> <div><h3>Jorge, 46 años</h3><p class=\"soft\" style=\"margin-bottom:12px\">Fotógrafo y divulgador</p><em>«Me gusta dedicarle tiempo a una película, que tenga trasfondo.»</em></div> <ul><li><b>Busca</b> que le sorprendan y poder profundizar en cineastas e intérpretes.</li><li><b>Teme</b> dedicar tiempo a algo que no le aporte.</li><li><b>Pide al diseño</b> una ficha con contexto de verdad, sin salir de la sugerencia.</li></ul></div> <div class=\"per\"><img width=\"126\" height=\"171\" alt=\"Retrato que ilustra el perfil de Silvia\" data-src=\"images/elojo/img/silvia.webp\" loading=\"lazy\"> <div><h3>Silvia, 24 años</h3><p class=\"soft\" style=\"margin-bottom:12px\">Administrativa</p><em>«Cada vez me cuesta más ver una película de más de dos horas, y soy consciente.»</em></div> <ul><li><b>Busca</b> decidir rápido y recuperar capacidad de atención.</li><li><b>Teme</b> las búsquedas interminables y ver algo por inercia.</li><li><b>Pide al diseño</b> pocas opciones y la duración a la vista antes de elegir.</li></ul></div> </div>"
               },
               {
-                "p": "La tensión entre ambos define la interfaz: la parte alta de la ficha es para decidir y el resto, para profundizar. Nadie tiene que leerla entera para elegir, pero está ahí para quien la quiera.",
+                "p": "Por eso la parte alta de la ficha sirve para decidir y el resto, para profundizar.",
                 "big": true
               }
             ]
@@ -398,7 +426,7 @@
                 "html": "<div class=\"know\"> <div class=\"y\"><h3>Con respaldo o comprobado</h3><ul><li>Una lista corta y variada puede satisfacer como una larga.</li><li>El ánimo influye en el cine que apetece.</li><li>En el prototipo, las 120 combinaciones de tres emociones dan tres películas que coinciden.</li></ul></div> <div class=\"m\"><h3>Supuesto razonado</h3><ul><li>Tres es mejor que cinco.</li><li>La gente sabe nombrar lo que quiere sentir.</li><li>No tener la plataforma hace abandonar.</li></ul></div> <div class=\"n\"><h3>Sin respuesta todavía</h3><ul><li>¿Tres sugerencias se sienten como cuidado o como escasez?</li><li>¿Cómo se entiende «¿Qué necesitas?»?</li><li>¿Se percibe razonable pagar por una selección que se ve en otro sitio?</li></ul></div> </div>"
               },
               {
-                "p": "No ha habido entrevistas ni pruebas con usuarios. Lo respaldado sale de las fuentes citadas y lo comprobado, de recorrer y medir el prototipo."
+                "p": "Todavía sin entrevistas ni pruebas con usuarios."
               }
             ]
           },
@@ -411,10 +439,7 @@
                 "big": true
               },
               {
-                "p": "Esta definición cambia el punto de partida. El problema ya no es la cantidad de opciones, porque la investigación no permite afirmarlo. Es la falta de motivos y de información práctica en el momento de elegir."
-              },
-              {
-                "p": "De ahí salen tres condiciones para el diseño: cada película explica por qué está, los datos que hacen descartarla se ven antes de abrirla y la salida a la plataforma nunca sorprende."
+                "p": "De ahí salen tres condiciones para el diseño: cada película explica por qué está, lo que hace descartarla se ve antes de abrirla y la salida a la plataforma nunca sorprende."
               }
             ]
           },
@@ -434,10 +459,10 @@
             "title": "Una arquitectura que se lee por color",
             "blocks": [
               {
-                "p": "Cada mundo tiene su color, y ese color acompaña desde el mapa hasta la pantalla. Las ramas amarillas terminan donde importa: en la película."
+                "p": "Cada mundo tiene su color, del mapa a la pantalla. Las ramas de cine terminan donde importa: en la película."
               },
               {
-                "html": "<div class=\"map\"> <div class=\"br f\"><span>Sugerencia del día</span><span>Ficha</span><span>Ver en su plataforma</span></div> <div class=\"br f\"><span class=\"pay\">Afinidad</span><span>Tres emociones</span><span>Tus plataformas</span><span>Tres películas</span><span>Ficha</span><span>Ver en su plataforma</span></div> <div class=\"br f\"><span>Para otro día</span><span>Hasta tres guardadas</span><span>Ficha</span><span>Ver en su plataforma</span></div> <div class=\"br r\"><span>Curiosidades</span><span>Artículos</span><span class=\"pay\">Guardar artículo</span></div> <div class=\"br e\"><span>Eventos</span><span>Calendario</span><span>Información del evento</span><span>Venta en la web oficial</span></div> <div class=\"br\"><span>Perfil</span><span>Mi cuenta</span><span>Mi plan</span></div> <div class=\"br\"><span>Sobre ELOJO</span><span>Qué es</span></div> </div>"
+                "html": "<div class=\"sm\"><div class=\"f\"><b>Sugerencia del día</b><ol><li>Ficha</li><li class=\"out\">Ver en su plataforma</li></ol></div><div class=\"f\"><b>Afinidad</b><ol><li>Tres emociones</li><li>Tus plataformas</li><li>Tres películas</li><li>Ficha</li><li class=\"out\">Ver en su plataforma</li></ol></div><div class=\"f\"><b>Para otro día</b><ol><li>Hasta tres guardadas</li><li>Ficha</li><li class=\"out\">Ver en su plataforma</li></ol></div><div class=\"r\"><b>Curiosidades</b><ol><li>Artículos</li><li>Guardar artículo</li></ol></div><div class=\"e\"><b>Eventos</b><ol><li>Calendario</li><li>Información del evento</li><li class=\"out\">Venta en la web oficial</li></ol></div><div><b>Perfil</b><ol class=\"sep\"><li>Mi cuenta</li><li>Mi plan</li></ol></div><div><b>Sobre ELOJO</b><ol><li>Qué es</li></ol></div></div><p class=\"sm-key\"><span class=\"f\">Cine</span><span class=\"r\">Curiosidades</span><span class=\"e\">Eventos</span><span class=\"o\">Sale de ELOJO</span></p>"
               }
             ]
           },
