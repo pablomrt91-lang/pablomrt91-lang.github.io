@@ -272,7 +272,7 @@ html.anim.is-loaded .quick-btn { opacity: 1; }
 .ej .bars .l{display:flex;justify-content:space-between;gap:16px;font-size:16px}
 .ej .bars .t{height:14px;background:var(--panel);position:relative;border-radius:0 7px 7px 0}
 .ej .bars .t i{position:absolute;inset:0 auto 0 0;background:var(--event);border-radius:0 7px 7px 0}
-.ej .bars .t::after{content:"";position:absolute;left:28.125%;top:-4px;bottom:-4px;width:2px;background:#fff}
+.ej .bars .t::after{content:"";position:absolute;left:28.125%;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
 .ej .plans{background:#f3f3f3;color:#111113;margin-top:clamp(56px,8vw,112px);padding-block:clamp(48px,7vw,96px)}
 .ej .plans h2{color:#111113}
 .ej .plans .top{border-color:#111113}
@@ -418,8 +418,8 @@ html.anim.is-loaded .quick-btn { opacity: 1; }
 .ej .sm li + li { position: relative; margin-left: 20px; }
 .ej .sm li + li::before { content: ""; position: absolute; right: 100%; top: 50%; width: 20px; height: 1px; background: #a9a9a4; }
 .ej .sm .sep li + li::before { display: none; }
-.ej .sm li.out { background: none; box-shadow: inset 0 0 0 1px var(--ink); }
-.ej .sm li.out::after { content: " ↗"; }
+.ej .sm li.ext { background: none; box-shadow: inset 0 0 0 1px var(--ink); }
+.ej .sm li.ext::after { content: " ↗"; }
 .ej .f { --c: #ffff5e; --t: #fcf9b8; } .ej .r { --c: #82ecff; --t: #ddf7fd; } .ej .e { --c: #76f3a8; --t: #dcf9e8; }
 .ej .sm-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; font-size: .85rem; color: var(--grey); max-width: none; }
 .ej .sm-key span { display: inline-flex; align-items: center; gap: 8px; }
