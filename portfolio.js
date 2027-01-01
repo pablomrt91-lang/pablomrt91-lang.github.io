@@ -188,5 +188,5 @@ const Version = (() => {
     return body;
   }
 
-  return { name, isPortfolio, apply, render, renderCase, ready(fn) { open = fn; } };
+  return { name, isPortfolio, apply, render, renderCase, ready(fn) { open = (id, b) => { const p = cases.find((x) => x.id === id); if (p && p.case.href) { location.href = R(p.case.href); return; } fn(id, b); }; } };
 })();

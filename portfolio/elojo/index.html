@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELOJO · Pablo Martín</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="satoshi.css">
+<link rel="stylesheet" href="neue-montreal.css">
+<style>
+:root{color-scheme:dark;--bg:#111113;--panel:#2e2e2e;--ink:#fff;--soft:#c9c9cb;--grey:#9b9b9e;--line:#4a4a4d;
+--film:#ffff5e;--read:#82ecff;--event:#76f3a8;--stop:#ff5555;
+--d:Satoshi,system-ui,sans-serif;--t:"PP Neue Montreal",Helvetica,Arial,sans-serif;
+--gut:clamp(16px,5vw,64px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--t);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--film);outline-offset:3px;border-radius:8px}
+.w{max-width:1240px;margin-inline:auto;padding-inline:var(--gut)}
+section{padding-block:clamp(56px,8vw,112px) 0}
+h2{font:600 clamp(30px,4.4vw,52px)/1.06 var(--d);letter-spacing:-.02em;color:var(--ink);text-wrap:balance;max-width:21ch}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid #fff;padding-bottom:20px;margin-bottom:clamp(28px,4vw,48px)}
+.top svg{flex:none;width:clamp(26px,3vw,38px);height:auto;margin-bottom:4px}
+h3{font:600 clamp(20px,2vw,24px)/1.2 var(--d);letter-spacing:-.01em}
+p{max-width:64ch;text-wrap:pretty}
+.soft{color:var(--soft)}
+.big{font-size:clamp(19px,1.9vw,23px);line-height:1.42}
+.g2{display:grid;gap:clamp(28px,5vw,72px);grid-template-columns:minmax(0,1fr)}
+.stackp>*+*{margin-top:1em}
+.note{font-size:15px;color:var(--grey);line-height:1.5}
+@media(min-width:860px){.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g2.a{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.g2.b{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+
+/* portada */
+.hero{padding-top:clamp(28px,5vw,60px);overflow:hidden}
+.mark{container-type:inline-size;color:#d9d9d9}
+.eye{display:flex;align-items:center;justify-content:center}
+.eye svg{height:15.8cqw;width:auto;flex:none;display:block}
+.eye span{overflow:hidden;white-space:nowrap;font:400 3.3cqw/1.2 var(--t);max-width:40cqw;padding-inline:.4cqw;animation:open 1.5s .5s cubic-bezier(.7,0,.15,1) backwards}
+@keyframes open{from{max-width:0;padding-inline:0;opacity:0}60%{opacity:0}}
+.lead{margin-top:clamp(32px,5vw,60px);display:grid;gap:20px 64px}
+h1{font:600 clamp(36px,5.4vw,64px)/1.03 var(--d);letter-spacing:-.025em;text-wrap:balance}
+@media(min-width:860px){.lead{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end}}
+.trio{display:flex;justify-content:center;gap:clamp(10px,3vw,44px);margin-top:clamp(36px,5vw,64px)}
+.trio{padding-bottom:clamp(32px,5vw,64px)}
+.trio img{width:clamp(120px,27vw,317px);height:auto;align-self:flex-start;flex:none}
+.ph{border:7px solid #000;border-radius:clamp(26px,3.4vw,42px);outline:1px solid #77777a}
+.pairs{display:grid;gap:clamp(48px,6vw,80px) 56px}
+@media(min-width:1000px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(12px,2vw,24px);align-items:start}
+.pair h3,.pair>p{grid-column:1/-1}.pair>p{margin-bottom:8px}
+.pair img{width:100%}.pair figcaption{margin:0 0 10px;color:var(--grey)}.pair figure+figure figcaption{color:var(--film)}
+.pc{display:grid;gap:24px;margin-top:clamp(48px,6vw,80px)}
+.pc img{border-radius:12px;outline:1px solid var(--line);width:100%}
+@media(min-width:860px){.pc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trio img:nth-child(2){margin-top:clamp(20px,4vw,56px)}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav li{flex:none}nav ul{display:flex;gap:0;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:99px;text-decoration:none;white-space:nowrap;font-size:15px;color:var(--soft)}
+nav a:hover{color:#fff}nav a[aria-current]{background:#fff;color:#111}
+
+/* ficha */
+.ficha{background:var(--film);color:#111113}
+.ficha .g2{padding-block:clamp(40px,6vw,80px)}
+.ficha dl>div{display:flex;justify-content:space-between;gap:24px;padding-block:16px;border-bottom:1px solid #111113}
+.ficha dl>div:last-child{border:0}
+.ficha dd{text-align:end;font-weight:500;max-width:34ch}
+.ficha h2{color:#111113}
+section.ficha{padding:0}
+
+.know{display:grid;gap:12px}
+.know>div{background:var(--panel);border-radius:20px;padding:26px}
+.know h3{margin-bottom:12px}
+.know li+li{margin-top:10px}
+.know .y h3{color:var(--event)}.know .m h3{color:var(--film)}.know .n h3{color:#ff7272}
+@media(min-width:860px){.know{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.per{display:grid;gap:18px 24px;grid-template-columns:76px minmax(0,1fr)}
+.per img{width:76px;border-radius:10px}
+.per em{display:block;color:var(--film);font:italic 500 clamp(19px,1.8vw,22px)/1.3 var(--t)}
+.per ul{grid-column:1/-1;border-top:1px solid var(--line)}
+.per li{padding-block:14px;border-bottom:1px solid var(--line)}
+.per b,.out b{font-weight:600;color:#fff}
+
+.rule{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.rule{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
+.rule strong{display:block;font:600 clamp(64px,9vw,120px)/.9 var(--d);letter-spacing:-.05em;color:var(--film);margin-bottom:16px}
+.rule h3{margin-bottom:8px}
+.alt{width:100%;border-collapse:collapse;font-size:16px;margin-top:24px}
+.alt th,.alt td{text-align:start;vertical-align:top;padding:16px 20px 16px 0;border-bottom:1px solid var(--line)}
+.alt th{font-weight:600}
+.alt thead th{color:var(--grey);font-weight:500;font-size:15px}
+.alt .ok th,.alt .ok td{color:var(--film)}
+
+/* mapa */
+.map{display:grid;gap:14px}
+.br{display:flex;flex-wrap:wrap;align-items:center;gap:10px 0;--c:#fff}
+.br span{background:var(--c);color:#111113;border-radius:99px;padding:9px 18px;font-size:16px;font-weight:500}
+.br span+span{margin-inline-start:34px;position:relative}
+.br span+span::before{content:"";position:absolute;right:100%;top:50%;width:34px;height:2px;background:var(--c)}
+.br .pay{background:none;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.f{--c:var(--film)}.r{--c:var(--read)}.e{--c:var(--event)}
+.key{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px}
+.key i{display:inline-block;width:26px;height:14px;border-radius:9px;margin-inline-end:9px;background:#fff;vertical-align:-1px}
+.key i.o{background:none;box-shadow:inset 0 0 0 2px #fff}
+@media(min-width:900px) and (max-width:1199px){.br span{padding:8px 13px;font-size:15px}.br span+span{margin-inline-start:18px}.br span+span::before{width:18px}}
+@media(max-width:899px){.map{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;align-items:start}.br{align-self:start;border-left:2px solid var(--c);padding-left:14px;gap:8px;flex-direction:column;align-items:flex-start}.br span+span{margin:0 0 0 16px}.br span+span::before{width:16px}}
+
+/* flujos */
+.flow{counter-reset:s;border-left:2px solid var(--fc);margin-top:22px}
+.flow li{padding:0 0 18px 26px;position:relative}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:"";position:absolute;left:-8px;top:.4em;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--fc)}
+.flow .hit::before{background:var(--fc)}
+.flow .hit{font-weight:600;color:var(--fc)}
+.shots{display:flex;gap:clamp(12px,2.4vw,32px);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px;margin-top:44px;scrollbar-color:var(--line) transparent}
+.shots figure{flex:1 0 220px;max-width:317px;scroll-snap-align:start}
+figcaption{font-size:15px;line-height:1.45;color:var(--soft);margin-top:16px}
+figcaption b{color:#fff;font-weight:600;display:block}
+
+.it{display:grid;gap:14px 40px;padding-block:32px;border-bottom:1px solid var(--line)}
+.it:first-of-type{padding-top:0}
+.it dl{display:grid;gap:14px}
+.it dt{color:var(--grey);font-size:15px}
+@media(min-width:860px){.it{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}.it dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}}
+
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.sw div{min-height:150px;padding:18px;color:#111113;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;line-height:1.35}
+.sw b{font:600 20px/1.1 var(--d)}
+.type p{max-width:none}
+.type .s{font:600 clamp(44px,8vw,96px)/1 var(--d);letter-spacing:-.03em;color:var(--film)}
+.type .n{font:400 clamp(26px,4vw,46px)/1.15 var(--t)}
+
+.feat{display:grid;gap:28px 72px;align-items:center;padding-block:clamp(28px,4vw,48px)}
+.feat img{width:min(280px,72vw);margin-inline:auto}.feat .wide{width:100%;border-radius:12px;outline:1px solid var(--line)}
+@media(min-width:760px){.feat{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.feat:nth-of-type(even) figure{order:2}}
+.feat h3{font-size:clamp(24px,3vw,34px);margin-bottom:14px}
+.feat p+p{margin-top:1em}
+
+.bars{position:relative;display:grid;gap:30px}
+.bars div{display:grid;gap:6px}
+.bars .l{display:flex;justify-content:space-between;gap:16px;font-size:16px}
+
+.bars .t{height:14px;background:var(--panel);position:relative;border-radius:0 7px 7px 0}
+.bars .t i{position:absolute;inset:0 auto 0 0;background:var(--event);border-radius:0 7px 7px 0}
+.bars .t::after{content:"";position:absolute;left:28.125%;top:-4px;bottom:-4px;width:2px;background:#fff}
+
+.plans{background:#f3f3f3;color:#111113;margin-top:clamp(56px,8vw,112px);padding-block:clamp(48px,7vw,96px)}
+.plans h2{color:#111113}.plans .top{border-color:#111113}
+.plans .note{color:#55555a}.plans .alt{margin-top:48px}.plans .alt th,.plans .alt td,.plans .alt tr{border-color:#bdbdc0}.plans .alt thead th{color:#55555a}.plans .alt .ok th,.plans .alt .ok td{color:#111113;background:var(--film)}.plans .alt th:first-child{padding-left:16px}
+.pl{display:grid;gap:16px}
+@media(min-width:600px){.pl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pl>div{background:#fff;border-radius:14px;padding:26px}
+.pl>div+div{background:var(--film)}
+.pl h3{margin-bottom:14px}.pl li{padding-block:9px;border-top:1px solid #11111333}
+
+.out{display:grid;gap:0}
+.out li{display:grid;gap:4px 32px;padding-block:20px;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.out li{grid-template-columns:170px minmax(0,1fr)}}
+.st{font-weight:600}.st.a{color:var(--event)}.st.b{color:var(--film)}.st.c{color:var(--stop)}
+.next li{padding-block:18px;border-bottom:1px solid var(--line)}
+.cr{font-size:19px;line-height:1.3;margin:28px 0 10px}.crl{list-style:none;padding:0;display:grid;gap:6px;max-width:75ch}.crl a{color:inherit;text-underline-offset:3px}
+footer{margin-top:clamp(64px,9vw,128px);border-top:1px solid var(--line);padding-block:32px 48px}
+@media(max-width:600px){.sw{grid-template-columns:1fr 1fr}.sw div:first-child{grid-column:1/-1;min-height:110px}.alt thead{display:none}.plans .alt td{padding-left:16px}.alt td::before{content:attr(data-l) ": ";font-weight:600}.alt tr{display:block;padding-block:14px;border-bottom:1px solid var(--line)}.alt th,.alt td{display:block;border:0;padding:0 0 6px}}
+@media(prefers-reduced-motion:reduce){.eye span{animation:none}html{scroll-behavior:auto}}
+
+.find{display:grid;gap:0 clamp(28px,5vw,72px)}
+.find li{display:grid;gap:8px;align-content:start;padding-block:24px;border-bottom:1px solid var(--line)}
+@media(min-width:860px){.find{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.find a,.alt a{text-underline-offset:3px;text-decoration-thickness:1px}
+.find .so{color:var(--film)}
+.shots.six{gap:clamp(12px,1.6vw,20px)}
+.shots.six figure{flex-basis:200px}
+.shots.six .ph{border-width:5px;border-radius:26px}
+.shots.w6 .ph{border-color:#d9d9d9;outline-color:#d9d9d9}
+.st3{display:grid;gap:44px clamp(24px,4vw,56px)}
+.st3 img{width:min(300px,78vw);margin-inline:auto}
+.st3 h3{margin:22px 0 8px}
+@media(min-width:760px){.st3{grid-template-columns:repeat(3,minmax(0,1fr))}.st3 img{width:100%;max-width:317px}}
+@media(min-width:600px){.shots.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(16px,2.4vw,32px);overflow:visible}.shots.six figure{max-width:none}.shots.six .ph{width:100%;max-width:300px}}
+@media(min-width:1100px){.shots.six{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}}
+@media(min-width:480px) and (max-width:759px){.st3 figure{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);column-gap:28px;align-content:center}.st3 img{width:100%;grid-row:1/3}.st3 h3{align-self:end;margin-top:0}}
+@media(max-width:599px){.trio{position:relative;gap:0}.trio img{width:36vw;margin-top:9vw}.trio img:first-child{margin-right:-14vw}.trio img:nth-child(2){position:relative;z-index:1;margin-top:0;width:46vw}.trio img:last-child{margin-left:-14vw}}
+.bars .l b,.ficha dt{flex:none}
+@media(min-width:1800px){body{font-size:19px}.w{max-width:1520px}h2{font-size:60px}h3{font-size:27px}.big{font-size:26px}h1{font-size:76px}.alt,.br span,.bars .l{font-size:18px}.note,figcaption,nav a,.it dt,.alt thead th,.sw div{font-size:17px}.trio{gap:56px}.trio img{width:370px}.st3 img{max-width:380px}}
+
+.demo{display:grid;gap:22px;align-content:start}
+.demo div{display:flex;flex-wrap:wrap;gap:10px}
+.demo button{font:400 18px/1.2 var(--t);color:var(--soft);background:none;border:1px solid var(--grey);border-radius:3px;min-height:52px;padding:0 22px;cursor:pointer;transition:border-radius .18s,background-color .18s}
+.demo button:hover{border-color:#fff;color:#fff}
+.demo button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#111113;border-radius:99px}
+.regs li{padding-block:18px;border-bottom:1px solid var(--line)}
+.regs li:first-child{padding-top:0}
+.regs h3{margin-bottom:6px}
+@media(min-width:600px){.pc.mix{grid-template-columns:minmax(0,160fr) minmax(0,75fr)}}
+@media(prefers-reduced-motion:reduce){.demo button{transition:none}}
+
+.punt{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:36px;border-bottom:1px solid var(--line);padding-bottom:28px}
+.punt strong{display:flex;align-items:center;gap:.16em;font:700 clamp(72px,9vw,120px)/.9 var(--d);letter-spacing:-.03em}
+.punt strong svg{width:.62em;height:.62em}
+.punt .bs{display:flex;align-items:flex-end;gap:3px;flex:1 1 130px;max-width:240px;height:110px}
+.punt .bs i{flex:1;background:var(--film);transform-origin:50% 100%;transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.punt.off .bs i{transform:scaleY(.02);transition:none}
+.punt .note{flex-basis:100%}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,32px);align-items:start}
+.duo img{width:100%;max-width:317px}
+@media(min-width:600px){.pc.mod{grid-template-columns:repeat(2,minmax(0,1fr))}.pc.mod figure:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.punt .bs i{transition:none}}
+
+/* ---- añadido para el portfolio ---- */
+:root{--bg:#000}
+nav{background:#000}
+.back{position:absolute;top:clamp(14px,2vw,22px);left:var(--gut);display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 15px/1 var(--d);color:var(--soft);text-decoration:none;z-index:6}
+.back:hover{color:#fff}
+.hero{position:relative;padding-top:clamp(72px,8vw,96px)}
+/* portátil */
+.lap,.lap .scr,.lap .base{display:block}
+.lap .scr{position:relative;background:#0b0b0c;border:1px solid #4a4a4d;border-bottom:0;border-radius:clamp(10px,1.4vw,18px) clamp(10px,1.4vw,18px) 0 0;padding:clamp(8px,2.2%,20px) clamp(8px,2.2%,20px) clamp(10px,2.8%,26px)}
+.lap .scr::before{content:"";position:absolute;top:clamp(3px,.9%,8px);left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#2c2c2f}
+.pc .lap img{border-radius:2px;outline:0}
+.lap .base{position:relative;height:clamp(9px,1.5vw,18px);margin-inline:-4%;background:linear-gradient(#e2e2e5,#a4a4aa 60%,#6f6f75);border-radius:2px 2px clamp(10px,2vw,22px) clamp(10px,2vw,22px)}
+.lap .base::after{content:"";position:absolute;top:0;left:50%;width:15%;height:45%;transform:translateX(-50%);background:#8a8a90;border-radius:0 0 8px 8px}
+.pc figure{padding-inline:4%}
+.pc .tab img{border:clamp(6px,1.2vw,14px) solid #0b0b0c;outline:1px solid #4a4a4d;border-radius:clamp(14px,2vw,26px)}
+/* sistema de diseño */
+.dsp{display:grid;gap:12px;margin-top:8px}
+.dsp li{background:var(--panel);border-radius:20px;padding:24px}
+.dsp h3{margin-bottom:8px}
+@media(min-width:860px){.dsp{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tok{display:grid;gap:12px;margin-top:clamp(36px,5vw,56px)}
+@media(min-width:860px){.tok{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tok>div{border-top:1px solid #fff;padding-top:18px}
+.tok h3{margin-bottom:14px}
+.steps{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.steps i{display:block;background:var(--film);width:var(--s);height:var(--s)}
+.steps span{display:grid;gap:6px;justify-items:center;font-size:13px;color:var(--grey)}
+.rad{display:flex;gap:14px;flex-wrap:wrap}
+.rad span{display:grid;place-items:center;min-width:92px;height:52px;padding-inline:14px;border:1.5px solid #fff;font-size:14px}
+.dsg{display:grid;gap:clamp(28px,4vw,48px) 24px;margin-top:clamp(40px,5vw,64px)}
+@media(min-width:860px){.dsg{grid-template-columns:repeat(2,minmax(0,1fr))}.dsg .full{grid-column:1/-1}}
+.dsg img{width:100%;border-radius:12px;outline:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="hero w">
+  <a class="back" href="../">← Volver</a>
+  <div class="mark"><div class="eye" role="img" aria-label="ELOJO, otra mirada al cine"><svg viewBox="32 266 348 172" fill="currentColor" aria-hidden="true"><defs><clipPath id="e"><path d="M0 200H400V363H0zM0 363H111V385H0zM0 385H400V500H0z"/></clipPath></defs><g fill-rule="evenodd"><path clip-path="url(#e)" d="M33 352a78 86 0 1 0 156 0a78 86 0 1 0-156 0M60 352a51 62 0 1 0 102 0a51 62 0 1 0-102 0"/><path d="M50 341H189V363H50z"/><path d="M206 268H233V411H297V436H232Q206 436 206 408z"/><path d="M380 266A83 86 0 0 0 380 438V414A56 62 0 0 1 380 290z"/></g></svg><span aria-hidden="true">OTRA MIRADA AL CINE</span><svg viewBox="873 266 355 172" fill="currentColor" aria-hidden="true"><g fill-rule="evenodd"><path d="M873 266A83 86 0 0 1 873 438V414A56 62 0 0 0 873 290z"/><path d="M1045 268H1018V411H955V436H1019Q1045 436 1045 408z"/><path d="M1063 352a82 86 0 1 0 164 0a82 86 0 1 0-164 0M1090 352a55 62 0 1 0 110 0a55 62 0 1 0-110 0"/></g></svg></div></div>
+  <div class="lead">
+    <h1>Diseñar menos opciones para decidir mejor</h1>
+    <p class="big soft">ELOJO recomienda pocas películas de cine independiente y explica por qué. Este case study recorre el camino completo: de la investigación al wireframe y del wireframe a la alta fidelidad.</p>
+  </div>
+  <div class="trio">
+    <img class="ph" src="img/canino.webp" width="786" height="1704" alt="sugerencia del día, Canino, con el botón Ver en Filmin">
+    <img class="ph" src="img/res.webp" width="786" height="1704" alt="Resultado de Afinidad, con tres películas juntas: Mommy, Old Boy y El odio">
+    <img class="ph" src="img/elodio.webp" width="786" height="1704" alt="Ficha de El odio, con las emociones con las que coincide y el botón Ver en MUBI">
+  </div>
+</header>
+
+<nav aria-label="Secciones"><ul class="w">
+<li><a href="#contexto">Contexto</a></li><li><a href="#investigacion">Investigación</a></li><li><a href="#publico">Público</a></li><li><a href="#problema">Problema</a></li><li><a href="#estrategia">Estrategia</a></li><li><a href="#wireframes">Wireframes</a></li><li><a href="#decisiones">Decisiones</a></li><li><a href="#interfaz">Alta fidelidad</a></li><li><a href="#sistema">Sistema</a></li><li><a href="#design-system">Design system</a></li><li><a href="#iteraciones">Iteraciones</a></li><li><a href="#accesibilidad">Accesibilidad</a></li><li><a href="#resultado">Resultado</a></li>
+</ul></nav>
+
+<main>
+<section class="ficha" id="contexto"><div class="w g2">
+  <div class="stackp">
+    <h2>La ficha del proyecto</h2>
+    <p class="big">ELOJO propone una película al día, o un máximo de tres según lo que necesitas en ese momento. Añade el contexto para apreciarla y te lleva a la plataforma donde verla.</p>
+    <p>Es un proyecto ficticio. No hay empresa, catálogo contratado ni acuerdos con las plataformas que aparecen en las pantallas.</p>
+  </div>
+  <dl>
+    <div><dt>Título</dt><dd>ELOJO</dd></div>
+    <div><dt>Género</dt><dd>Concepto de producto digital</dd></div>
+    <div><dt>Formato</dt><dd>Plataforma web, diseñada primero en móvil</dd></div>
+    <div><dt>Entregables</dt><dd>Marca, investigación documental, sitemap, flujos, wireframes, prototipo y sistema de diseño</dd></div>
+    <div><dt>Público</dt><dd>De quien empieza a quien ya sabe mucho de cine</dd></div>
+    <div><dt>Estado</dt><dd>Prototipo navegable y sistema de diseño</dd></div>
+  </dl>
+</div></section>
+
+<section><div class="w">
+  <div class="top"><h2>Elegir película también es parte de verla</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <div class="g2">
+    <div class="stackp">
+      <p class="big">A veces la noche empieza buscando qué ver. Entre comparar, dudar y volver atrás se va el rato, y el cine menos conocido compite con el que ya se promociona solo.</p>
+      <p class="soft">Ese es el punto de partida del proyecto, no una conclusión. La investigación documental sirvió para ver qué parte se sostiene y qué parte sigue siendo una apuesta.</p>
+    </div>
+    <div class="stackp">
+      <h3>El reto</h3>
+      <p>¿Cómo ayudar a alguien a descubrir una película que no conoce, en poco tiempo y con motivos suficientes para darle una oportunidad?</p>
+      <h3 style="margin-top:1.6em">Lo difícil</h3>
+      <p>Si ofreces muy poco, cada sugerencia tiene que ganarse la confianza. Con una sola película en pantalla, un dato equivocado o un texto ilegible pesa mucho más que en una parrilla de cien.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="top"><h2>Tres objetivos y cómo comprobar si se cumplen</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <table class="alt">
+    <thead><tr><th scope="col">Objetivo</th><th scope="col">Qué significa en el producto</th><th scope="col">Qué medir en un test</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Decidir con menos esfuerzo</th><td>Una sugerencia, o tres como máximo</td><td>Tiempo desde que se entra hasta que se abre una película</td></tr>
+    <tr><th scope="row">Descubrir otro cine</th><td>Selección cuidada, alejada de las grandes producciones</td><td>Cuántas sugerencias eran desconocidas y aun así interesan</td></tr>
+    <tr><th scope="row">Entender lo que se ve</th><td>Sinopsis, crítica, premios y artículos</td><td>Si la persona sabe explicar por qué le han propuesto esa película</td></tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin-top:20px">Son criterios de medición propuestos. Todavía no hay resultados.</p>
+</div></section>
+
+<section id="investigacion"><div class="w">
+  <div class="top"><h2>Qué dice la investigación publicada</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <p class="big" style="margin-bottom:28px">La investigación documental reúne estudios, datos de consumo y otros servicios. Unas fuentes apoyan la idea y otras obligan a matizarla.</p>
+  <ul class="find">
+    <li><h3>Una lista corta puede bastar si es variada</h3><p class="soft">En <a href="https://hatlab.org/wp-content/uploads/2017/09/willemsen-graus-knijnenburg-2016.pdf">un estudio de 2016 sobre recomendación de cine</a>, con 159 participantes, cinco películas diversas satisficieron más o menos igual que veinte. Probó cinco, no tres.</p><p class="so">Pocas películas, pero distintas entre sí.</p></li>
+    <li><h3>«Menos es mejor» no es una ley</h3><p class="soft"><a href="https://ideas.repec.org/a/oup/jconrs/v37y2010i3p409-425.html">Un metaanálisis de 50 experimentos</a> encontró un efecto medio casi nulo del exceso de opciones, con grandes diferencias entre estudios.</p><p class="so">El límite de tres no se defiende solo: cada película tiene que justificar su sitio.</p></li>
+    <li><h3>Buscar qué ver lleva tiempo</h3><p class="soft"><a href="https://www.nielsen.com/news-center/2025/new-gracenote-report-highlights-impact-of-ineffective-content-discovery-on-consumer-happiness-with-streaming/">Gracenote</a> calcula 14 minutos de media. La encuesta no incluye España, y la empresa vende datos para descubrir contenidos.</p><p class="so">Una sugerencia lista nada más entrar.</p></li>
+    <li><h3>Tener la plataforma importa</h3><p class="soft">Según la <a href="https://blog.cnmc.es/2026/11/20/panel-de-hogares-cnmc-cuando-una-sola-plataforma-ya-no-basta/">CNMC</a>, el 34,2 % de los hogares con plataformas de pago tiene solo una (segundo trimestre de 2026).</p><p class="so">Decir antes de salir si puedes verla con lo que ya tienes.</p></li>
+    <li><h3>Lo triste también atrae</h3><p class="soft"><a href="https://pure.psu.edu/en/publications/tender-affective-states-as-predictors-of-entertainment-preference/">Cuatro estudios de 2008</a> relacionan la ternura y la empatía con el interés por el cine triste. No demuestran que elegir por emociones acierte.</p><p class="so">Tristeza o Miedo caben junto a Optimismo.</p></li>
+    <li><h3>Un motivo breve se agradece</h3><p class="soft">En <a href="https://arxiv.org/abs/2505.03376">un estudio de 2025</a> con 129 participantes, las explicaciones breves y positivas de una recomendación de cine se valoraron mejor.</p><p class="so">Cada resultado enseña con qué emociones coincide.</p></li>
+  </ul>
+  <p class="note" style="margin-top:20px">En amarillo, lo que cada dato aporta al diseño. Del metaanálisis, los estudios de 2008 y el de 2025 solo se consultó el resumen.</p>
+  <div style="margin-top:clamp(48px,6vw,80px)">
+    <h3>Cómo lo resuelven otros servicios</h3>
+    <table class="alt">
+      <thead><tr><th scope="col">Servicio</th><th scope="col">Qué hace</th><th scope="col">Qué se lleva ELOJO</th></tr></thead>
+      <tbody>
+      <tr><th scope="row"><a href="https://help.mubi.com/article/261-how-do-i-find-what-to-watch">MUBI</a></th><td>Selección humana, colecciones y buscador</td><td>Una selección estricta necesita una salida para quien no encaja con ella</td></tr>
+      <tr><th scope="row"><a href="https://www.cloudwards.net/how-to-use-justwatch/">JustWatch</a></th><td>Eliges tus servicios y sigues sus novedades</td><td>Preguntar por las plataformas una sola vez</td></tr>
+      <tr><th scope="row"><a href="https://letterboxd.com/about/pro/">Letterboxd Pro</a></th><td>Filtra por tus plataformas y avisa cuando llega algo de tu lista</td><td>Guardar una película vale más si sabes dónde verla</td></tr>
+      <tr><th scope="row"><a href="https://www.genbeta.com/web/stayin-responde-par-preguntas-recibe-recomendacion-pelicula-que-ver-tu-estado-animo">StayIn</a></th><td>De tres a cinco preguntas y unas tres películas (descrito en 2019)</td><td>«Ya la he visto» cabe sin romper el límite de tres</td></tr>
+      </tbody>
+    </table>
+    <p class="soft" style="margin-top:24px">Ninguno de los servicios revisados reúne selección corta, emociones y salida a la plataforma. Es una comparación hecha con páginas públicas, no un estudio de mercado.</p>
+  </div>
+</div></section>
+
+<section id="publico"><div class="w">
+  <div class="top"><h2>Dos perfiles hipotéticos que tiran en direcciones opuestas</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <p class="soft" style="margin-bottom:36px">Jorge y Silvia son protopersonas: personajes ficticios que ordenan los supuestos del proyecto. Ninguno sale de entrevistas, y sus frases están escritas para el proyecto.</p>
+  <div class="g2">
+    <div class="per"><img src="img/jorge.webp" width="122" height="172" alt="Retrato que ilustra el perfil de Jorge">
+      <div><h3>Jorge, 46 años</h3><p class="soft" style="margin-bottom:12px">Fotógrafo y divulgador</p><em>«Me gusta dedicarle tiempo a una película, que tenga trasfondo.»</em></div>
+      <ul><li><b>Busca</b> que le sorprendan y poder profundizar en cineastas e intérpretes.</li><li><b>Teme</b> dedicar tiempo a algo que no le aporte.</li><li><b>Pide al diseño</b> una ficha con contexto de verdad, sin salir de la sugerencia.</li></ul></div>
+    <div class="per"><img src="img/silvia.webp" width="126" height="171" alt="Retrato que ilustra el perfil de Silvia">
+      <div><h3>Silvia, 24 años</h3><p class="soft" style="margin-bottom:12px">Administrativa</p><em>«Cada vez me cuesta más ver una película de más de dos horas, y soy consciente.»</em></div>
+      <ul><li><b>Busca</b> decidir rápido y recuperar capacidad de atención.</li><li><b>Teme</b> las búsquedas interminables y ver algo por inercia.</li><li><b>Pide al diseño</b> pocas opciones y la duración a la vista antes de elegir.</li></ul></div>
+  </div>
+  <p class="big" style="margin-top:44px">La tensión entre ambos define la interfaz: la parte alta de la ficha es para decidir y el resto, para profundizar. Nadie tiene que leerla entera para elegir, pero está ahí para quien la quiera.</p>
+</div></section>
+
+<section><div class="w">
+  <div class="top"><h2>Lo que se sabe, lo que se supone y lo que falta por preguntar</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <div class="know">
+    <div class="y"><h3>Con respaldo o comprobado</h3><ul><li>Una lista corta y variada puede satisfacer como una larga.</li><li>El ánimo influye en el cine que apetece.</li><li>En el prototipo, las 120 combinaciones de tres emociones dan tres películas que coinciden.</li></ul></div>
+    <div class="m"><h3>Supuesto razonado</h3><ul><li>Tres es mejor que cinco.</li><li>La gente sabe nombrar lo que quiere sentir.</li><li>No tener la plataforma hace abandonar.</li></ul></div>
+    <div class="n"><h3>Sin respuesta todavía</h3><ul><li>¿Tres sugerencias se sienten como cuidado o como escasez?</li><li>¿Cómo se entiende «¿Qué necesitas?»?</li><li>¿Se percibe razonable pagar por una selección que se ve en otro sitio?</li></ul></div>
+  </div>
+  <p class="soft" style="margin-top:28px">No ha habido entrevistas ni pruebas con usuarios. Lo respaldado sale de las fuentes citadas y lo comprobado, de recorrer y medir el prototipo.</p>
+</div></section>
+
+<section id="problema"><div class="w">
+  <div class="top"><h2>El problema, después de contrastarlo</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <div class="g2">
+    <p class="big">Quien quiere ver algo distinto esta noche no necesita más títulos. Necesita un motivo para confiar en uno que no conoce y saber si puede verlo ahora.</p>
+    <div class="stackp">
+      <p>Esta definición cambia el punto de partida. El problema ya no es la cantidad de opciones, porque la investigación no permite afirmarlo. Es la falta de motivos y de información práctica en el momento de elegir.</p>
+      <p class="soft">De ahí salen tres condiciones para el diseño: cada película explica por qué está, los datos que hacen descartarla se ven antes de abrirla y la salida a la plataforma nunca sorprende.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="estrategia"><div class="w">
+  <div class="top"><h2>La propuesta cabe en tres números</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <div class="rule">
+    <div><strong>1</strong><h3>Sugerencia al día</h3><p class="soft">Sin nada que configurar. Quita la decisión de en medio.</p></div>
+    <div><strong>3</strong><h3>Películas por Afinidad</h3><p class="soft">Eliges tres emociones y recibes tres respuestas, cada una con su motivo.</p></div>
+    <div><strong>0</strong><h3>Catálogos</h3><p class="soft">Sin buscador, filas por género ni «seguir viendo». ELOJO elige y explica, no almacena.</p></div>
+  </div>
+  <div style="margin-top:clamp(48px,6vw,80px)">
+    <h3>La decisión que define el producto: ¿dónde se ve la película?</h3>
+    <p class="soft" style="margin-top:10px">Recomendar cine obliga a decidir hasta dónde acompaña ELOJO. De la respuesta dependen el recorrido, los planes y el botón más importante de la interfaz.</p>
+    <table class="alt">
+      <thead><tr><th scope="col">Alternativa</th><th scope="col">A favor</th><th scope="col">En contra</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Reproducir dentro de ELOJO</th><td>Experiencia completa y una suscripción fácil de explicar</td><td>Exige derechos y un catálogo propio, y compite de frente con las grandes</td></tr>
+      <tr class="ok"><th scope="row">Recomendar y abrir fuera (elegida)</th><td>ELOJO se concentra en lo que lo hace distinto: elegir y dar contexto</td><td>La otra plataforma puede pedir su propia suscripción, y hay que avisarlo antes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="top"><h2>Una arquitectura que se lee por color</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <p class="soft" style="margin-bottom:32px">Cada mundo tiene su color, y ese color acompaña desde el mapa hasta la pantalla. Las ramas amarillas terminan donde importa: en la película.</p>
+  <div class="map">
+    <div class="br f"><span>Sugerencia del día</span><span>Ficha</span><span>Ver en su plataforma</span></div>
+    <div class="br f"><span class="pay">Afinidad</span><span>Tres emociones</span><span>Tus plataformas</span><span>Tres películas</span><span>Ficha</span><span>Ver en su plataforma</span></div>
+    <div class="br f"><span>Para otro día</span><span>Hasta tres guardadas</span><span>Ficha</span><span>Ver en su plataforma</span></div>
+    <div class="br r"><span>Curiosidades</span><span>Artículos</span><span class="pay">Guardar artículo</span></div>
+    <div class="br e"><span>Eventos</span><span>Calendario</span><span>Información del evento</span><span>Venta en la web oficial</span></div>
+    <div class="br"><span>Perfil</span><span>Mi cuenta</span><span>Mi plan</span></div>
+    <div class="br"><span>Sobre ELOJO</span><span>Qué es</span></div>
+  </div>
+  <div class="key note"><span><i></i>Acceso gratuito</span><span><i class="o"></i>Incluido en el plan de pago, con la primera Afinidad gratis</span></div>
+</div></section>
+
+<section id="flujos"><div class="w">
+  <div class="top"><h2>De la portada a la película en dos pulsaciones</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <p class="big" style="margin-bottom:40px">Hay dos formas de llegar a una película. Una no pide nada. La otra pide tres emociones. Las dos acaban en el mismo sitio.</p>
+  <div class="g2">
+    <div style="--fc:var(--film)"><h3>Sugerencia del día</h3>
+      <ol class="flow"><li>Portada, con la película de hoy, su duración y su edad recomendada</li><li>La ficha, con el contexto y la plataforma a la vista</li><li class="hit">«Ver en Filmin» la abre fuera</li></ol>
+      <p class="soft" style="margin-top:28px">No hace falta plan ni cuenta. Si no es para esta noche, «Para otro día» la guarda gratis.</p></div>
+    <div style="--fc:var(--read)"><h3>Afinidad</h3>
+      <ol class="flow"><li>«¿Qué necesitas?», con diez emociones para elegir tres</li><li>«¿Qué plataformas tienes?», solo la primera vez y con opción de saltarla</li><li>Las tres películas juntas, con sus coincidencias</li><li>La ficha de la que más llame</li><li class="hit">Ver la elegida en su plataforma</li></ol>
+      <p class="soft" style="margin-top:28px">La primera vez es gratis. Para repetir hace falta el plan, y al contratarlo se vuelve directamente a Afinidad.</p></div>
+  </div>
+</div></section>
+
+<section id="wireframes"><div class="w">
+  <div class="top"><h2>Primero en gris, para discutir la estructura</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <div class="g2">
+    <p class="big">Los wireframes resuelven el recorrido sin fotogramas ni color. Si una pantalla no se entiende en gris, una buena imagen solo lo disimula.</p>
+    <p class="soft">Son 29 pantallas móviles navegables: las seis principales, sus estados y lo que ocurre después, como volver de la plataforma o conservar la lista.</p>
+  </div>
+  <div class="shots six w6" tabindex="0" role="group" aria-label="Wireframes de las seis pantallas principales">
+    <figure><img class="ph" src="img/w-main.webp" width="780" height="1688" loading="lazy" alt="Wireframe de la portada con la película del día"><figcaption><b>Portada</b>Un dato y dos caminos.</figcaption></figure>
+    <figure><img class="ph" src="img/w-emociones.webp" width="780" height="1688" loading="lazy" alt="Wireframe de la elección de tres emociones"><figcaption><b>Emociones</b>Diez opciones y un contador.</figcaption></figure>
+    <figure><img class="ph" src="img/w-plataformas.webp" width="780" height="1688" loading="lazy" alt="Wireframe de la pregunta por las plataformas"><figcaption><b>Plataformas</b>Una pregunta que se puede saltar.</figcaption></figure>
+    <figure><img class="ph" src="img/w-resultados.webp" width="780" height="1688" loading="lazy" alt="Wireframe de las tres películas juntas"><figcaption><b>Resultados</b>Las tres a la vez.</figcaption></figure>
+    <figure><img class="ph" src="img/w-ficha.webp" width="780" height="1688" loading="lazy" alt="Wireframe de la ficha de película"><figcaption><b>Ficha</b>Motivo, aviso y plataforma antes de la sinopsis.</figcaption></figure>
+    <figure><img class="ph" src="img/w-paraotrodia.webp" width="780" height="1688" loading="lazy" alt="Wireframe de las películas guardadas"><figcaption><b>Para otro día</b>Tres huecos, ni uno más.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="decisiones"><div class="w">
+  <div class="top"><h2>Seis dudas que dieron forma a la interfaz</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <div class="it"><h3>¿Las tres de una en una o todas a la vez?</h3><dl>
+    <div><dt>La duda</dt><dd>Pasar de una en una da protagonismo a cada fotograma, pero obliga a recordar las anteriores.</dd></div>
+    <div><dt>La decisión</dt><dd>Una vista con las tres y, desde ahí, la ficha de cada una.</dd></div>
+    <div><dt>Por qué</dt><dd>Comparar duración, edad y plataforma es más fácil con las tres delante.</dd></div></dl></div>
+  <div class="it"><h3>¿Qué hace que una película merezca salir?</h3><dl>
+    <div><dt>La duda</dt><dd>Con pocas sugerencias, una que no responde a lo que has pedido se nota mucho.</dd></div>
+    <div><dt>La decisión</dt><dd>Regla fija: cada película coincide al menos con una de tus emociones, y se ve con cuál.</dd></div>
+    <div><dt>Por qué</dt><dd>El motivo explica la propuesta sin pedir confianza a ciegas.</dd></div></dl></div>
+  <div class="it"><h3>¿Y si no tienes la plataforma?</h3><dl>
+    <div><dt>La duda</dt><dd>Descubrirlo al salir de ELOJO llega tarde.</dd></div>
+    <div><dt>La decisión</dt><dd>Preguntar una vez, de forma opcional, y decir después «La tienes en…» o «Necesitas…».</dd></div>
+    <div><dt>Por qué</dt><dd>La respuesta no cambia las películas propuestas, solo ahorra un viaje en balde.</dd></div></dl></div>
+  <div class="it"><h3>¿Y si ya la has visto?</h3><dl>
+    <div><dt>La duda</dt><dd>Volver a empezar castiga a quien más cine ve.</dd></div>
+    <div><dt>La decisión</dt><dd>«Ya la he visto» cambia esa película por otra, y se puede deshacer.</dd></div>
+    <div><dt>Por qué</dt><dd>Siguen siendo tres, y la selección se adapta sin convertirse en catálogo.</dd></div></dl></div>
+  <div class="it"><h3>¿Cómo guardar sin crear otra lista infinita?</h3><dl>
+    <div><dt>La duda</dt><dd>Una buena recomendación se pierde si no es para esta noche.</dd></div>
+    <div><dt>La decisión</dt><dd>«Para otro día», gratis y con un máximo de tres películas.</dd></div>
+    <div><dt>Por qué</dt><dd>El límite obliga a elegir también lo que se guarda. Que ayude es una hipótesis por probar.</dd></div></dl></div>
+  <div class="it"><h3>¿Cuándo hablar de dinero?</h3><dl>
+    <div><dt>La duda</dt><dd>Un aviso de pago después de elegir rompe la confianza en la recomendación.</dd></div>
+    <div><dt>La decisión</dt><dd>La invitación al plan aparece antes de elegir emociones, nunca al final.</dd></div>
+    <div><dt>Por qué</dt><dd>Nadie debería decidirse por una película para descubrir después que no puede abrirla.</dd></div></dl></div>
+</div></section>
+
+<section id="interfaz"><div class="w">
+  <div class="top"><h2>Una identidad que deja hablar al cine</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <div class="g2">
+    <p class="big">El nombre habla de paciencia, observación y exploración. El logotipo lo traduce a un gesto: la O central se abre y deja ver el lema, como un ojo.</p>
+    <p class="soft">Los fotogramas a sangre dan el tono y la tipografía se aparta. El color no decora: dice en qué parte de ELOJO estás y, en Afinidad, qué emoción has elegido.</p>
+  </div>
+</div>
+<div class="sw" style="margin-top:44px">
+  <div style="background:var(--bg);color:#fff;border-block:1px solid var(--line)"><b>Negro</b>#111113<br>La sala a oscuras</div>
+  <div style="background:var(--film)"><b>Amarillo</b>#FFFF5E<br>Películas</div>
+  <div style="background:var(--read)"><b>Azul</b>#82ECFF<br>Curiosidades</div>
+  <div style="background:var(--event)"><b>Verde</b>#76F3A8<br>Eventos</div>
+  <div style="background:var(--stop)"><b>Rojo</b>#FF5555<br>Atención</div>
+</div>
+<div class="w type" style="margin-top:44px"><div class="g2"><div><p class="s">CANINO</p><p class="soft" style="margin-top:12px">Satoshi para títulos de película, botones y mensajes clave.</p></div><div><p class="n">Una madre soltera lucha por criar a su hijo.</p><p class="soft" style="margin-top:12px">Neue Montreal para los textos de lectura y apoyo.</p></div></div></div>
+</section>
+
+<section><div class="w">
+  <div class="top"><h2>Las mismas seis pantallas, con la luz encendida</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <div class="g2">
+    <p class="big">La alta fidelidad respeta la estructura de los wireframes y le suma carácter: el fotograma marca el tono, el amarillo nombra las películas y cada emoción lleva su color hasta el resultado.</p>
+    <p class="soft">La portada desenfoca el fotograma del día, que se descubre al entrar en la ficha. Crea curiosidad sin esconder lo útil: el título, la duración y la edad están a la vista.</p>
+  </div>
+  <div class="shots six" tabindex="0" role="group" aria-label="Las seis pantallas principales en alta fidelidad">
+    <figure><img class="ph" src="img/portada.webp" width="786" height="1704" loading="lazy" alt="Portada con la película del día, Canino, 93 minutos y aviso de mayores de 18"><figcaption><b>Portada</b>El fotograma, todavía velado.</figcaption></figure>
+    <figure><img class="ph" src="img/emociones.webp" width="786" height="1704" loading="lazy" alt="Elección de emociones: Compasión, Satisfacción y Tristeza"><figcaption><b>Emociones</b>Cada elección toma un color.</figcaption></figure>
+    <figure><img class="ph" src="img/plataformas.webp" width="786" height="1704" loading="lazy" alt="Pregunta por las plataformas, con Filmin y MUBI marcadas"><figcaption><b>Plataformas</b>Filas amplias, fáciles de pulsar.</figcaption></figure>
+    <figure><img class="ph" src="img/res.webp" width="786" height="1704" loading="lazy" alt="Las tres películas juntas: Mommy, Old Boy y El odio"><figcaption><b>Resultados</b>El color dice con qué coincide.</figcaption></figure>
+    <figure><img class="ph" src="img/mommy.webp" width="786" height="1704" loading="lazy" alt="Ficha de Mommy, que coincide con Compasión y Tristeza"><figcaption><b>Ficha</b>La imagen a sangre y el texto a salvo.</figcaption></figure>
+    <figure><img class="ph" src="img/otro.webp" width="786" height="1704" loading="lazy" alt="Películas guardadas: Mommy y El odio"><figcaption><b>Para otro día</b>Dónde verla, también aquí.</figcaption></figure>
+  </div>
+  <p class="note" style="margin-top:8px">Pantallas del prototipo. Los créditos de las imágenes están al final.</p>
+</div></section>
+
+<section><div class="w">
+  <div class="top"><h2>La opinión se ve antes de leerse</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <div class="g2">
+    <div>
+      <div class="punt" id="punt"><strong role="img" aria-label="Mommy: 4,4 de 5, nota media del público"><span aria-hidden="true">4,4</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 1.2 3.2 7.3 7.9.8-6 5.3 1.8 7.8L12 18.3l-6.9 4.1 1.8-7.8-6-5.3 7.9-.8z"/></svg></strong>
+        <div class="bs" role="img" aria-label="Reparto de 1.227 críticas. 0 o 1 estrella: 97. 2 estrellas: 80. 3 estrellas: 118. 4 estrellas: 426. 5 estrellas: 506."><i style="height:19.2%"></i><i style="height:15.8%"></i><i style="height:23.3%"></i><i style="height:84.2%"></i><i style="height:100.0%"></i></div>
+        <p class="note">Mommy en <a href="https://www.allocine.fr/film/fichefilm-223002/critiques/spectateurs/">AlloCiné</a>, diciembre de 2026: 23.886 notas y 1.227 críticas en barras.</p></div>
+      <div class="stackp">
+        <p class="big">Una media esconde el desacuerdo. Por eso la nota va junto a su reparto, y las barras crecen al aparecer para llevar la mirada a su forma.</p>
+        <p class="soft">Los datos son del público de AlloCiné y la fuente está a la vista. ELOJO no tiene una comunidad que puntúe, así que no la simula.</p>
+        <h3 style="margin-top:1.6em">El cristal mantiene presente la película</h3>
+        <p class="soft">La cabecera, las pestañas y las ventanas dejan ver el fotograma desenfocado. Si alguien prefiere menos transparencia, el fondo pasa a ser sólido.</p>
+      </div>
+    </div>
+    <div class="duo">
+      <figure><img class="ph" src="img/critica.webp" width="786" height="1704" loading="lazy" alt="Pestaña Crítica de Mommy, con la nota, las barras y citas de prensa"><figcaption><b>Crítica</b>Las pestañas siguen a mano mientras lees.</figcaption></figure>
+      <figure><img class="ph" src="img/actor.webp" width="786" height="1704" loading="lazy" alt="Ficha de Anne Dorval pegada abajo, con la película desenfocada detrás"><figcaption><b>Reparto y dirección</b>La ficha sale desde abajo, sin abandonar la película.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="top"><h2>Los estados que sostienen la confianza</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <div class="st3">
+    <figure><img class="ph" src="img/aviso.webp" width="786" height="1704" loading="lazy" alt="Ficha de Canino con el aviso de contenido sensible desplegado"><h3>Avisar sin destripar</h3><p class="soft">La edad se ve siempre. El detalle del contenido sensible se abre solo si lo pides, y no cuenta la trama.</p></figure>
+    <figure><img class="ph" src="img/cambio.webp" width="786" height="1704" loading="lazy" alt="Resultados tras marcar El odio como vista: aviso con la opción Deshacer"><h3>Cambiar y poder volver</h3><p class="soft">Al marcar una película como vista, entra otra que también coincide. El aviso nombra las dos y deja deshacer.</p></figure>
+    <figure><img class="ph" src="img/limite.webp" width="786" height="1704" loading="lazy" alt="Aviso al intentar guardar una cuarta película, con la opción de quitar una"><h3>Un límite con salida</h3><p class="soft">Con tres guardadas, la cuarta no se rechaza sin más: eliges cuál sale o lo dejas como está.</p></figure>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="top"><h2>La recomendación no termina al salir</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <p class="big" style="margin-bottom:44px">La película se ve en otro sitio, así que ELOJO no sabe qué ha pasado. Tres momentos resuelven esa distancia sin convertirla en vigilancia ni en insistencia.</p>
+  <div class="st3">
+    <figure><img class="ph" src="img/vuelta.webp" width="786" height="1704" loading="lazy" alt="Portada con la pregunta «¿Has visto El odio?» y tres respuestas: sí, otro día y no era para mí"><h3>Al volver, una sola pregunta</h3><p class="soft">Aparece como pronto una hora después y solo una vez. Se puede ignorar, y las tres respuestas se deshacen. «No era para mí» retira esa película, sin prometer que ELOJO aprende tus gustos.</p></figure>
+    <figure><img class="ph" src="img/cuenta.webp" width="786" height="1704" loading="lazy" alt="Tras guardar El odio, oferta de cuenta gratis con la opción Seguir sin cuenta"><h3>Guardar antes que registrarse</h3><p class="soft">La película ya está guardada cuando se ofrece la cuenta gratuita. Se explica qué se pierde sin ella, y decir que no te deja en la ficha, con el botón para verla a mano.</p></figure>
+    <figure><img class="ph" src="img/evento.webp" width="786" height="1704" loading="lazy" alt="Ficha de la Berlinale con la fecha de venta y un enlace a berlinale.de"><h3>Eventos sin taquilla propia</h3><p class="soft">Vender entradas alejaría a ELOJO de lo que hace bien. La ficha enlaza a la web oficial y dice si hay venta, desde cuándo o si aún no se ha anunciado.</p></figure>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="top"><h2>En escritorio, cada decisión tiene su módulo</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <div class="g2" style="margin-bottom:44px">
+    <p class="big">Una retícula de borde a borde, separada por líneas finas, reparte la pantalla según la importancia de cada cosa. Lo que más pesa ocupa más.</p>
+    <p class="soft">Las secciones quedan a la vista en la cabecera y las alturas se ajustan a la ventana. En móvil no hay módulos: manda el orden de lectura.</p>
+  </div>
+  <div class="pc mod" style="margin-top:0">
+    <figure><span class="lap"><span class="scr"><img src="img/pc-inicio.webp" width="2160" height="1350" loading="lazy" alt="Portada en escritorio: lema, Canino como película del día, Afinidad y Premios Goya"></span><span class="base"></span></span><figcaption><b>Portada</b>La película de hoy ocupa toda la altura. Afinidad y el próximo evento se leen después.</figcaption></figure>
+    <figure><span class="lap"><span class="scr"><img src="img/pc-res.webp" width="2160" height="1350" loading="lazy" alt="Mommy, Old Boy y El odio en tres columnas, con dirección, duración, edad, coincidencias y plataforma alineadas"></span><span class="base"></span></span><figcaption><b>Resultados</b>Cada dato comparte fila en las tres películas, así que comparar es mirar en horizontal.</figcaption></figure>
+    <figure><span class="lap"><span class="scr"><img src="img/pc-dia.webp" width="2160" height="1350" loading="lazy" alt="Ficha de Canino en escritorio, con el fotograma a la izquierda y los datos sobre amarillo a la derecha"></span><span class="base"></span></span><figcaption><b>Ficha</b>Imagen, decisión y datos, cada uno en su columna.</figcaption></figure>
+  </div>
+  <div class="pc mix" style="margin-top:24px">
+    <figure><span class="lap"><span class="scr"><img src="img/pc-afi.webp" width="2160" height="1350" loading="lazy" alt="Elección de emociones en escritorio, con Compasión, Satisfacción y Tristeza a todo color"></span><span class="base"></span></span><figcaption><b>Afinidad</b>Cada emoción es un módulo entero, fácil de encontrar y de pulsar.</figcaption></figure>
+    <figure class="tab"><img src="img/tab-res.webp" width="1152" height="1536" loading="lazy" alt="Las tres películas de Afinidad en tableta, en dos columnas"><figcaption><b>Tableta</b>Sin módulos: las tarjetas van en dos columnas.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="sistema"><div class="w">
+  <div class="top"><h2>Un sistema para que cada pantalla hable igual</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <div class="g2">
+    <div class="demo">
+      <h3>El gesto propio: de rectángulo a píldora</h3>
+      <p class="soft">Lo que puedes elegir tiene esquinas rectas. Al elegirlo se redondea y toma color, así que el estado se entiende también por la forma. En escritorio llena su módulo. Pruébalo: caben tres.</p>
+      <div role="group" aria-label="Emociones de muestra, elige hasta tres" id="demo"><button type="button">Optimismo</button><button type="button">Diversión</button><button type="button">Compasión</button><button type="button">Nostalgia</button><button type="button">Tristeza</button><button type="button">Miedo</button></div>
+      <p class="note" role="status" id="cuenta"></p>
+    </div>
+    <ul class="regs">
+      <li><h3>El color tiene un trabajo</h3><p class="soft">Amarillo para películas, azul para artículos y verde para eventos. La única excepción es Afinidad, donde marca el orden en que eliges.</p></li>
+      <li><h3>El rojo se reserva</h3><p class="soft">Solo aparece en +18, errores y cerrar sesión. Si también invitara a pulsar, dejaría de avisar.</p></li>
+      <li><h3>Oscuro para descubrir, claro para gestionar</h3><p class="soft">El cine se elige a oscuras. Los planes, el pago y el perfil van sobre blanco.</p></li>
+      <li><h3>Tres es un límite del sistema</h3><p class="soft">Ningún componente sirve para montar un catálogo. La estrategia también se defiende desde las piezas.</p></li>
+    </ul>
+  </div>
+  <p class="soft" style="margin-top:36px">Estas reglas, junto con los estilos, los componentes y sus estados, están documentadas y montadas en Figma.</p>
+</div></section>
+
+
+<section id="design-system"><div class="w">
+  <div class="top"><h2>El design system, pieza a pieza</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <div class="g2" style="margin-bottom:clamp(36px,5vw,56px)">
+    <p class="big">El sistema existe para que decidir sea rápido y para que el cine tenga el protagonismo. Cada pieza tiene sus estados, su tema oscuro y claro, y una regla de uso escrita.</p>
+    <p class="soft">Colores con función, dos familias tipográficas, una escala de espacio, tres radios, estados comunes a todo lo que se pulsa y 19 iconos propios. Documentado pieza a pieza y montado en Figma.</p>
+  </div>
+  <ul class="dsp">
+    <li><h3>Pocas opciones, bien contadas</h3><p class="soft">Una sugerencia, tres resultados, tres guardadas. Ningún componente sirve para montar un catálogo.</p></li>
+    <li><h3>El fotograma manda</h3><p class="soft">Negro alrededor, texto grande encima y un solo botón principal.</p></li>
+    <li><h3>El color dice dónde estás</h3><p class="soft">No decora ni se elige por gusto.</p></li>
+    <li><h3>Todo se explica</h3><p class="soft">Un botón inactivo dice qué falta; un error dice cómo se arregla; un enlace que sale de ELOJO lo avisa.</p></li>
+  </ul>
+  <div class="tok">
+    <div><h3>Espacio</h3><div class="steps"><span><i style="--s:4px"></i>4</span><span><i style="--s:8px"></i>8</span><span><i style="--s:12px"></i>12</span><span><i style="--s:16px"></i>16</span><span><i style="--s:24px"></i>24</span><span><i style="--s:32px"></i>32</span><span><i style="--s:48px"></i>48</span><span><i style="--s:56px"></i>56</span><span><i style="--s:72px"></i>72</span></div><p class="note" style="margin-top:14px">De esp-1 a esp-9. Dentro de una tarjeta, 12; entre secciones, 56 y 72.</p></div>
+    <div><h3>Formas</h3><div class="rad"><span style="border-radius:3px">Elegir</span><span style="border-radius:99px;background:#fff;color:#111">Elegido</span><span style="border-radius:12px">Panel</span></div><p class="note" style="margin-top:14px">Rectángulo para lo que se puede elegir, píldora para lo que se pulsa o ya está elegido, 12 px para lo que flota.</p></div>
+    <div><h3>Estados</h3><p class="soft">Puntero, pulsado, foco, elegido, inactivo, cargando, error y vacío. El foco nunca se quita y el inactivo explica qué falta.</p></div>
+  </div>
+  <div class="dsg">
+    <figure class="full"><img src="ds/boton.webp" loading="lazy" alt="Componente Botón de ELOJO con sus estados"><figcaption><b>Botón</b>Principal y secundario, en oscuro y claro. El de eventos va en verde y el rojo solo cierra sesión.</figcaption></figure>
+    <figure><img src="ds/selectoremociones.webp" loading="lazy" alt="Componente Selector de emociones de ELOJO con sus estados"><figcaption><b>Selector de emociones</b>El gesto propio: de rectángulo a píldora. Con tres elegidas, el resto queda inactivo.</figcaption></figure>
+    <figure><img src="ds/dondever.webp" loading="lazy" alt="Componente Dónde verla de ELOJO con sus estados"><figcaption><b>Dónde verla</b>Dice antes de salir si la tienes o qué necesitas, y avisa de que se abre fuera.</figcaption></figure>
+    <figure><img src="ds/puntuacion.webp" loading="lazy" alt="Componente Puntuación de ELOJO con sus estados"><figcaption><b>Puntuación</b>La nota junto a su reparto, con la fuente y la fecha a la vista.</figcaption></figure>
+    <figure><img src="ds/avisopregunta.webp" loading="lazy" alt="Componente Pregunta al volver de ELOJO con sus estados"><figcaption><b>Pregunta al volver</b>Una sola pregunta, sin insistir, cuando vuelves de la plataforma.</figcaption></figure>
+    <figure><img src="ds/contenidosensible.webp" loading="lazy" alt="Componente Contenido sensible de ELOJO con sus estados"><figcaption><b>Contenido sensible</b>Avisa sin destripar: se abre solo si quieres leerlo.</figcaption></figure>
+    <figure><img src="ds/avisodeshacer.webp" loading="lazy" alt="Componente Aviso con deshacer de ELOJO con sus estados"><figcaption><b>Aviso con deshacer</b>Cada cambio se puede deshacer al momento.</figcaption></figure>
+    <figure><img src="ds/pestanas.webp" loading="lazy" alt="Componente Pestañas de ELOJO con sus estados"><figcaption><b>Pestañas</b>Sinopsis, crítica y premios, con cristal sobre el fotograma.</figcaption></figure>
+    <figure><img src="ds/casilla.webp" loading="lazy" alt="Componente Casilla de ELOJO con sus estados"><figcaption><b>Casilla</b>Para las plataformas, con el amarillo como marca.</figcaption></figure>
+    <figure><img src="ds/etiqueta.webp" loading="lazy" alt="Componente Etiquetas de ELOJO con sus estados"><figcaption><b>Etiquetas</b>Temas con borde; emociones con el color del orden en que se eligen.</figcaption></figure>
+    <figure><img src="ds/edad.webp" loading="lazy" alt="Componente Edad de ELOJO con sus estados"><figcaption><b>Edad</b>El rojo solo aparece en +18.</figcaption></figure>
+    <figure class="full"><img src="ds/cabecera.webp" loading="lazy" alt="Componente Cabecera de ELOJO con sus estados"><figcaption><b>Cabecera</b>Sobre fotograma, con cristal al desplazar, y con las secciones a la vista en escritorio.</figcaption></figure>
+    <figure><img src="ds/campo.webp" loading="lazy" alt="Componente Campo de ELOJO con sus estados"><figcaption><b>Campo</b>Cada error dice cómo se arregla.</figcaption></figure>
+    <figure><img src="ds/tarjetaplan.webp" loading="lazy" alt="Componente Planes de ELOJO con sus estados"><figcaption><b>Planes</b>Se paga por el criterio, no por la película. La única superficie amarilla.</figcaption></figure>
+    <figure class="full"><img src="ds/iconos.webp" loading="lazy" alt="Componente Iconos de ELOJO con sus estados"><figcaption><b>Iconos</b>19 propios, de línea de 1,5 px. «Fuera» indica siempre que se sale de ELOJO.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="iteraciones"><div class="w">
+  <div class="top"><h2>Lo que cambió al recorrerlo y medirlo</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <p class="big">Sin usuarios todavía, las iteraciones salen de recorrer cada pantalla y de comprobar las reglas del propio producto.</p>
+  <table class="alt">
+    <thead><tr><th scope="col">Qué apareció</th><th scope="col">Qué se cambió</th><th scope="col">Cómo quedó</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">En 39 de las 120 combinaciones de emociones, alguna película no coincidía con ninguna</th><td>La selección creció con seis títulos y la coincidencia pasó a ser una regla</td><td>Las 120 combinaciones dan tres películas que coinciden</td></tr>
+    <tr><th scope="row">Los primeros 12 wireframes terminaban al abrir la plataforma</th><td>Se diseñaron la vuelta, la cuenta al guardar y la salida a la web de cada evento</td><td>17 pantallas más, revisadas en gris antes de darles color</td></tr>
+    <tr><th scope="row">Con la pregunta al volver abierta, el título de la portada bajaba a 4,8:1 de contraste</th><td>El fotograma se oscurece algo más solo en ese estado</td><td>12,3:1 con los fotogramas actuales</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="accesibilidad"><div class="w">
+  <div class="top"><h2>El texto se lee sobre cualquier fotograma</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <div class="g2 b">
+    <div><div class="bars" id="bars"></div><p class="note" style="margin-top:22px">La línea blanca marca 4,5:1, el mínimo AA para texto normal. Cada valor es el punto más desfavorable, medido por píxeles en las pantallas móviles.</p></div>
+    <div class="stackp">
+      <p class="big">El amarillo, el azul y el verde sobre negro superan 13:1. El reto está en los fotogramas claros, como el de Mommy.</p>
+      <p>El degradado negro protege la zona de lectura sea cual sea la imagen. En la portada y las cuatro fichas de película medidas, el texto que descansa sobre la imagen no baja de 10,7:1.</p>
+      <p class="soft">Una revisión automática con axe-core no detecta fallos en 34 estados revisados, entre móvil, tableta y escritorio, y ninguno se desborda a 320 px de ancho. Eso no equivale a ser accesible: falta probarla con lector de pantalla y con personas que lo usen a diario.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="plans"><div class="w">
+  <div class="top"><h2>Se paga por el criterio, no por la película</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <div class="g2">
+    <div class="stackp"><p class="big">Si la película se ve fuera, cobrar por reproducirla no tiene sentido. El valor de ELOJO está en elegir bien, así que el plan de pago se presenta por Afinidad.</p><p>Pagar nunca da más resultados. Afinidad enseña tres películas a todo el mundo, porque el valor está en la selección y no en la cantidad. Guardar películas para otro día también es gratis.</p><p>Tampoco promete descuentos ni ventajas en eventos, porque exigirían acuerdos que no existen.</p></div>
+    <div class="pl"><div><h3>Gratis, 0&nbsp;€</h3><ul><li>Sugerencia del día</li><li>Ficha y enlace para verla</li><li>Tres películas para otro día, con o sin cuenta</li><li>Lectura de artículos</li><li>La primera Afinidad, completa y sin tarjeta</li></ul></div><div><h3>Plan de pago, 2,99&nbsp;€ al mes*</h3><ul><li>Todo lo gratuito</li><li>Afinidad siempre que quieras</li><li>Guardar artículos</li></ul></div><p class="note" style="grid-column:1/-1">*Precio de partida para el prototipo. Es una hipótesis sin validar.</p></div>
+  </div>
+  <table class="alt">
+    <thead><tr><th scope="col">Ruta comparada</th><th scope="col">A favor</th><th scope="col">En contra</th></tr></thead>
+    <tbody>
+    <tr class="ok"><th scope="row">Afinidad de pago (elegida)</th><td>Cobra por la función que distingue a ELOJO y no depende de acuerdos</td><td>Es otra cuota, además de la plataforma donde se ve la película</td></tr>
+    <tr><th scope="row">Todo abierto, con socios</th><td>Nadie encuentra un bloqueo en el recorrido</td><td>Necesita una comunidad que ELOJO aún no tiene</td></tr>
+    <tr><th scope="row">Ciclos guiados de pago único</th><td>Sin suscripción, y se pueden regalar</td><td>Exige crear contenido de forma continua</td></tr>
+    </tbody>
+  </table>
+</div></div>
+
+<section id="resultado"><div class="w">
+  <div class="top"><h2>Dónde está el proyecto hoy</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <ul class="out">
+    <li><span class="st a">Hecho</span><p><b>Concepto, marca, investigación documental, sitemap, flujos y wireframes.</b></p></li>
+    <li><span class="st a">Hecho</span><p><b>Prototipo navegable en alta fidelidad,</b> en móvil, tableta y escritorio, con una selección de diez películas.</p></li>
+    <li><span class="st a">Hecho</span><p><b>Sistema de diseño</b> documentado y montado en Figma.</p></li>
+    <li><span class="st b">Pendiente</span><p><b>Permisos de imagen.</b> Los fotogramas ilustran un concepto y pertenecen a sus titulares. Un producto real necesitaría su licencia.</p></li>
+    <li><span class="st c">Sin validar</span><p><b>Todo lo que depende de personas reales:</b> si se decide antes, si se entiende Afinidad y si 2,99&nbsp;€ parece razonable.</p></li>
+  </ul>
+</div></section>
+
+<section><div class="w">
+  <div class="top"><h2>Lo que deja el proyecto y lo que viene después</h2><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l21 21M23 5v18H5"/></svg></div>
+  <div class="g2">
+    <div class="stackp"><p class="big">Ofrecer menos opciones obliga a tomar más decisiones.</p>
+    <p>Quitar el catálogo y el buscador simplifica la pantalla, pero traslada la responsabilidad a la selección. Por eso cada resultado enseña su motivo, su duración, su edad recomendada y dónde se ve.</p>
+    <p>Separar lo comprobado de lo supuesto también ordena el trabajo: deja claro qué hay que preguntar primero.</p></div>
+    <div><h3>Siguientes pasos</h3><ol class="next">
+      <li>Probar el recorrido con cinco personas, mezclando gente muy cinéfila y gente que ve poco cine independiente.</li>
+      <li>Pedirles una película para esta noche y observar dónde dudan, sin ayudar.</li>
+      <li>Comparar «¿Qué necesitas?» con «¿Qué quieres sentir?».</li>
+      <li>Averiguar qué hacen hoy con una recomendación que les interesa y no ven ese día.</li>
+      <li>Comprobar si la pregunta al volver de la plataforma ayuda o molesta.</li>
+    </ol></div>
+  </div>
+</div></section>
+
+</main>
+<footer><div class="w"><p class="note">ELOJO es un proyecto ficticio de portfolio. Las películas, marcas y plataformas citadas pertenecen a sus titulares y aparecen solo como ejemplo, sin relación con el proyecto.</p>
+<h2 class="cr">Créditos de las imágenes</h2>
+<ul class="note crl"><li>Fotogramas de Canino, Mommy, Old Boy y El odio: derechos de sus productoras y distribuidoras.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:MKr354229_Berlinale_Palast.jpg">Berlinale Palast</a>, de Martin Kraft, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Recortada.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Anne_Dorval_-_TIFF_2009_(cropped).JPG">Anne Dorval</a>, de Mathew5000, con recorte de RanZag, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es">CC BY-SA 3.0</a>. Recortada de nuevo.</li></ul></div></footer>
+
+<script>{
+const d=[['Mommy, dirección',10.7],['Canino, año y duración',11.6],['Portada con la pregunta al volver, título',12.3],['El odio, título',12.4],['Old Boy, título',13.8],['Portada, título',15.6]];
+document.getElementById('bars').innerHTML=d.map(([n,v])=>`<div><span class="l"><span>${n}</span><b>${String(v).replace('.',',')}:1</b></span><span class="t"><i style="width:${v/16*100}%"></i></span></div>`).join('');
+document.querySelectorAll('.alt').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.rows].slice(1).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))});
+const as=[...document.querySelectorAll('nav a')],ss=as.map(a=>document.querySelector(a.hash));
+const list=document.querySelector('nav ul');let cur;
+const upd=()=>{let k=-1;ss.forEach((s,i)=>{if(s.getBoundingClientRect().top<140)k=i});if(k===cur)return;cur=k;as.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));if(k>=0)list.scrollTo({left:as[k].offsetLeft-list.offsetLeft-60})};
+const db=[...document.querySelectorAll('#demo button')],sel=[db[2],db[4]],hue=['film','event','read'];
+const pin=m=>{db.forEach(b=>{const k=sel.indexOf(b);b.setAttribute('aria-pressed',k>=0);k>=0&&b.style.setProperty('--c',`var(--${hue[k]})`)});document.getElementById('cuenta').textContent=m||`${sel.length} de 3 elegidas`};
+db.forEach(b=>b.onclick=()=>{const k=sel.indexOf(b);if(k>=0)sel.splice(k,1);else if(sel.length>2)return pin('Ya tienes 3. Pulsa una de las elegidas para cambiarla.');else sel.push(b);pin()});pin();
+const pt=document.getElementById('punt');if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window){pt.classList.add('off');new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){pt.classList.remove('off');o.disconnect()}},{threshold:.6}).observe(pt)}
+addEventListener('scroll',upd,{passive:true});upd();
+}</script>
+</body></html>
