@@ -146,6 +146,21 @@ const Version = (() => {
     return box;
   }
 
+  // Bloque de un capítulo, en orden: párrafo, lista o imagen (con versión para móvil)
+  function items(list) {
+    const l = el('dl', `ch-items${list.length % 3 === 0 ? ' is-3' : ''}`);
+    list.forEach((it) => { const d = el('div'); d.append(el('dt', '', it.t)); [].concat(it.d).forEach((t) => d.append(el('dd', '', t))); l.append(d); });
+    return l;
+  }
+  function block(x, title) {
+    if (x.p) return el('p', `ch-text${x.big ? ' is-big' : ''}`, x.p);
+    if (x.items) return items(x.items);
+    const f = el('figure', 'ch-fig'); const im = image(x.image, x.alt || title); im.loading = 'lazy';
+    if (x.imageMobile) { const pic = el('picture'), so = el('source'); so.media = '(max-width: 700px)'; so.srcset = R(x.imageMobile); pic.append(so, im); f.append(pic); } else f.append(im);
+    if (x.caption) f.append(el('figcaption', '', x.caption));
+    return f;
+  }
+
   // Capítulo de un caso narrado: etiqueta, titular, texto, lista y una imagen o un visor
   function chapter(c, title) {
     const s = el('section', 'case-ch');
@@ -157,6 +172,7 @@ const Version = (() => {
       c.items.forEach((it) => { const d = el('div'); d.append(el('dt', '', it.t), el('dd', '', it.d)); l.append(d); });
       s.append(l);
     }
+    if (c.blocks) c.blocks.forEach((x) => s.append(block(x, title)));
     if (c.image) { const f = el('figure', 'ch-fig'); const im = image(c.image, c.alt || `${title}: ${c.label || ''}`);
       if (c.imageMobile) { const pic = el('picture'), so = el('source'); so.media = '(max-width: 700px)'; so.srcset = R(c.imageMobile); pic.append(so, im); f.append(pic); } else f.append(im); if (c.caption) f.append(el('figcaption', '', c.caption)); s.append(f); }
     if (c.viewer) s.append(c.viewer.type === 'paginas' ? pages(c.viewer, title) : tabs(c.viewer, title));
@@ -188,5 +204,5 @@ const Version = (() => {
     return body;
   }
 
-  return { name, isPortfolio, apply, render, renderCase, ready(fn) { open = (id, b) => { const p = cases.find((x) => x.id === id); if (p && p.case.href) { location.href = R(p.case.href); return; } fn(id, b); }; } };
+  return { name, isPortfolio, apply, render, renderCase, ready(fn) { open = fn; } };
 })();

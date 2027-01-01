@@ -123,3 +123,14 @@ html[data-version="portfolio"] .work { padding-top: clamp(80px, 14vh, 150px); }
 
 html.anim .quick-btn { opacity: 0; transition: opacity .9s ease .3s; }
 html.anim.is-loaded .quick-btn { opacity: 1; }
+
+/* Bloques de capítulo y caso en negro (case.theme: "dark") */
+.case-ch .ch-text.is-big { font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.42; letter-spacing: -.015em; color: var(--ink); max-width: 46ch; }
+.ch-items dd + dd { margin-top: 6px; }
+.case-ch .ch-fig + .ch-text, .case-ch .ch-fig + .ch-items { margin-top: 22px; }
+.project-view.is-dark { --bg: #000; --ink: #fff; --muted: #9b9b9e; --line: #333336; background: #000; color: #fff; }
+.project-view.is-dark .pv-media figure { background: none; }
+.project-view.is-dark .case-ch .ch-text { color: #c9c9cb; }
+.project-view.is-dark .case-ch .ch-text.is-big { color: #fff; }
+.project-view.is-dark .ch-items dd { color: #c9c9cb; }
+.project-view.is-dark .ch-fig figcaption { color: #9b9b9e; }

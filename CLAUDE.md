@@ -10,7 +10,7 @@ No es programador: explícale los pasos técnicos con calma y en orden, y pídel
 - **Repositorio:** `pablomrt91-lang/pablomrt91-lang.github.io`, rama `main`.
   Se publica con GitHub Pages ("Deploy from a branch", `main` / root) y lleva `.nojekyll`.
 - **Tecnología:** web estática en HTML, CSS y JS sin frameworks, sin proceso de compilación.
-  - `index.html`: estructura. Los recursos llevan `?v=N` para saltarse la caché (ahora `?v=95`). Hay que subir el número cada vez que cambien `styles.css` o `script.js`.
+  - `index.html`: estructura. Los recursos llevan `?v=N` para saltarse la caché (ahora `?v=96`). Hay que subir el número cada vez que cambien `styles.css` o `script.js`.
   - `styles.css`: estilos.
   - `script.js`: pinta todo a partir de `content.json`. Incluye las animaciones, el visor con zoom y la foto de la intro que cae.
   - `content.json`: todo el contenido, con `site` (cabecera, about, pie…) y `projects`.

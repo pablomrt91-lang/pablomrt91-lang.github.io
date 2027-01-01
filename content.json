@@ -268,205 +268,579 @@
         "result": "Concepto, marca, investigación documental, wireframes, prototipo navegable en móvil, tableta y escritorio, y sistema de diseño en Figma. El siguiente paso es probarlo con cinco personas.",
         "chapters": [
           {
-            "label": "El punto de partida",
+            "label": "ELOJO",
+            "title": "Diseñar menos opciones para decidir mejor",
+            "blocks": [
+              {
+                "p": "ELOJO recomienda pocas películas de cine independiente y explica por qué. Este case study recorre el camino completo: de la investigación al wireframe y del wireframe a la alta fidelidad.",
+                "big": true
+              },
+              {
+                "image": "images/elojo/c/s0.webp",
+                "imageMobile": "images/elojo/c/s0-m.webp",
+                "alt": "Diseñar menos opciones para decidir mejor"
+              }
+            ]
+          },
+          {
+            "label": "Contexto",
+            "title": "La ficha del proyecto",
+            "blocks": [
+              {
+                "p": "ELOJO propone una película al día, o un máximo de tres según lo que necesitas en ese momento. Añade el contexto para apreciarla y te lleva a la plataforma donde verla.",
+                "big": true
+              },
+              {
+                "p": "Es un proyecto ficticio. No hay empresa, catálogo contratado ni acuerdos con las plataformas que aparecen en las pantallas."
+              },
+              {
+                "items": [
+                  {
+                    "t": "Título",
+                    "d": "ELOJO"
+                  },
+                  {
+                    "t": "Género",
+                    "d": "Concepto de producto digital"
+                  },
+                  {
+                    "t": "Formato",
+                    "d": "Plataforma web, diseñada primero en móvil"
+                  },
+                  {
+                    "t": "Entregables",
+                    "d": "Marca, investigación documental, sitemap, flujos, wireframes, prototipo y sistema de diseño"
+                  },
+                  {
+                    "t": "Público",
+                    "d": "De quien empieza a quien ya sabe mucho de cine"
+                  },
+                  {
+                    "t": "Estado",
+                    "d": "Prototipo navegable y sistema de diseño"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "title": "Elegir película también es parte de verla",
-            "text": [
-              "Concepto propio: una película al día, o tres según lo que necesitas, con contexto y enlace a donde verla."
+            "blocks": [
+              {
+                "p": "A veces la noche empieza buscando qué ver. Entre comparar, dudar y volver atrás se va el rato, y el cine menos conocido compite con el que ya se promociona solo.",
+                "big": true
+              },
+              {
+                "p": "Ese es el punto de partida del proyecto, no una conclusión. La investigación documental sirvió para ver qué parte se sostiene y qué parte sigue siendo una apuesta."
+              },
+              {
+                "items": [
+                  {
+                    "t": "El reto",
+                    "d": "¿Cómo ayudar a alguien a descubrir una película que no conoce, en poco tiempo y con motivos suficientes para darle una oportunidad?"
+                  },
+                  {
+                    "t": "Lo difícil",
+                    "d": "Si ofreces muy poco, cada sugerencia tiene que ganarse la confianza. Con una sola película en pantalla, un dato equivocado o un texto ilegible pesa mucho más que en una parrilla de cien."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Tres objetivos y cómo comprobar si se cumplen",
+            "blocks": [
+              {
+                "image": "images/elojo/c/s1.webp",
+                "imageMobile": "images/elojo/c/s1-m.webp",
+                "alt": "ObjetivoQué significa en el productoQué medir en un test Decidir con menos esfuerzoUna sugerencia, o tres como máximoTiempo desde que se entra hasta que se abre una película Descubrir otro cineSelección cuidada, alejada de las grandes produccionesCuántas sugerencias eran desconocidas y aun así interesan Entender lo que se veSinopsis, crítica, premios y artículosSi la persona sabe explicar por qué le han propuesto esa película"
+              },
+              {
+                "p": "Son criterios de medición propuestos. Todavía no hay resultados."
+              }
             ]
           },
           {
             "label": "Investigación",
-            "title": "Lo que dicen los datos",
-            "items": [
+            "title": "Qué dice la investigación publicada",
+            "blocks": [
               {
-                "t": "5 ≈ 20",
-                "d": "Cinco películas variadas satisfacen casi igual que veinte → pocas, pero distintas."
+                "p": "La investigación documental reúne estudios, datos de consumo y otros servicios. Unas fuentes apoyan la idea y otras obligan a matizarla.",
+                "big": true
               },
               {
-                "t": "14 min",
-                "d": "Tiempo medio buscando qué ver → una sugerencia lista al entrar."
+                "image": "images/elojo/c/s2.webp",
+                "imageMobile": "images/elojo/c/s2-m.webp",
+                "alt": "Una lista corta puede bastar si es variadaEn un estudio de 2016 sobre recomendación de cine, con 159 participantes, cinco películas diversas satisficieron más o menos igual que veinte. Probó cinco, no tres.Pocas películas, pero distintas entre sí. «Menos es mejor» no es una leyUn metaanálisis de 50 experimentos encontró un efecto medio casi nulo del exceso de opciones, con grandes diferencias entre estudios.El límite de tres no se defiende solo: cada película tiene que justificar su sitio. Buscar qué ver lleva tiempoGracenote calcula 14 minutos de media. La encuesta no incluye España, y la emp"
               },
               {
-                "t": "34 %",
-                "d": "Hogares con una sola plataforma de pago → decir antes si puedes verla."
+                "p": "En amarillo, lo que cada dato aporta al diseño. Del metaanálisis, los estudios de 2008 y el de 2025 solo se consultó el resumen."
               },
               {
-                "t": "≈ 0",
-                "d": "Efecto medio del exceso de opciones → cada película justifica su sitio."
-              },
-              {
-                "t": "Cine triste",
-                "d": "También atrae → Tristeza y Miedo se pueden elegir."
-              },
-              {
-                "t": "Motivo breve",
-                "d": "Se valora mejor → cada resultado dice con qué coincide."
+                "image": "images/elojo/c/s3.webp",
+                "imageMobile": "images/elojo/c/s3-m.webp",
+                "alt": "Cómo lo resuelven otros servicios ServicioQué haceQué se lleva ELOJO MUBISelección humana, colecciones y buscadorUna selección estricta necesita una salida para quien no encaja con ella JustWatchEliges tus servicios y sigues sus novedadesPreguntar por las plataformas una sola vez Letterboxd ProFiltra por tus plataformas y avisa cuando llega algo de tu listaGuardar una película vale más si sabes dónde verla StayInDe tres a cinco preguntas y unas tres películas (descrito en 2019)«Ya la he visto» cabe sin romper el límite de tres Ninguno de los servicios revisados reúne selección corta, emociones"
               }
             ]
           },
           {
             "label": "Público",
-            "title": "Uno quiere profundizar; otra, decidir rápido",
-            "items": [
+            "title": "Dos perfiles hipotéticos que tiran en direcciones opuestas",
+            "blocks": [
               {
-                "t": "Jorge, 46",
-                "d": "Pide contexto de verdad → la parte baja de la ficha."
+                "p": "Jorge y Silvia son protopersonas: personajes ficticios que ordenan los supuestos del proyecto. Ninguno sale de entrevistas, y sus frases están escritas para el proyecto."
               },
               {
-                "t": "Silvia, 24",
-                "d": "Pide pocas opciones y la duración a la vista → la parte alta."
+                "image": "images/elojo/c/s4.webp",
+                "imageMobile": "images/elojo/c/s4-m.webp",
+                "alt": "Jorge, 46 añosFotógrafo y divulgador«Me gusta dedicarle tiempo a una película, que tenga trasfondo.» Busca que le sorprendan y poder profundizar en cineastas e intérpretes.Teme dedicar tiempo a algo que no le aporte.Pide al diseño una ficha con contexto de verdad, sin salir de la sugerencia. Silvia, 24 añosAdministrativa«Cada vez me cuesta más ver una película de más de dos horas, y soy consciente.» Busca decidir rápido y recuperar capacidad de atención.Teme las búsquedas interminables y ver algo por inercia.Pide al diseño pocas opciones y la duración a la vista antes de elegir."
+              },
+              {
+                "p": "La tensión entre ambos define la interfaz: la parte alta de la ficha es para decidir y el resto, para profundizar. Nadie tiene que leerla entera para elegir, pero está ahí para quien la quiera.",
+                "big": true
+              }
+            ]
+          },
+          {
+            "title": "Lo que se sabe, lo que se supone y lo que falta por preguntar",
+            "blocks": [
+              {
+                "image": "images/elojo/c/s5.webp",
+                "imageMobile": "images/elojo/c/s5-m.webp",
+                "alt": "Con respaldo o comprobadoUna lista corta y variada puede satisfacer como una larga.El ánimo influye en el cine que apetece.En el prototipo, las 120 combinaciones de tres emociones dan tres películas que coinciden. Supuesto razonadoTres es mejor que cinco.La gente sabe nombrar lo que quiere sentir.No tener la plataforma hace abandonar. Sin respuesta todavía¿Tres sugerencias se sienten como cuidado o como escasez?¿Cómo se entiende «¿Qué necesitas?»?¿Se percibe razonable pagar por una selección que se ve en otro sitio?"
+              },
+              {
+                "p": "No ha habido entrevistas ni pruebas con usuarios. Lo respaldado sale de las fuentes citadas y lo comprobado, de recorrer y medir el prototipo."
+              }
+            ]
+          },
+          {
+            "label": "Problema",
+            "title": "El problema, después de contrastarlo",
+            "blocks": [
+              {
+                "p": "Quien quiere ver algo distinto esta noche no necesita más títulos. Necesita un motivo para confiar en uno que no conoce y saber si puede verlo ahora.",
+                "big": true
+              },
+              {
+                "p": "Esta definición cambia el punto de partida. El problema ya no es la cantidad de opciones, porque la investigación no permite afirmarlo. Es la falta de motivos y de información práctica en el momento de elegir."
+              },
+              {
+                "p": "De ahí salen tres condiciones para el diseño: cada película explica por qué está, los datos que hacen descartarla se ven antes de abrirla y la salida a la plataforma nunca sorprende."
               }
             ]
           },
           {
             "label": "Estrategia",
-            "title": "No faltan títulos: falta un motivo para confiar",
-            "image": "images/elojo/elojo-estrategia.webp",
-            "alt": "1 sugerencia al día, 3 por Afinidad, 0 catálogos"
+            "title": "La propuesta cabe en tres números",
+            "blocks": [
+              {
+                "items": [
+                  {
+                    "t": "Sugerencia al día",
+                    "d": "Sin nada que configurar. Quita la decisión de en medio."
+                  },
+                  {
+                    "t": "Películas por Afinidad",
+                    "d": "Eliges tres emociones y recibes tres respuestas, cada una con su motivo."
+                  },
+                  {
+                    "t": "Catálogos",
+                    "d": "Sin buscador, filas por género ni «seguir viendo». ELOJO elige y explica, no almacena."
+                  }
+                ]
+              },
+              {
+                "image": "images/elojo/c/s6.webp",
+                "imageMobile": "images/elojo/c/s6-m.webp",
+                "alt": "La decisión que define el producto: ¿dónde se ve la película? Recomendar cine obliga a decidir hasta dónde acompaña ELOJO. De la respuesta dependen el recorrido, los planes y el botón más importante de la interfaz. AlternativaA favorEn contra Reproducir dentro de ELOJOExperiencia completa y una suscripción fácil de explicarExige derechos y un catálogo propio, y compite de frente con las grandes Recomendar y abrir fuera (elegida)ELOJO se concentra en lo que lo hace distinto: elegir y dar contextoLa otra plataforma puede pedir su propia suscripción, y hay que avisarlo antes"
+              }
+            ]
           },
           {
-            "label": "Arquitectura",
-            "title": "Cada mundo tiene su color",
-            "image": "images/elojo/elojo-mapa.webp",
-            "alt": "Mapa del sitio por colores"
+            "title": "Una arquitectura que se lee por color",
+            "blocks": [
+              {
+                "p": "Cada mundo tiene su color, y ese color acompaña desde el mapa hasta la pantalla. Las ramas amarillas terminan donde importa: en la película."
+              },
+              {
+                "image": "images/elojo/c/s7.webp",
+                "imageMobile": "images/elojo/c/s7-m.webp",
+                "alt": "Sugerencia del díaFichaVer en su plataforma AfinidadTres emocionesTus plataformasTres películasFichaVer en su plataforma Para otro díaHasta tres guardadasFichaVer en su plataforma CuriosidadesArtículosGuardar artículo EventosCalendarioInformación del eventoVenta en la web oficial PerfilMi cuentaMi plan Sobre ELOJOQué es"
+              }
+            ]
           },
           {
-            "label": "Flujos principales",
-            "title": "Dos caminos, el mismo destino",
-            "image": "images/elojo/elojo-flujos.webp",
-            "alt": "Flujos de Sugerencia del día y Afinidad"
+            "title": "De la portada a la película en dos pulsaciones",
+            "blocks": [
+              {
+                "p": "Hay dos formas de llegar a una película. Una no pide nada. La otra pide tres emociones. Las dos acaban en el mismo sitio.",
+                "big": true
+              },
+              {
+                "items": [
+                  {
+                    "t": "Sugerencia del día",
+                    "d": [
+                      "1. Portada, con la película de hoy, su duración y su edad recomendada",
+                      "2. La ficha, con el contexto y la plataforma a la vista",
+                      "3. «Ver en Filmin» la abre fuera",
+                      "No hace falta plan ni cuenta. Si no es para esta noche, «Para otro día» la guarda gratis."
+                    ]
+                  },
+                  {
+                    "t": "Afinidad",
+                    "d": [
+                      "1. «¿Qué necesitas?», con diez emociones para elegir tres",
+                      "2. «¿Qué plataformas tienes?», solo la primera vez y con opción de saltarla",
+                      "3. Las tres películas juntas, con sus coincidencias",
+                      "4. La ficha de la que más llame",
+                      "5. Ver la elegida en su plataforma",
+                      "La primera vez es gratis. Para repetir hace falta el plan, y al contratarlo se vuelve directamente a Afinidad."
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           {
             "label": "Wireframes",
-            "title": "Primero en gris",
-            "text": [
-              "29 pantallas navegables."
-            ],
-            "image": "images/elojo/elojo-wireframes.webp",
-            "alt": "Seis wireframes en gris"
+            "title": "Primero en gris, para discutir la estructura",
+            "blocks": [
+              {
+                "p": "Los wireframes resuelven el recorrido sin fotogramas ni color. Si una pantalla no se entiende en gris, una buena imagen solo lo disimula.",
+                "big": true
+              },
+              {
+                "p": "Son 29 pantallas móviles navegables: las seis principales, sus estados y lo que ocurre después, como volver de la plataforma o conservar la lista."
+              },
+              {
+                "image": "images/elojo/c/s8.webp",
+                "imageMobile": "images/elojo/c/s8-m.webp",
+                "alt": "PortadaUn dato y dos caminos. EmocionesDiez opciones y un contador. PlataformasUna pregunta que se puede saltar. ResultadosLas tres a la vez. FichaMotivo, aviso y plataforma antes de la sinopsis. Para otro díaTres huecos, ni uno más."
+              }
+            ]
           },
           {
-            "label": "Del gris al color",
-            "title": "Las mismas pantallas, con la luz encendida",
-            "viewer": {
-              "type": "pasos",
-              "items": [
-                {
-                  "label": "Portada",
-                  "image": "images/elojo/elojo-gris-portada.webp",
-                  "text": "El fotograma del día aparece velado: crea curiosidad sin esconder título, duración y edad."
-                },
-                {
-                  "label": "Elegir",
-                  "image": "images/elojo/elojo-gris-emociones.webp",
-                  "text": "Lo elegido pasa de rectángulo a píldora y toma color, así que el estado también se lee por la forma."
-                },
-                {
-                  "label": "Las tres",
-                  "image": "images/elojo/elojo-gris-resultados.webp",
-                  "text": "El color dice con qué emoción coincide cada película."
-                },
-                {
-                  "label": "Ficha",
-                  "image": "images/elojo/elojo-gris-ficha.webp",
-                  "text": "La imagen a sangre y el texto a salvo: motivo, aviso y plataforma antes de la sinopsis."
-                },
-                {
-                  "label": "Guardar",
-                  "image": "images/elojo/elojo-gris-otrodia.webp",
-                  "text": "Tres huecos, ni uno más, y dónde verla también aquí."
-                }
-              ]
-            }
+            "label": "Decisiones",
+            "title": "Seis dudas que dieron forma a la interfaz",
+            "blocks": [
+              {
+                "image": "images/elojo/c/s9.webp",
+                "imageMobile": "images/elojo/c/s9-m.webp",
+                "alt": "¿Las tres de una en una o todas a la vez? La dudaPasar de una en una da protagonismo a cada fotograma, pero obliga a recordar las anteriores. La decisiónUna vista con las tres y, desde ahí, la ficha de cada una. Por quéComparar duración, edad y plataforma es más fácil con las tres delante."
+              },
+              {
+                "image": "images/elojo/c/s10.webp",
+                "imageMobile": "images/elojo/c/s10-m.webp",
+                "alt": "¿Qué hace que una película merezca salir? La dudaCon pocas sugerencias, una que no responde a lo que has pedido se nota mucho. La decisiónRegla fija: cada película coincide al menos con una de tus emociones, y se ve con cuál. Por quéEl motivo explica la propuesta sin pedir confianza a ciegas."
+              },
+              {
+                "image": "images/elojo/c/s11.webp",
+                "imageMobile": "images/elojo/c/s11-m.webp",
+                "alt": "¿Y si no tienes la plataforma? La dudaDescubrirlo al salir de ELOJO llega tarde. La decisiónPreguntar una vez, de forma opcional, y decir después «La tienes en…» o «Necesitas…». Por quéLa respuesta no cambia las películas propuestas, solo ahorra un viaje en balde."
+              },
+              {
+                "image": "images/elojo/c/s12.webp",
+                "imageMobile": "images/elojo/c/s12-m.webp",
+                "alt": "¿Y si ya la has visto? La dudaVolver a empezar castiga a quien más cine ve. La decisión«Ya la he visto» cambia esa película por otra, y se puede deshacer. Por quéSiguen siendo tres, y la selección se adapta sin convertirse en catálogo."
+              },
+              {
+                "image": "images/elojo/c/s13.webp",
+                "imageMobile": "images/elojo/c/s13-m.webp",
+                "alt": "¿Cómo guardar sin crear otra lista infinita? La dudaUna buena recomendación se pierde si no es para esta noche. La decisión«Para otro día», gratis y con un máximo de tres películas. Por quéEl límite obliga a elegir también lo que se guarda. Que ayude es una hipótesis por probar."
+              },
+              {
+                "image": "images/elojo/c/s14.webp",
+                "imageMobile": "images/elojo/c/s14-m.webp",
+                "alt": "¿Cuándo hablar de dinero? La dudaUn aviso de pago después de elegir rompe la confianza en la recomendación. La decisiónLa invitación al plan aparece antes de elegir emociones, nunca al final. Por quéNadie debería decidirse por una película para descubrir después que no puede abrirla."
+              }
+            ]
           },
           {
-            "label": "Recorrido",
-            "title": "El producto, paso a paso",
-            "viewer": {
-              "type": "pasos",
-              "items": [
-                {
-                  "label": "Hoy",
-                  "image": "images/elojo/elojo-hoy.webp",
-                  "text": "Nada más entrar, la película del día con su duración y su edad. Sin nada que configurar."
-                },
-                {
-                  "label": "Afinidad",
-                  "image": "images/elojo/elojo-afinidad.webp",
-                  "text": "Eliges tres emociones y, solo la primera vez, qué plataformas tienes."
-                },
-                {
-                  "label": "Las tres",
-                  "image": "images/elojo/elojo-resultados.webp",
-                  "text": "Las tres juntas, cada una con las emociones con las que coincide. «Ya la he visto» la cambia por otra."
-                },
-                {
-                  "label": "Ficha",
-                  "image": "images/elojo/elojo-ficha.webp",
-                  "text": "Arriba, lo necesario para decidir; debajo, crítica y contexto para quien quiera más."
-                }
-              ]
-            }
+            "label": "Alta fidelidad",
+            "title": "Una identidad que deja hablar al cine",
+            "blocks": [
+              {
+                "p": "El nombre habla de paciencia, observación y exploración. El logotipo lo traduce a un gesto: la O central se abre y deja ver el lema, como un ojo.",
+                "big": true
+              },
+              {
+                "p": "Los fotogramas a sangre dan el tono y la tipografía se aparta. El color no decora: dice en qué parte de ELOJO estás y, en Afinidad, qué emoción has elegido."
+              }
+            ]
           },
           {
-            "label": "Estados",
-            "title": "Los momentos pequeños sostienen la confianza",
-            "image": "images/elojo/elojo-estados.webp",
-            "alt": "Aviso, cambio con deshacer y límite de tres"
+            "title": "Las mismas seis pantallas, con la luz encendida",
+            "blocks": [
+              {
+                "p": "La alta fidelidad respeta la estructura de los wireframes y le suma carácter: el fotograma marca el tono, el amarillo nombra las películas y cada emoción lleva su color hasta el resultado.",
+                "big": true
+              },
+              {
+                "p": "La portada desenfoca el fotograma del día, que se descubre al entrar en la ficha. Crea curiosidad sin esconder lo útil: el título, la duración y la edad están a la vista."
+              },
+              {
+                "image": "images/elojo/c/s15.webp",
+                "imageMobile": "images/elojo/c/s15-m.webp",
+                "alt": "PortadaEl fotograma, todavía velado. EmocionesCada elección toma un color. PlataformasFilas amplias, fáciles de pulsar. ResultadosEl color dice con qué coincide. FichaLa imagen a sangre y el texto a salvo. Para otro díaDónde verla, también aquí."
+              },
+              {
+                "p": "Pantallas del prototipo. Los créditos de las imágenes están al final."
+              }
+            ]
           },
           {
-            "label": "Escritorio",
-            "title": "En pantalla grande, cada decisión tiene su módulo",
-            "viewer": {
-              "type": "canales",
-              "items": [
-                {
-                  "label": "Portada",
-                  "image": "images/elojo/elojo-pc-inicio.webp",
-                  "text": "La película de hoy ocupa toda la altura. Afinidad y el próximo evento se leen después."
-                },
-                {
-                  "label": "Afinidad",
-                  "image": "images/elojo/elojo-sistema.webp",
-                  "text": "Cada emoción es un módulo entero, fácil de encontrar y de pulsar."
-                },
-                {
-                  "label": "Resultados",
-                  "image": "images/elojo/elojo-escritorio.webp",
-                  "text": "Cada dato comparte fila en las tres películas: comparar es mirar en horizontal."
-                },
-                {
-                  "label": "Ficha",
-                  "image": "images/elojo/elojo-pc-ficha.webp",
-                  "text": "Imagen, decisión y datos, cada uno en su columna."
-                }
-              ]
-            }
+            "title": "La opinión se ve antes de leerse",
+            "blocks": [
+              {
+                "image": "images/elojo/c/s16.webp",
+                "imageMobile": "images/elojo/c/s16-m.webp",
+                "alt": "4,4 Mommy en AlloCiné, diciembre de 2026: 23.886 notas y 1.227 críticas en barras. Una media esconde el desacuerdo. Por eso la nota va junto a su reparto, y las barras crecen al aparecer para llevar la mirada a su forma. Los datos son del público de AlloCiné y la fuente está a la vista. ELOJO no tiene una comunidad que puntúe, así que no la simula. El cristal mantiene presente la película La cabecera, las pestañas y las ventanas dejan ver el fotograma desenfocado. Si alguien prefiere menos transparencia, el fondo pasa a ser sólido. CríticaLas pestañas siguen a mano mientras lees. Reparto y dir"
+              }
+            ]
+          },
+          {
+            "title": "Los estados que sostienen la confianza",
+            "blocks": [
+              {
+                "image": "images/elojo/c/s17.webp",
+                "imageMobile": "images/elojo/c/s17-m.webp",
+                "alt": "Avisar sin destriparLa edad se ve siempre. El detalle del contenido sensible se abre solo si lo pides, y no cuenta la trama. Cambiar y poder volverAl marcar una película como vista, entra otra que también coincide. El aviso nombra las dos y deja deshacer. Un límite con salidaCon tres guardadas, la cuarta no se rechaza sin más: eliges cuál sale o lo dejas como está."
+              }
+            ]
+          },
+          {
+            "title": "La recomendación no termina al salir",
+            "blocks": [
+              {
+                "p": "La película se ve en otro sitio, así que ELOJO no sabe qué ha pasado. Tres momentos resuelven esa distancia sin convertirla en vigilancia ni en insistencia.",
+                "big": true
+              },
+              {
+                "image": "images/elojo/c/s18.webp",
+                "imageMobile": "images/elojo/c/s18-m.webp",
+                "alt": "Al volver, una sola preguntaAparece como pronto una hora después y solo una vez. Se puede ignorar, y las tres respuestas se deshacen. «No era para mí» retira esa película, sin prometer que ELOJO aprende tus gustos. Guardar antes que registrarseLa película ya está guardada cuando se ofrece la cuenta gratuita. Se explica qué se pierde sin ella, y decir que no te deja en la ficha, con el botón para verla a mano. Eventos sin taquilla propiaVender entradas alejaría a ELOJO de lo que hace bien. La ficha enlaza a la web oficial y dice si hay venta, desde cuándo o si aún no se ha anunciado."
+              }
+            ]
+          },
+          {
+            "title": "En escritorio, cada decisión tiene su módulo",
+            "blocks": [
+              {
+                "p": "Una retícula de borde a borde, separada por líneas finas, reparte la pantalla según la importancia de cada cosa. Lo que más pesa ocupa más.",
+                "big": true
+              },
+              {
+                "p": "Las secciones quedan a la vista en la cabecera y las alturas se ajustan a la ventana. En móvil no hay módulos: manda el orden de lectura."
+              },
+              {
+                "image": "images/elojo/c/s19.webp",
+                "imageMobile": "images/elojo/c/s19-m.webp",
+                "alt": "PortadaLa película de hoy ocupa toda la altura. Afinidad y el próximo evento se leen después. ResultadosCada dato comparte fila en las tres películas, así que comparar es mirar en horizontal. FichaImagen, decisión y datos, cada uno en su columna."
+              },
+              {
+                "image": "images/elojo/c/s20.webp",
+                "imageMobile": "images/elojo/c/s20-m.webp",
+                "alt": "AfinidadCada emoción es un módulo entero, fácil de encontrar y de pulsar. TabletaSin módulos: las tarjetas van en dos columnas."
+              }
+            ]
           },
           {
             "label": "Sistema",
-            "title": "Una identidad que deja hablar al cine",
-            "text": [
-              "El color dice en qué parte estás. Documentado en Figma."
-            ],
-            "image": "images/elojo/elojo-identidad.webp",
-            "alt": "Paleta y tipografías de ELOJO"
+            "title": "Un sistema para que cada pantalla hable igual",
+            "blocks": [
+              {
+                "image": "images/elojo/c/s21.webp",
+                "imageMobile": "images/elojo/c/s21-m.webp",
+                "alt": "El gesto propio: de rectángulo a píldora Lo que puedes elegir tiene esquinas rectas. Al elegirlo se redondea y toma color, así que el estado se entiende también por la forma. En escritorio llena su módulo. Pruébalo: caben tres. OptimismoDiversiónCompasiónNostalgiaTristezaMiedo 2 de 3 elegidas El color tiene un trabajoAmarillo para películas, azul para artículos y verde para eventos. La única excepción es Afinidad, donde marca el orden en que eliges. El rojo se reservaSolo aparece en +18, errores y cerrar sesión. Si también invitara a pulsar, dejaría de avisar. Oscuro para descubrir, claro para"
+              },
+              {
+                "p": "Estas reglas, junto con los estilos, los componentes y sus estados, están documentadas y montadas en Figma."
+              }
+            ]
           },
           {
-            "label": "Componentes",
-            "title": "Lo elegible es recto; lo elegido, píldora",
-            "image": "images/elojo/elojo-pildora.webp",
-            "alt": "Componente de emoción"
+            "label": "Design system",
+            "title": "El design system, pieza a pieza",
+            "blocks": [
+              {
+                "p": "El sistema existe para que decidir sea rápido y para que el cine tenga el protagonismo. Cada pieza tiene sus estados, su tema oscuro y claro, y una regla de uso escrita.",
+                "big": true
+              },
+              {
+                "p": "Colores con función, dos familias tipográficas, una escala de espacio, tres radios, estados comunes a todo lo que se pulsa y 19 iconos propios. Documentado pieza a pieza y montado en Figma."
+              },
+              {
+                "image": "images/elojo/c/s22.webp",
+                "imageMobile": "images/elojo/c/s22-m.webp",
+                "alt": "Pocas opciones, bien contadasUna sugerencia, tres resultados, tres guardadas. Ningún componente sirve para montar un catálogo. El fotograma mandaNegro alrededor, texto grande encima y un solo botón principal. El color dice dónde estásNo decora ni se elige por gusto. Todo se explicaUn botón inactivo dice qué falta; un error dice cómo se arregla; un enlace que sale de ELOJO lo avisa."
+              },
+              {
+                "image": "images/elojo/c/s23.webp",
+                "imageMobile": "images/elojo/c/s23-m.webp",
+                "alt": "Espacio4812162432485672De esp-1 a esp-9. Dentro de una tarjeta, 12; entre secciones, 56 y 72. FormasElegirElegidoPanelRectángulo para lo que se puede elegir, píldora para lo que se pulsa o ya está elegido, 12 px para lo que flota. EstadosPuntero, pulsado, foco, elegido, inactivo, cargando, error y vacío. El foco nunca se quita y el inactivo explica qué falta."
+              },
+              {
+                "image": "images/elojo/ds/boton.webp",
+                "alt": "Componente Botón de ELOJO con sus estados",
+                "caption": "Botón. Principal y secundario, en oscuro y claro. El de eventos va en verde y el rojo solo cierra sesión."
+              },
+              {
+                "image": "images/elojo/ds/selectoremociones.webp",
+                "alt": "Componente Selector de emociones de ELOJO con sus estados",
+                "caption": "Selector de emociones. El gesto propio: de rectángulo a píldora. Con tres elegidas, el resto queda inactivo."
+              },
+              {
+                "image": "images/elojo/ds/dondever.webp",
+                "alt": "Componente Dónde verla de ELOJO con sus estados",
+                "caption": "Dónde verla. Dice antes de salir si la tienes o qué necesitas, y avisa de que se abre fuera."
+              },
+              {
+                "image": "images/elojo/ds/puntuacion.webp",
+                "alt": "Componente Puntuación de ELOJO con sus estados",
+                "caption": "Puntuación. La nota junto a su reparto, con la fuente y la fecha a la vista."
+              },
+              {
+                "image": "images/elojo/ds/avisopregunta.webp",
+                "alt": "Componente Pregunta al volver de ELOJO con sus estados",
+                "caption": "Pregunta al volver. Una sola pregunta, sin insistir, cuando vuelves de la plataforma."
+              },
+              {
+                "image": "images/elojo/ds/contenidosensible.webp",
+                "alt": "Componente Contenido sensible de ELOJO con sus estados",
+                "caption": "Contenido sensible. Avisa sin destripar: se abre solo si quieres leerlo."
+              },
+              {
+                "image": "images/elojo/ds/avisodeshacer.webp",
+                "alt": "Componente Aviso con deshacer de ELOJO con sus estados",
+                "caption": "Aviso con deshacer. Cada cambio se puede deshacer al momento."
+              },
+              {
+                "image": "images/elojo/ds/pestanas.webp",
+                "alt": "Componente Pestañas de ELOJO con sus estados",
+                "caption": "Pestañas. Sinopsis, crítica y premios, con cristal sobre el fotograma."
+              },
+              {
+                "image": "images/elojo/ds/casilla.webp",
+                "alt": "Componente Casilla de ELOJO con sus estados",
+                "caption": "Casilla. Para las plataformas, con el amarillo como marca."
+              },
+              {
+                "image": "images/elojo/ds/etiqueta.webp",
+                "alt": "Componente Etiquetas de ELOJO con sus estados",
+                "caption": "Etiquetas. Temas con borde; emociones con el color del orden en que se eligen."
+              },
+              {
+                "image": "images/elojo/ds/edad.webp",
+                "alt": "Componente Edad de ELOJO con sus estados",
+                "caption": "Edad. El rojo solo aparece en +18."
+              },
+              {
+                "image": "images/elojo/ds/cabecera.webp",
+                "alt": "Componente Cabecera de ELOJO con sus estados",
+                "caption": "Cabecera. Sobre fotograma, con cristal al desplazar, y con las secciones a la vista en escritorio."
+              },
+              {
+                "image": "images/elojo/ds/campo.webp",
+                "alt": "Componente Campo de ELOJO con sus estados",
+                "caption": "Campo. Cada error dice cómo se arregla."
+              },
+              {
+                "image": "images/elojo/ds/tarjetaplan.webp",
+                "alt": "Componente Planes de ELOJO con sus estados",
+                "caption": "Planes. Se paga por el criterio, no por la película. La única superficie amarilla."
+              },
+              {
+                "image": "images/elojo/ds/iconos.webp",
+                "alt": "Componente Iconos de ELOJO con sus estados",
+                "caption": "Iconos. 19 propios, de línea de 1,5 px. «Fuera» indica siempre que se sale de ELOJO."
+              }
+            ]
+          },
+          {
+            "label": "Iteraciones",
+            "title": "Lo que cambió al recorrerlo y medirlo",
+            "blocks": [
+              {
+                "p": "Sin usuarios todavía, las iteraciones salen de recorrer cada pantalla y de comprobar las reglas del propio producto.",
+                "big": true
+              },
+              {
+                "image": "images/elojo/c/s24.webp",
+                "imageMobile": "images/elojo/c/s24-m.webp",
+                "alt": "Qué aparecióQué se cambióCómo quedó En 39 de las 120 combinaciones de emociones, alguna película no coincidía con ningunaLa selección creció con seis títulos y la coincidencia pasó a ser una reglaLas 120 combinaciones dan tres películas que coinciden Los primeros 12 wireframes terminaban al abrir la plataformaSe diseñaron la vuelta, la cuenta al guardar y la salida a la web de cada evento17 pantallas más, revisadas en gris antes de darles color Con la pregunta al volver abierta, el título de la portada bajaba a 4,8:1 de contrasteEl fotograma se oscurece algo más solo en ese estado12,3:1 con lo"
+              }
+            ]
+          },
+          {
+            "label": "Accesibilidad",
+            "title": "El texto se lee sobre cualquier fotograma",
+            "blocks": [
+              {
+                "image": "images/elojo/c/s25.webp",
+                "imageMobile": "images/elojo/c/s25-m.webp",
+                "alt": "Mommy, dirección10,7:1Canino, año y duración11,6:1Portada con la pregunta al volver, título12,3:1El odio, título12,4:1Old Boy, título13,8:1Portada, título15,6:1La línea blanca marca 4,5:1, el mínimo AA para texto normal. Cada valor es el punto más desfavorable, medido por píxeles en las pantallas móviles. El amarillo, el azul y el verde sobre negro superan 13:1. El reto está en los fotogramas claros, como el de Mommy. El degradado negro protege la zona de lectura sea cual sea la imagen. En la portada y las cuatro fichas de película medidas, el texto que descansa sobre la imagen no baja de 10,7"
+              }
+            ]
+          },
+          {
+            "title": "Se paga por el criterio, no por la película",
+            "blocks": [
+              {
+                "image": "images/elojo/c/s26.webp",
+                "imageMobile": "images/elojo/c/s26-m.webp",
+                "alt": "Si la película se ve fuera, cobrar por reproducirla no tiene sentido. El valor de ELOJO está en elegir bien, así que el plan de pago se presenta por Afinidad.Pagar nunca da más resultados. Afinidad enseña tres películas a todo el mundo, porque el valor está en la selección y no en la cantidad. Guardar películas para otro día también es gratis.Tampoco promete descuentos ni ventajas en eventos, porque exigirían acuerdos que no existen. Gratis, 0 €Sugerencia del díaFicha y enlace para verlaTres películas para otro día, con o sin cuentaLectura de artículosLa primera Afinidad, completa y sin tarjet"
+              },
+              {
+                "image": "images/elojo/c/s27.webp",
+                "imageMobile": "images/elojo/c/s27-m.webp",
+                "alt": "Ruta comparadaA favorEn contra Afinidad de pago (elegida)Cobra por la función que distingue a ELOJO y no depende de acuerdosEs otra cuota, además de la plataforma donde se ve la película Todo abierto, con sociosNadie encuentra un bloqueo en el recorridoNecesita una comunidad que ELOJO aún no tiene Ciclos guiados de pago únicoSin suscripción, y se pueden regalarExige crear contenido de forma continua"
+              }
+            ]
           },
           {
             "label": "Resultado",
-            "title": "Ofrecer menos opciones obliga a tomar más decisiones",
-            "text": [
-              "Prototipo en alta fidelidad y sistema hechos. Siguiente paso: probarlo con cinco personas."
+            "title": "Dónde está el proyecto hoy",
+            "blocks": [
+              {
+                "image": "images/elojo/c/s28.webp",
+                "imageMobile": "images/elojo/c/s28-m.webp",
+                "alt": "HechoConcepto, marca, investigación documental, sitemap, flujos y wireframes. HechoPrototipo navegable en alta fidelidad, en móvil, tableta y escritorio, con una selección de diez películas. HechoSistema de diseño documentado y montado en Figma. PendientePermisos de imagen. Los fotogramas ilustran un concepto y pertenecen a sus titulares. Un producto real necesitaría su licencia. Sin validarTodo lo que depende de personas reales: si se decide antes, si se entiende Afinidad y si 2,99 € parece razonable."
+              }
+            ]
+          },
+          {
+            "title": "Lo que deja el proyecto y lo que viene después",
+            "blocks": [
+              {
+                "p": "Ofrecer menos opciones obliga a tomar más decisiones.",
+                "big": true
+              },
+              {
+                "p": "Quitar el catálogo y el buscador simplifica la pantalla, pero traslada la responsabilidad a la selección. Por eso cada resultado enseña su motivo, su duración, su edad recomendada y dónde se ve."
+              },
+              {
+                "p": "Separar lo comprobado de lo supuesto también ordena el trabajo: deja claro qué hay que preguntar primero."
+              },
+              {
+                "items": [
+                  {
+                    "t": "Siguientes pasos",
+                    "d": [
+                      "1. Probar el recorrido con cinco personas, mezclando gente muy cinéfila y gente que ve poco cine independiente.",
+                      "2. Pedirles una película para esta noche y observar dónde dudan, sin ayudar.",
+                      "3. Comparar «¿Qué necesitas?» con «¿Qué quieres sentir?».",
+                      "4. Averiguar qué hacen hoy con una recomendación que les interesa y no ven ese día.",
+                      "5. Comprobar si la pregunta al volver de la plataforma ayuda o molesta."
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ],
-        "href": "portfolio/elojo/"
+        "theme": "dark"
       }
     },
     {
