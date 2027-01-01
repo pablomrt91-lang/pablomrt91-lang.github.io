@@ -276,9 +276,7 @@
                 "big": true
               },
               {
-                "image": "images/elojo/c/s0.webp",
-                "imageMobile": "images/elojo/c/s0-m.webp",
-                "alt": "Diseñar menos opciones para decidir mejor"
+                "html": "<div class=\"trio\"> <img class=\"ph\" width=\"786\" height=\"1704\" alt=\"sugerencia del día, Canino, con el botón Ver en Filmin\" data-src=\"images/elojo/img/canino.webp\" loading=\"lazy\"> <img class=\"ph\" width=\"786\" height=\"1704\" alt=\"Resultado de Afinidad, con tres películas juntas: Mommy, Old Boy y El odio\" data-src=\"images/elojo/img/res.webp\" loading=\"lazy\"> <img class=\"ph\" width=\"786\" height=\"1704\" alt=\"Ficha de El odio, con las emociones con las que coincide y el botón Ver en MUBI\" data-src=\"images/elojo/img/elodio.webp\" loading=\"lazy\"> </div>"
               }
             ]
           },
@@ -351,9 +349,7 @@
             "title": "Tres objetivos y cómo comprobar si se cumplen",
             "blocks": [
               {
-                "image": "images/elojo/c/s1.webp",
-                "imageMobile": "images/elojo/c/s1-m.webp",
-                "alt": "ObjetivoQué significa en el productoQué medir en un test Decidir con menos esfuerzoUna sugerencia, o tres como máximoTiempo desde que se entra hasta que se abre una película Descubrir otro cineSelección cuidada, alejada de las grandes produccionesCuántas sugerencias eran desconocidas y aun así interesan Entender lo que se veSinopsis, crítica, premios y artículosSi la persona sabe explicar por qué le han propuesto esa película"
+                "html": "<table class=\"alt\"> <thead><tr><th scope=\"col\">Objetivo</th><th scope=\"col\">Qué significa en el producto</th><th scope=\"col\">Qué medir en un test</th></tr></thead> <tbody> <tr><th scope=\"row\" data-l=\"Objetivo\">Decidir con menos esfuerzo</th><td data-l=\"Qué significa en el producto\">Una sugerencia, o tres como máximo</td><td data-l=\"Qué medir en un test\">Tiempo desde que se entra hasta que se abre una película</td></tr> <tr><th scope=\"row\" data-l=\"Objetivo\">Descubrir otro cine</th><td data-l=\"Qué significa en el producto\">Selección cuidada, alejada de las grandes producciones</td><td data-l=\"Qué medir en un test\">Cuántas sugerencias eran desconocidas y aun así interesan</td></tr> <tr><th scope=\"row\" data-l=\"Objetivo\">Entender lo que se ve</th><td data-l=\"Qué significa en el producto\">Sinopsis, crítica, premios y artículos</td><td data-l=\"Qué medir en un test\">Si la persona sabe explicar por qué le han propuesto esa película</td></tr> </tbody> </table>"
               },
               {
                 "p": "Son criterios de medición propuestos. Todavía no hay resultados."
@@ -369,17 +365,13 @@
                 "big": true
               },
               {
-                "image": "images/elojo/c/s2.webp",
-                "imageMobile": "images/elojo/c/s2-m.webp",
-                "alt": "Una lista corta puede bastar si es variadaEn un estudio de 2016 sobre recomendación de cine, con 159 participantes, cinco películas diversas satisficieron más o menos igual que veinte. Probó cinco, no tres.Pocas películas, pero distintas entre sí. «Menos es mejor» no es una leyUn metaanálisis de 50 experimentos encontró un efecto medio casi nulo del exceso de opciones, con grandes diferencias entre estudios.El límite de tres no se defiende solo: cada película tiene que justificar su sitio. Buscar qué ver lleva tiempoGracenote calcula 14 minutos de media. La encuesta no incluye España, y la emp"
+                "html": "<ul class=\"find\"> <li><h3>Una lista corta puede bastar si es variada</h3><p class=\"soft\">En <a href=\"https://hatlab.org/wp-content/uploads/2017/09/willemsen-graus-knijnenburg-2016.pdf\">un estudio de 2016 sobre recomendación de cine</a>, con 159 participantes, cinco películas diversas satisficieron más o menos igual que veinte. Probó cinco, no tres.</p><p class=\"so\">Pocas películas, pero distintas entre sí.</p></li> <li><h3>«Menos es mejor» no es una ley</h3><p class=\"soft\"><a href=\"https://ideas.repec.org/a/oup/jconrs/v37y2010i3p409-425.html\">Un metaanálisis de 50 experimentos</a> encontró un efecto medio casi nulo del exceso de opciones, con grandes diferencias entre estudios.</p><p class=\"so\">El límite de tres no se defiende solo: cada película tiene que justificar su sitio.</p></li> <li><h3>Buscar qué ver lleva tiempo</h3><p class=\"soft\"><a href=\"https://www.nielsen.com/news-center/2025/new-gracenote-report-highlights-impact-of-ineffective-content-discovery-on-consumer-happiness-with-streaming/\">Gracenote</a> calcula 14 minutos de media. La encuesta no incluye España, y la empresa vende datos para descubrir contenidos.</p><p class=\"so\">Una sugerencia lista nada más entrar.</p></li> <li><h3>Tener la plataforma importa</h3><p class=\"soft\">Según la <a href=\"https://blog.cnmc.es/2026/11/20/panel-de-hogares-cnmc-cuando-una-sola-plataforma-ya-no-basta/\">CNMC</a>, el 34,2 % de los hogares con plataformas de pago tiene solo una (segundo trimestre de 2026).</p><p class=\"so\">Decir antes de salir si puedes verla con lo que ya tienes.</p></li> <li><h3>Lo triste también atrae</h3><p class=\"soft\"><a href=\"https://pure.psu.edu/en/publications/tender-affective-states-as-predictors-of-entertainment-preference/\">Cuatro estudios de 2008</a> relacionan la ternura y la empatía con el interés por el cine triste. No demuestran que elegir por emociones acierte.</p><p class=\"so\">Tristeza o Miedo caben junto a Optimismo.</p></li> <li><h3>Un motivo breve se agradece</h3><p class=\"soft\">En <a href=\"https://arxiv.org/abs/2505.03376\">un estudio de 2025</a> con 129 participantes, las explicaciones breves y positivas de una recomendación de cine se valoraron mejor.</p><p class=\"so\">Cada resultado enseña con qué emociones coincide.</p></li> </ul>"
               },
               {
                 "p": "En amarillo, lo que cada dato aporta al diseño. Del metaanálisis, los estudios de 2008 y el de 2025 solo se consultó el resumen."
               },
               {
-                "image": "images/elojo/c/s3.webp",
-                "imageMobile": "images/elojo/c/s3-m.webp",
-                "alt": "Cómo lo resuelven otros servicios ServicioQué haceQué se lleva ELOJO MUBISelección humana, colecciones y buscadorUna selección estricta necesita una salida para quien no encaja con ella JustWatchEliges tus servicios y sigues sus novedadesPreguntar por las plataformas una sola vez Letterboxd ProFiltra por tus plataformas y avisa cuando llega algo de tu listaGuardar una película vale más si sabes dónde verla StayInDe tres a cinco preguntas y unas tres películas (descrito en 2019)«Ya la he visto» cabe sin romper el límite de tres Ninguno de los servicios revisados reúne selección corta, emociones"
+                "html": "<div style=\"margin-top:clamp(48px,6vw,80px)\"> <h3>Cómo lo resuelven otros servicios</h3> <table class=\"alt\"> <thead><tr><th scope=\"col\">Servicio</th><th scope=\"col\">Qué hace</th><th scope=\"col\">Qué se lleva ELOJO</th></tr></thead> <tbody> <tr><th scope=\"row\" data-l=\"Servicio\"><a href=\"https://help.mubi.com/article/261-how-do-i-find-what-to-watch\">MUBI</a></th><td data-l=\"Qué hace\">Selección humana, colecciones y buscador</td><td data-l=\"Qué se lleva ELOJO\">Una selección estricta necesita una salida para quien no encaja con ella</td></tr> <tr><th scope=\"row\" data-l=\"Servicio\"><a href=\"https://www.cloudwards.net/how-to-use-justwatch/\">JustWatch</a></th><td data-l=\"Qué hace\">Eliges tus servicios y sigues sus novedades</td><td data-l=\"Qué se lleva ELOJO\">Preguntar por las plataformas una sola vez</td></tr> <tr><th scope=\"row\" data-l=\"Servicio\"><a href=\"https://letterboxd.com/about/pro/\">Letterboxd Pro</a></th><td data-l=\"Qué hace\">Filtra por tus plataformas y avisa cuando llega algo de tu lista</td><td data-l=\"Qué se lleva ELOJO\">Guardar una película vale más si sabes dónde verla</td></tr> <tr><th scope=\"row\" data-l=\"Servicio\"><a href=\"https://www.genbeta.com/web/stayin-responde-par-preguntas-recibe-recomendacion-pelicula-que-ver-tu-estado-animo\">StayIn</a></th><td data-l=\"Qué hace\">De tres a cinco preguntas y unas tres películas (descrito en 2019)</td><td data-l=\"Qué se lleva ELOJO\">«Ya la he visto» cabe sin romper el límite de tres</td></tr> </tbody> </table> <p class=\"soft\" style=\"margin-top:24px\">Ninguno de los servicios revisados reúne selección corta, emociones y salida a la plataforma. Es una comparación hecha con páginas públicas, no un estudio de mercado.</p> </div>"
               }
             ]
           },
@@ -391,9 +383,7 @@
                 "p": "Jorge y Silvia son protopersonas: personajes ficticios que ordenan los supuestos del proyecto. Ninguno sale de entrevistas, y sus frases están escritas para el proyecto."
               },
               {
-                "image": "images/elojo/c/s4.webp",
-                "imageMobile": "images/elojo/c/s4-m.webp",
-                "alt": "Jorge, 46 añosFotógrafo y divulgador«Me gusta dedicarle tiempo a una película, que tenga trasfondo.» Busca que le sorprendan y poder profundizar en cineastas e intérpretes.Teme dedicar tiempo a algo que no le aporte.Pide al diseño una ficha con contexto de verdad, sin salir de la sugerencia. Silvia, 24 añosAdministrativa«Cada vez me cuesta más ver una película de más de dos horas, y soy consciente.» Busca decidir rápido y recuperar capacidad de atención.Teme las búsquedas interminables y ver algo por inercia.Pide al diseño pocas opciones y la duración a la vista antes de elegir."
+                "html": "<div class=\"g2\"> <div class=\"per\"><img width=\"122\" height=\"172\" alt=\"Retrato que ilustra el perfil de Jorge\" data-src=\"images/elojo/img/jorge.webp\" loading=\"lazy\"> <div><h3>Jorge, 46 años</h3><p class=\"soft\" style=\"margin-bottom:12px\">Fotógrafo y divulgador</p><em>«Me gusta dedicarle tiempo a una película, que tenga trasfondo.»</em></div> <ul><li><b>Busca</b> que le sorprendan y poder profundizar en cineastas e intérpretes.</li><li><b>Teme</b> dedicar tiempo a algo que no le aporte.</li><li><b>Pide al diseño</b> una ficha con contexto de verdad, sin salir de la sugerencia.</li></ul></div> <div class=\"per\"><img width=\"126\" height=\"171\" alt=\"Retrato que ilustra el perfil de Silvia\" data-src=\"images/elojo/img/silvia.webp\" loading=\"lazy\"> <div><h3>Silvia, 24 años</h3><p class=\"soft\" style=\"margin-bottom:12px\">Administrativa</p><em>«Cada vez me cuesta más ver una película de más de dos horas, y soy consciente.»</em></div> <ul><li><b>Busca</b> decidir rápido y recuperar capacidad de atención.</li><li><b>Teme</b> las búsquedas interminables y ver algo por inercia.</li><li><b>Pide al diseño</b> pocas opciones y la duración a la vista antes de elegir.</li></ul></div> </div>"
               },
               {
                 "p": "La tensión entre ambos define la interfaz: la parte alta de la ficha es para decidir y el resto, para profundizar. Nadie tiene que leerla entera para elegir, pero está ahí para quien la quiera.",
@@ -405,9 +395,7 @@
             "title": "Lo que se sabe, lo que se supone y lo que falta por preguntar",
             "blocks": [
               {
-                "image": "images/elojo/c/s5.webp",
-                "imageMobile": "images/elojo/c/s5-m.webp",
-                "alt": "Con respaldo o comprobadoUna lista corta y variada puede satisfacer como una larga.El ánimo influye en el cine que apetece.En el prototipo, las 120 combinaciones de tres emociones dan tres películas que coinciden. Supuesto razonadoTres es mejor que cinco.La gente sabe nombrar lo que quiere sentir.No tener la plataforma hace abandonar. Sin respuesta todavía¿Tres sugerencias se sienten como cuidado o como escasez?¿Cómo se entiende «¿Qué necesitas?»?¿Se percibe razonable pagar por una selección que se ve en otro sitio?"
+                "html": "<div class=\"know\"> <div class=\"y\"><h3>Con respaldo o comprobado</h3><ul><li>Una lista corta y variada puede satisfacer como una larga.</li><li>El ánimo influye en el cine que apetece.</li><li>En el prototipo, las 120 combinaciones de tres emociones dan tres películas que coinciden.</li></ul></div> <div class=\"m\"><h3>Supuesto razonado</h3><ul><li>Tres es mejor que cinco.</li><li>La gente sabe nombrar lo que quiere sentir.</li><li>No tener la plataforma hace abandonar.</li></ul></div> <div class=\"n\"><h3>Sin respuesta todavía</h3><ul><li>¿Tres sugerencias se sienten como cuidado o como escasez?</li><li>¿Cómo se entiende «¿Qué necesitas?»?</li><li>¿Se percibe razonable pagar por una selección que se ve en otro sitio?</li></ul></div> </div>"
               },
               {
                 "p": "No ha habido entrevistas ni pruebas con usuarios. Lo respaldado sale de las fuentes citadas y lo comprobado, de recorrer y medir el prototipo."
@@ -435,25 +423,10 @@
             "title": "La propuesta cabe en tres números",
             "blocks": [
               {
-                "items": [
-                  {
-                    "t": "Sugerencia al día",
-                    "d": "Sin nada que configurar. Quita la decisión de en medio."
-                  },
-                  {
-                    "t": "Películas por Afinidad",
-                    "d": "Eliges tres emociones y recibes tres respuestas, cada una con su motivo."
-                  },
-                  {
-                    "t": "Catálogos",
-                    "d": "Sin buscador, filas por género ni «seguir viendo». ELOJO elige y explica, no almacena."
-                  }
-                ]
+                "html": "<div class=\"rule\"> <div><strong>1</strong><h3>Sugerencia al día</h3><p class=\"soft\">Sin nada que configurar. Quita la decisión de en medio.</p></div> <div><strong>3</strong><h3>Películas por Afinidad</h3><p class=\"soft\">Eliges tres emociones y recibes tres respuestas, cada una con su motivo.</p></div> <div><strong>0</strong><h3>Catálogos</h3><p class=\"soft\">Sin buscador, filas por género ni «seguir viendo». ELOJO elige y explica, no almacena.</p></div> </div>"
               },
               {
-                "image": "images/elojo/c/s6.webp",
-                "imageMobile": "images/elojo/c/s6-m.webp",
-                "alt": "La decisión que define el producto: ¿dónde se ve la película? Recomendar cine obliga a decidir hasta dónde acompaña ELOJO. De la respuesta dependen el recorrido, los planes y el botón más importante de la interfaz. AlternativaA favorEn contra Reproducir dentro de ELOJOExperiencia completa y una suscripción fácil de explicarExige derechos y un catálogo propio, y compite de frente con las grandes Recomendar y abrir fuera (elegida)ELOJO se concentra en lo que lo hace distinto: elegir y dar contextoLa otra plataforma puede pedir su propia suscripción, y hay que avisarlo antes"
+                "html": "<div style=\"margin-top:clamp(48px,6vw,80px)\"> <h3>La decisión que define el producto: ¿dónde se ve la película?</h3> <p class=\"soft\" style=\"margin-top:10px\">Recomendar cine obliga a decidir hasta dónde acompaña ELOJO. De la respuesta dependen el recorrido, los planes y el botón más importante de la interfaz.</p> <table class=\"alt\"> <thead><tr><th scope=\"col\">Alternativa</th><th scope=\"col\">A favor</th><th scope=\"col\">En contra</th></tr></thead> <tbody> <tr><th scope=\"row\" data-l=\"Alternativa\">Reproducir dentro de ELOJO</th><td data-l=\"A favor\">Experiencia completa y una suscripción fácil de explicar</td><td data-l=\"En contra\">Exige derechos y un catálogo propio, y compite de frente con las grandes</td></tr> <tr class=\"ok\"><th scope=\"row\" data-l=\"Alternativa\">Recomendar y abrir fuera (elegida)</th><td data-l=\"A favor\">ELOJO se concentra en lo que lo hace distinto: elegir y dar contexto</td><td data-l=\"En contra\">La otra plataforma puede pedir su propia suscripción, y hay que avisarlo antes</td></tr> </tbody> </table> </div>"
               }
             ]
           },
@@ -464,9 +437,7 @@
                 "p": "Cada mundo tiene su color, y ese color acompaña desde el mapa hasta la pantalla. Las ramas amarillas terminan donde importa: en la película."
               },
               {
-                "image": "images/elojo/c/s7.webp",
-                "imageMobile": "images/elojo/c/s7-m.webp",
-                "alt": "Sugerencia del díaFichaVer en su plataforma AfinidadTres emocionesTus plataformasTres películasFichaVer en su plataforma Para otro díaHasta tres guardadasFichaVer en su plataforma CuriosidadesArtículosGuardar artículo EventosCalendarioInformación del eventoVenta en la web oficial PerfilMi cuentaMi plan Sobre ELOJOQué es"
+                "html": "<div class=\"map\"> <div class=\"br f\"><span>Sugerencia del día</span><span>Ficha</span><span>Ver en su plataforma</span></div> <div class=\"br f\"><span class=\"pay\">Afinidad</span><span>Tres emociones</span><span>Tus plataformas</span><span>Tres películas</span><span>Ficha</span><span>Ver en su plataforma</span></div> <div class=\"br f\"><span>Para otro día</span><span>Hasta tres guardadas</span><span>Ficha</span><span>Ver en su plataforma</span></div> <div class=\"br r\"><span>Curiosidades</span><span>Artículos</span><span class=\"pay\">Guardar artículo</span></div> <div class=\"br e\"><span>Eventos</span><span>Calendario</span><span>Información del evento</span><span>Venta en la web oficial</span></div> <div class=\"br\"><span>Perfil</span><span>Mi cuenta</span><span>Mi plan</span></div> <div class=\"br\"><span>Sobre ELOJO</span><span>Qué es</span></div> </div>"
               }
             ]
           },
@@ -515,9 +486,7 @@
                 "p": "Son 29 pantallas móviles navegables: las seis principales, sus estados y lo que ocurre después, como volver de la plataforma o conservar la lista."
               },
               {
-                "image": "images/elojo/c/s8.webp",
-                "imageMobile": "images/elojo/c/s8-m.webp",
-                "alt": "PortadaUn dato y dos caminos. EmocionesDiez opciones y un contador. PlataformasUna pregunta que se puede saltar. ResultadosLas tres a la vez. FichaMotivo, aviso y plataforma antes de la sinopsis. Para otro díaTres huecos, ni uno más."
+                "html": "<div class=\"shots six w6\" tabindex=\"0\" role=\"group\" aria-label=\"Wireframes de las seis pantallas principales\"> <figure><img class=\"ph\" width=\"780\" height=\"1688\" loading=\"lazy\" alt=\"Wireframe de la portada con la película del día\" data-src=\"images/elojo/img/w-main.webp\"><figcaption><b>Portada</b>Un dato y dos caminos.</figcaption></figure> <figure><img class=\"ph\" width=\"780\" height=\"1688\" loading=\"lazy\" alt=\"Wireframe de la elección de tres emociones\" data-src=\"images/elojo/img/w-emociones.webp\"><figcaption><b>Emociones</b>Diez opciones y un contador.</figcaption></figure> <figure><img class=\"ph\" width=\"780\" height=\"1688\" loading=\"lazy\" alt=\"Wireframe de la pregunta por las plataformas\" data-src=\"images/elojo/img/w-plataformas.webp\"><figcaption><b>Plataformas</b>Una pregunta que se puede saltar.</figcaption></figure> <figure><img class=\"ph\" width=\"780\" height=\"1688\" loading=\"lazy\" alt=\"Wireframe de las tres películas juntas\" data-src=\"images/elojo/img/w-resultados.webp\"><figcaption><b>Resultados</b>Las tres a la vez.</figcaption></figure> <figure><img class=\"ph\" width=\"780\" height=\"1688\" loading=\"lazy\" alt=\"Wireframe de la ficha de película\" data-src=\"images/elojo/img/w-ficha.webp\"><figcaption><b>Ficha</b>Motivo, aviso y plataforma antes de la sinopsis.</figcaption></figure> <figure><img class=\"ph\" width=\"780\" height=\"1688\" loading=\"lazy\" alt=\"Wireframe de las películas guardadas\" data-src=\"images/elojo/img/w-paraotrodia.webp\"><figcaption><b>Para otro día</b>Tres huecos, ni uno más.</figcaption></figure> </div>"
               }
             ]
           },
@@ -526,34 +495,22 @@
             "title": "Seis dudas que dieron forma a la interfaz",
             "blocks": [
               {
-                "image": "images/elojo/c/s9.webp",
-                "imageMobile": "images/elojo/c/s9-m.webp",
-                "alt": "¿Las tres de una en una o todas a la vez? La dudaPasar de una en una da protagonismo a cada fotograma, pero obliga a recordar las anteriores. La decisiónUna vista con las tres y, desde ahí, la ficha de cada una. Por quéComparar duración, edad y plataforma es más fácil con las tres delante."
+                "html": "<div class=\"it\"><h3>¿Las tres de una en una o todas a la vez?</h3><dl> <div><dt>La duda</dt><dd>Pasar de una en una da protagonismo a cada fotograma, pero obliga a recordar las anteriores.</dd></div> <div><dt>La decisión</dt><dd>Una vista con las tres y, desde ahí, la ficha de cada una.</dd></div> <div><dt>Por qué</dt><dd>Comparar duración, edad y plataforma es más fácil con las tres delante.</dd></div></dl></div>"
               },
               {
-                "image": "images/elojo/c/s10.webp",
-                "imageMobile": "images/elojo/c/s10-m.webp",
-                "alt": "¿Qué hace que una película merezca salir? La dudaCon pocas sugerencias, una que no responde a lo que has pedido se nota mucho. La decisiónRegla fija: cada película coincide al menos con una de tus emociones, y se ve con cuál. Por quéEl motivo explica la propuesta sin pedir confianza a ciegas."
+                "html": "<div class=\"it\"><h3>¿Qué hace que una película merezca salir?</h3><dl> <div><dt>La duda</dt><dd>Con pocas sugerencias, una que no responde a lo que has pedido se nota mucho.</dd></div> <div><dt>La decisión</dt><dd>Regla fija: cada película coincide al menos con una de tus emociones, y se ve con cuál.</dd></div> <div><dt>Por qué</dt><dd>El motivo explica la propuesta sin pedir confianza a ciegas.</dd></div></dl></div>"
               },
               {
-                "image": "images/elojo/c/s11.webp",
-                "imageMobile": "images/elojo/c/s11-m.webp",
-                "alt": "¿Y si no tienes la plataforma? La dudaDescubrirlo al salir de ELOJO llega tarde. La decisiónPreguntar una vez, de forma opcional, y decir después «La tienes en…» o «Necesitas…». Por quéLa respuesta no cambia las películas propuestas, solo ahorra un viaje en balde."
+                "html": "<div class=\"it\"><h3>¿Y si no tienes la plataforma?</h3><dl> <div><dt>La duda</dt><dd>Descubrirlo al salir de ELOJO llega tarde.</dd></div> <div><dt>La decisión</dt><dd>Preguntar una vez, de forma opcional, y decir después «La tienes en…» o «Necesitas…».</dd></div> <div><dt>Por qué</dt><dd>La respuesta no cambia las películas propuestas, solo ahorra un viaje en balde.</dd></div></dl></div>"
               },
               {
-                "image": "images/elojo/c/s12.webp",
-                "imageMobile": "images/elojo/c/s12-m.webp",
-                "alt": "¿Y si ya la has visto? La dudaVolver a empezar castiga a quien más cine ve. La decisión«Ya la he visto» cambia esa película por otra, y se puede deshacer. Por quéSiguen siendo tres, y la selección se adapta sin convertirse en catálogo."
+                "html": "<div class=\"it\"><h3>¿Y si ya la has visto?</h3><dl> <div><dt>La duda</dt><dd>Volver a empezar castiga a quien más cine ve.</dd></div> <div><dt>La decisión</dt><dd>«Ya la he visto» cambia esa película por otra, y se puede deshacer.</dd></div> <div><dt>Por qué</dt><dd>Siguen siendo tres, y la selección se adapta sin convertirse en catálogo.</dd></div></dl></div>"
               },
               {
-                "image": "images/elojo/c/s13.webp",
-                "imageMobile": "images/elojo/c/s13-m.webp",
-                "alt": "¿Cómo guardar sin crear otra lista infinita? La dudaUna buena recomendación se pierde si no es para esta noche. La decisión«Para otro día», gratis y con un máximo de tres películas. Por quéEl límite obliga a elegir también lo que se guarda. Que ayude es una hipótesis por probar."
+                "html": "<div class=\"it\"><h3>¿Cómo guardar sin crear otra lista infinita?</h3><dl> <div><dt>La duda</dt><dd>Una buena recomendación se pierde si no es para esta noche.</dd></div> <div><dt>La decisión</dt><dd>«Para otro día», gratis y con un máximo de tres películas.</dd></div> <div><dt>Por qué</dt><dd>El límite obliga a elegir también lo que se guarda. Que ayude es una hipótesis por probar.</dd></div></dl></div>"
               },
               {
-                "image": "images/elojo/c/s14.webp",
-                "imageMobile": "images/elojo/c/s14-m.webp",
-                "alt": "¿Cuándo hablar de dinero? La dudaUn aviso de pago después de elegir rompe la confianza en la recomendación. La decisiónLa invitación al plan aparece antes de elegir emociones, nunca al final. Por quéNadie debería decidirse por una película para descubrir después que no puede abrirla."
+                "html": "<div class=\"it\"><h3>¿Cuándo hablar de dinero?</h3><dl> <div><dt>La duda</dt><dd>Un aviso de pago después de elegir rompe la confianza en la recomendación.</dd></div> <div><dt>La decisión</dt><dd>La invitación al plan aparece antes de elegir emociones, nunca al final.</dd></div> <div><dt>Por qué</dt><dd>Nadie debería decidirse por una película para descubrir después que no puede abrirla.</dd></div></dl></div>"
               }
             ]
           },
@@ -581,9 +538,7 @@
                 "p": "La portada desenfoca el fotograma del día, que se descubre al entrar en la ficha. Crea curiosidad sin esconder lo útil: el título, la duración y la edad están a la vista."
               },
               {
-                "image": "images/elojo/c/s15.webp",
-                "imageMobile": "images/elojo/c/s15-m.webp",
-                "alt": "PortadaEl fotograma, todavía velado. EmocionesCada elección toma un color. PlataformasFilas amplias, fáciles de pulsar. ResultadosEl color dice con qué coincide. FichaLa imagen a sangre y el texto a salvo. Para otro díaDónde verla, también aquí."
+                "html": "<div class=\"shots six\" tabindex=\"0\" role=\"group\" aria-label=\"Las seis pantallas principales en alta fidelidad\"> <figure><img class=\"ph\" width=\"786\" height=\"1704\" loading=\"lazy\" alt=\"Portada con la película del día, Canino, 93 minutos y aviso de mayores de 18\" data-src=\"images/elojo/img/portada.webp\"><figcaption><b>Portada</b>El fotograma, todavía velado.</figcaption></figure> <figure><img class=\"ph\" width=\"786\" height=\"1704\" loading=\"lazy\" alt=\"Elección de emociones: Compasión, Satisfacción y Tristeza\" data-src=\"images/elojo/img/emociones.webp\"><figcaption><b>Emociones</b>Cada elección toma un color.</figcaption></figure> <figure><img class=\"ph\" width=\"786\" height=\"1704\" loading=\"lazy\" alt=\"Pregunta por las plataformas, con Filmin y MUBI marcadas\" data-src=\"images/elojo/img/plataformas.webp\"><figcaption><b>Plataformas</b>Filas amplias, fáciles de pulsar.</figcaption></figure> <figure><img class=\"ph\" width=\"786\" height=\"1704\" loading=\"lazy\" alt=\"Las tres películas juntas: Mommy, Old Boy y El odio\" data-src=\"images/elojo/img/res.webp\"><figcaption><b>Resultados</b>El color dice con qué coincide.</figcaption></figure> <figure><img class=\"ph\" width=\"786\" height=\"1704\" loading=\"lazy\" alt=\"Ficha de Mommy, que coincide con Compasión y Tristeza\" data-src=\"images/elojo/img/mommy.webp\"><figcaption><b>Ficha</b>La imagen a sangre y el texto a salvo.</figcaption></figure> <figure><img class=\"ph\" width=\"786\" height=\"1704\" loading=\"lazy\" alt=\"Películas guardadas: Mommy y El odio\" data-src=\"images/elojo/img/otro.webp\"><figcaption><b>Para otro día</b>Dónde verla, también aquí.</figcaption></figure> </div>"
               },
               {
                 "p": "Pantallas del prototipo. Los créditos de las imágenes están al final."
@@ -594,9 +549,7 @@
             "title": "La opinión se ve antes de leerse",
             "blocks": [
               {
-                "image": "images/elojo/c/s16.webp",
-                "imageMobile": "images/elojo/c/s16-m.webp",
-                "alt": "4,4 Mommy en AlloCiné, diciembre de 2026: 23.886 notas y 1.227 críticas en barras. Una media esconde el desacuerdo. Por eso la nota va junto a su reparto, y las barras crecen al aparecer para llevar la mirada a su forma. Los datos son del público de AlloCiné y la fuente está a la vista. ELOJO no tiene una comunidad que puntúe, así que no la simula. El cristal mantiene presente la película La cabecera, las pestañas y las ventanas dejan ver el fotograma desenfocado. Si alguien prefiere menos transparencia, el fondo pasa a ser sólido. CríticaLas pestañas siguen a mano mientras lees. Reparto y dir"
+                "html": "<div class=\"g2\"> <div> <div class=\"punt\" id=\"punt\"><strong role=\"img\" aria-label=\"Mommy: 4,4 de 5, nota media del público\"><span aria-hidden=\"true\">4,4</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"m12 1.2 3.2 7.3 7.9.8-6 5.3 1.8 7.8L12 18.3l-6.9 4.1 1.8-7.8-6-5.3 7.9-.8z\"></path></svg></strong> <div class=\"bs\" role=\"img\" aria-label=\"Reparto de 1.227 críticas. 0 o 1 estrella: 97. 2 estrellas: 80. 3 estrellas: 118. 4 estrellas: 426. 5 estrellas: 506.\"><i style=\"height:19.2%\"></i><i style=\"height:15.8%\"></i><i style=\"height:23.3%\"></i><i style=\"height:84.2%\"></i><i style=\"height:100.0%\"></i></div> <p class=\"note\">Mommy en <a href=\"https://www.allocine.fr/film/fichefilm-223002/critiques/spectateurs/\">AlloCiné</a>, diciembre de 2026: 23.886 notas y 1.227 críticas en barras.</p></div> <div class=\"stackp\"> <p class=\"big\">Una media esconde el desacuerdo. Por eso la nota va junto a su reparto, y las barras crecen al aparecer para llevar la mirada a su forma.</p> <p class=\"soft\">Los datos son del público de AlloCiné y la fuente está a la vista. ELOJO no tiene una comunidad que puntúe, así que no la simula.</p> <h3 style=\"margin-top:1.6em\">El cristal mantiene presente la película</h3> <p class=\"soft\">La cabecera, las pestañas y las ventanas dejan ver el fotograma desenfocado. Si alguien prefiere menos transparencia, el fondo pasa a ser sólido.</p> </div> </div> <div class=\"duo\"> <figure><img class=\"ph\" width=\"786\" height=\"1704\" loading=\"lazy\" alt=\"Pestaña Crítica de Mommy, con la nota, las barras y citas de prensa\" data-src=\"images/elojo/img/critica.webp\"><figcaption><b>Crítica</b>Las pestañas siguen a mano mientras lees.</figcaption></figure> <figure><img class=\"ph\" width=\"786\" height=\"1704\" loading=\"lazy\" alt=\"Ficha de Anne Dorval pegada abajo, con la película desenfocada detrás\" data-src=\"images/elojo/img/actor.webp\"><figcaption><b>Reparto y dirección</b>La ficha sale desde abajo, sin abandonar la película.</figcaption></figure> </div> </div>"
               }
             ]
           },
@@ -604,9 +557,7 @@
             "title": "Los estados que sostienen la confianza",
             "blocks": [
               {
-                "image": "images/elojo/c/s17.webp",
-                "imageMobile": "images/elojo/c/s17-m.webp",
-                "alt": "Avisar sin destriparLa edad se ve siempre. El detalle del contenido sensible se abre solo si lo pides, y no cuenta la trama. Cambiar y poder volverAl marcar una película como vista, entra otra que también coincide. El aviso nombra las dos y deja deshacer. Un límite con salidaCon tres guardadas, la cuarta no se rechaza sin más: eliges cuál sale o lo dejas como está."
+                "html": "<div class=\"st3\"> <figure><img class=\"ph\" width=\"786\" height=\"1704\" loading=\"lazy\" alt=\"Ficha de Canino con el aviso de contenido sensible desplegado\" data-src=\"images/elojo/img/aviso.webp\"><h3>Avisar sin destripar</h3><p class=\"soft\">La edad se ve siempre. El detalle del contenido sensible se abre solo si lo pides, y no cuenta la trama.</p></figure> <figure><img class=\"ph\" width=\"786\" height=\"1704\" loading=\"lazy\" alt=\"Resultados tras marcar El odio como vista: aviso con la opción Deshacer\" data-src=\"images/elojo/img/cambio.webp\"><h3>Cambiar y poder volver</h3><p class=\"soft\">Al marcar una película como vista, entra otra que también coincide. El aviso nombra las dos y deja deshacer.</p></figure> <figure><img class=\"ph\" width=\"786\" height=\"1704\" loading=\"lazy\" alt=\"Aviso al intentar guardar una cuarta película, con la opción de quitar una\" data-src=\"images/elojo/img/limite.webp\"><h3>Un límite con salida</h3><p class=\"soft\">Con tres guardadas, la cuarta no se rechaza sin más: eliges cuál sale o lo dejas como está.</p></figure> </div>"
               }
             ]
           },
@@ -618,9 +569,7 @@
                 "big": true
               },
               {
-                "image": "images/elojo/c/s18.webp",
-                "imageMobile": "images/elojo/c/s18-m.webp",
-                "alt": "Al volver, una sola preguntaAparece como pronto una hora después y solo una vez. Se puede ignorar, y las tres respuestas se deshacen. «No era para mí» retira esa película, sin prometer que ELOJO aprende tus gustos. Guardar antes que registrarseLa película ya está guardada cuando se ofrece la cuenta gratuita. Se explica qué se pierde sin ella, y decir que no te deja en la ficha, con el botón para verla a mano. Eventos sin taquilla propiaVender entradas alejaría a ELOJO de lo que hace bien. La ficha enlaza a la web oficial y dice si hay venta, desde cuándo o si aún no se ha anunciado."
+                "html": "<div class=\"st3\"> <figure><img class=\"ph\" width=\"786\" height=\"1704\" loading=\"lazy\" alt=\"Portada con la pregunta «¿Has visto El odio?» y tres respuestas: sí, otro día y no era para mí\" data-src=\"images/elojo/img/vuelta.webp\"><h3>Al volver, una sola pregunta</h3><p class=\"soft\">Aparece como pronto una hora después y solo una vez. Se puede ignorar, y las tres respuestas se deshacen. «No era para mí» retira esa película, sin prometer que ELOJO aprende tus gustos.</p></figure> <figure><img class=\"ph\" width=\"786\" height=\"1704\" loading=\"lazy\" alt=\"Tras guardar El odio, oferta de cuenta gratis con la opción Seguir sin cuenta\" data-src=\"images/elojo/img/cuenta.webp\"><h3>Guardar antes que registrarse</h3><p class=\"soft\">La película ya está guardada cuando se ofrece la cuenta gratuita. Se explica qué se pierde sin ella, y decir que no te deja en la ficha, con el botón para verla a mano.</p></figure> <figure><img class=\"ph\" width=\"786\" height=\"1704\" loading=\"lazy\" alt=\"Ficha de la Berlinale con la fecha de venta y un enlace a berlinale.de\" data-src=\"images/elojo/img/evento.webp\"><h3>Eventos sin taquilla propia</h3><p class=\"soft\">Vender entradas alejaría a ELOJO de lo que hace bien. La ficha enlaza a la web oficial y dice si hay venta, desde cuándo o si aún no se ha anunciado.</p></figure> </div>"
               }
             ]
           },
@@ -635,14 +584,10 @@
                 "p": "Las secciones quedan a la vista en la cabecera y las alturas se ajustan a la ventana. En móvil no hay módulos: manda el orden de lectura."
               },
               {
-                "image": "images/elojo/c/s19.webp",
-                "imageMobile": "images/elojo/c/s19-m.webp",
-                "alt": "PortadaLa película de hoy ocupa toda la altura. Afinidad y el próximo evento se leen después. ResultadosCada dato comparte fila en las tres películas, así que comparar es mirar en horizontal. FichaImagen, decisión y datos, cada uno en su columna."
+                "html": "<div class=\"pc mod\" style=\"margin-top:0\"> <figure><span class=\"lap\"><span class=\"scr\"><img width=\"2160\" height=\"1350\" loading=\"lazy\" alt=\"Portada en escritorio: lema, Canino como película del día, Afinidad y Premios Goya\" data-src=\"images/elojo/img/pc-inicio.webp\"></span><span class=\"base\"></span></span><figcaption><b>Portada</b>La película de hoy ocupa toda la altura. Afinidad y el próximo evento se leen después.</figcaption></figure> <figure><span class=\"lap\"><span class=\"scr\"><img width=\"2160\" height=\"1350\" loading=\"lazy\" alt=\"Mommy, Old Boy y El odio en tres columnas, con dirección, duración, edad, coincidencias y plataforma alineadas\" data-src=\"images/elojo/img/pc-res.webp\"></span><span class=\"base\"></span></span><figcaption><b>Resultados</b>Cada dato comparte fila en las tres películas, así que comparar es mirar en horizontal.</figcaption></figure> <figure><span class=\"lap\"><span class=\"scr\"><img width=\"2160\" height=\"1350\" loading=\"lazy\" alt=\"Ficha de Canino en escritorio, con el fotograma a la izquierda y los datos sobre amarillo a la derecha\" data-src=\"images/elojo/img/pc-dia.webp\"></span><span class=\"base\"></span></span><figcaption><b>Ficha</b>Imagen, decisión y datos, cada uno en su columna.</figcaption></figure> </div>"
               },
               {
-                "image": "images/elojo/c/s20.webp",
-                "imageMobile": "images/elojo/c/s20-m.webp",
-                "alt": "AfinidadCada emoción es un módulo entero, fácil de encontrar y de pulsar. TabletaSin módulos: las tarjetas van en dos columnas."
+                "html": "<div class=\"pc mix\" style=\"margin-top:24px\"> <figure><span class=\"lap\"><span class=\"scr\"><img width=\"2160\" height=\"1350\" loading=\"lazy\" alt=\"Elección de emociones en escritorio, con Compasión, Satisfacción y Tristeza a todo color\" data-src=\"images/elojo/img/pc-afi.webp\"></span><span class=\"base\"></span></span><figcaption><b>Afinidad</b>Cada emoción es un módulo entero, fácil de encontrar y de pulsar.</figcaption></figure> <figure class=\"tab\"><img width=\"1152\" height=\"1536\" loading=\"lazy\" alt=\"Las tres películas de Afinidad en tableta, en dos columnas\" data-src=\"images/elojo/img/tab-res.webp\"><figcaption><b>Tableta</b>Sin módulos: las tarjetas van en dos columnas.</figcaption></figure> </div>"
               }
             ]
           },
@@ -651,9 +596,7 @@
             "title": "Un sistema para que cada pantalla hable igual",
             "blocks": [
               {
-                "image": "images/elojo/c/s21.webp",
-                "imageMobile": "images/elojo/c/s21-m.webp",
-                "alt": "El gesto propio: de rectángulo a píldora Lo que puedes elegir tiene esquinas rectas. Al elegirlo se redondea y toma color, así que el estado se entiende también por la forma. En escritorio llena su módulo. Pruébalo: caben tres. OptimismoDiversiónCompasiónNostalgiaTristezaMiedo 2 de 3 elegidas El color tiene un trabajoAmarillo para películas, azul para artículos y verde para eventos. La única excepción es Afinidad, donde marca el orden en que eliges. El rojo se reservaSolo aparece en +18, errores y cerrar sesión. Si también invitara a pulsar, dejaría de avisar. Oscuro para descubrir, claro para"
+                "html": "<div class=\"g2\"> <div class=\"demo\"> <h3>El gesto propio: de rectángulo a píldora</h3> <p class=\"soft\">Lo que puedes elegir tiene esquinas rectas. Al elegirlo se redondea y toma color, así que el estado se entiende también por la forma. En escritorio llena su módulo. Pruébalo: caben tres.</p> <div role=\"group\" aria-label=\"Emociones de muestra, elige hasta tres\" id=\"demo\"><button type=\"button\" aria-pressed=\"false\">Optimismo</button><button type=\"button\" aria-pressed=\"false\">Diversión</button><button type=\"button\" aria-pressed=\"true\" style=\"--c: var(--film);\">Compasión</button><button type=\"button\" aria-pressed=\"false\">Nostalgia</button><button type=\"button\" aria-pressed=\"true\" style=\"--c: var(--event);\">Tristeza</button><button type=\"button\" aria-pressed=\"false\">Miedo</button></div> <p class=\"note\" role=\"status\" id=\"cuenta\">2 de 3 elegidas</p> </div> <ul class=\"regs\"> <li><h3>El color tiene un trabajo</h3><p class=\"soft\">Amarillo para películas, azul para artículos y verde para eventos. La única excepción es Afinidad, donde marca el orden en que eliges.</p></li> <li><h3>El rojo se reserva</h3><p class=\"soft\">Solo aparece en +18, errores y cerrar sesión. Si también invitara a pulsar, dejaría de avisar.</p></li> <li><h3>Oscuro para descubrir, claro para gestionar</h3><p class=\"soft\">El cine se elige a oscuras. Los planes, el pago y el perfil van sobre blanco.</p></li> <li><h3>Tres es un límite del sistema</h3><p class=\"soft\">Ningún componente sirve para montar un catálogo. La estrategia también se defiende desde las piezas.</p></li> </ul> </div>"
               },
               {
                 "p": "Estas reglas, junto con los estilos, los componentes y sus estados, están documentadas y montadas en Figma."
@@ -672,89 +615,13 @@
                 "p": "Colores con función, dos familias tipográficas, una escala de espacio, tres radios, estados comunes a todo lo que se pulsa y 19 iconos propios. Documentado pieza a pieza y montado en Figma."
               },
               {
-                "image": "images/elojo/c/s22.webp",
-                "imageMobile": "images/elojo/c/s22-m.webp",
-                "alt": "Pocas opciones, bien contadasUna sugerencia, tres resultados, tres guardadas. Ningún componente sirve para montar un catálogo. El fotograma mandaNegro alrededor, texto grande encima y un solo botón principal. El color dice dónde estásNo decora ni se elige por gusto. Todo se explicaUn botón inactivo dice qué falta; un error dice cómo se arregla; un enlace que sale de ELOJO lo avisa."
+                "html": "<ul class=\"dsp\"> <li><h3>Pocas opciones, bien contadas</h3><p class=\"soft\">Una sugerencia, tres resultados, tres guardadas. Ningún componente sirve para montar un catálogo.</p></li> <li><h3>El fotograma manda</h3><p class=\"soft\">Negro alrededor, texto grande encima y un solo botón principal.</p></li> <li><h3>El color dice dónde estás</h3><p class=\"soft\">No decora ni se elige por gusto.</p></li> <li><h3>Todo se explica</h3><p class=\"soft\">Un botón inactivo dice qué falta; un error dice cómo se arregla; un enlace que sale de ELOJO lo avisa.</p></li> </ul>"
               },
               {
-                "image": "images/elojo/c/s23.webp",
-                "imageMobile": "images/elojo/c/s23-m.webp",
-                "alt": "Espacio4812162432485672De esp-1 a esp-9. Dentro de una tarjeta, 12; entre secciones, 56 y 72. FormasElegirElegidoPanelRectángulo para lo que se puede elegir, píldora para lo que se pulsa o ya está elegido, 12 px para lo que flota. EstadosPuntero, pulsado, foco, elegido, inactivo, cargando, error y vacío. El foco nunca se quita y el inactivo explica qué falta."
+                "html": "<div class=\"tok\"> <div><h3>Espacio</h3><div class=\"steps\"><span><i style=\"--s:4px\"></i>4</span><span><i style=\"--s:8px\"></i>8</span><span><i style=\"--s:12px\"></i>12</span><span><i style=\"--s:16px\"></i>16</span><span><i style=\"--s:24px\"></i>24</span><span><i style=\"--s:32px\"></i>32</span><span><i style=\"--s:48px\"></i>48</span><span><i style=\"--s:56px\"></i>56</span><span><i style=\"--s:72px\"></i>72</span></div><p class=\"note\" style=\"margin-top:14px\">De esp-1 a esp-9. Dentro de una tarjeta, 12; entre secciones, 56 y 72.</p></div> <div><h3>Formas</h3><div class=\"rad\"><span style=\"border-radius:3px\">Elegir</span><span style=\"border-radius:99px;background:#fff;color:#111\">Elegido</span><span style=\"border-radius:12px\">Panel</span></div><p class=\"note\" style=\"margin-top:14px\">Rectángulo para lo que se puede elegir, píldora para lo que se pulsa o ya está elegido, 12 px para lo que flota.</p></div> <div><h3>Estados</h3><p class=\"soft\">Puntero, pulsado, foco, elegido, inactivo, cargando, error y vacío. El foco nunca se quita y el inactivo explica qué falta.</p></div> </div>"
               },
               {
-                "image": "images/elojo/ds/boton.webp",
-                "alt": "Componente Botón de ELOJO con sus estados",
-                "caption": "Botón. Principal y secundario, en oscuro y claro. El de eventos va en verde y el rojo solo cierra sesión."
-              },
-              {
-                "image": "images/elojo/ds/selectoremociones.webp",
-                "alt": "Componente Selector de emociones de ELOJO con sus estados",
-                "caption": "Selector de emociones. El gesto propio: de rectángulo a píldora. Con tres elegidas, el resto queda inactivo."
-              },
-              {
-                "image": "images/elojo/ds/dondever.webp",
-                "alt": "Componente Dónde verla de ELOJO con sus estados",
-                "caption": "Dónde verla. Dice antes de salir si la tienes o qué necesitas, y avisa de que se abre fuera."
-              },
-              {
-                "image": "images/elojo/ds/puntuacion.webp",
-                "alt": "Componente Puntuación de ELOJO con sus estados",
-                "caption": "Puntuación. La nota junto a su reparto, con la fuente y la fecha a la vista."
-              },
-              {
-                "image": "images/elojo/ds/avisopregunta.webp",
-                "alt": "Componente Pregunta al volver de ELOJO con sus estados",
-                "caption": "Pregunta al volver. Una sola pregunta, sin insistir, cuando vuelves de la plataforma."
-              },
-              {
-                "image": "images/elojo/ds/contenidosensible.webp",
-                "alt": "Componente Contenido sensible de ELOJO con sus estados",
-                "caption": "Contenido sensible. Avisa sin destripar: se abre solo si quieres leerlo."
-              },
-              {
-                "image": "images/elojo/ds/avisodeshacer.webp",
-                "alt": "Componente Aviso con deshacer de ELOJO con sus estados",
-                "caption": "Aviso con deshacer. Cada cambio se puede deshacer al momento."
-              },
-              {
-                "image": "images/elojo/ds/pestanas.webp",
-                "alt": "Componente Pestañas de ELOJO con sus estados",
-                "caption": "Pestañas. Sinopsis, crítica y premios, con cristal sobre el fotograma."
-              },
-              {
-                "image": "images/elojo/ds/casilla.webp",
-                "alt": "Componente Casilla de ELOJO con sus estados",
-                "caption": "Casilla. Para las plataformas, con el amarillo como marca."
-              },
-              {
-                "image": "images/elojo/ds/etiqueta.webp",
-                "alt": "Componente Etiquetas de ELOJO con sus estados",
-                "caption": "Etiquetas. Temas con borde; emociones con el color del orden en que se eligen."
-              },
-              {
-                "image": "images/elojo/ds/edad.webp",
-                "alt": "Componente Edad de ELOJO con sus estados",
-                "caption": "Edad. El rojo solo aparece en +18."
-              },
-              {
-                "image": "images/elojo/ds/cabecera.webp",
-                "alt": "Componente Cabecera de ELOJO con sus estados",
-                "caption": "Cabecera. Sobre fotograma, con cristal al desplazar, y con las secciones a la vista en escritorio."
-              },
-              {
-                "image": "images/elojo/ds/campo.webp",
-                "alt": "Componente Campo de ELOJO con sus estados",
-                "caption": "Campo. Cada error dice cómo se arregla."
-              },
-              {
-                "image": "images/elojo/ds/tarjetaplan.webp",
-                "alt": "Componente Planes de ELOJO con sus estados",
-                "caption": "Planes. Se paga por el criterio, no por la película. La única superficie amarilla."
-              },
-              {
-                "image": "images/elojo/ds/iconos.webp",
-                "alt": "Componente Iconos de ELOJO con sus estados",
-                "caption": "Iconos. 19 propios, de línea de 1,5 px. «Fuera» indica siempre que se sale de ELOJO."
+                "html": "<div class=\"dsg\"> <figure class=\"full\"><img loading=\"lazy\" alt=\"Componente Botón de ELOJO con sus estados\" data-src=\"images/elojo/ds/boton.webp\"><figcaption><b>Botón</b>Principal y secundario, en oscuro y claro. El de eventos va en verde y el rojo solo cierra sesión.</figcaption></figure> <figure><img loading=\"lazy\" alt=\"Componente Selector de emociones de ELOJO con sus estados\" data-src=\"images/elojo/ds/selectoremociones.webp\"><figcaption><b>Selector de emociones</b>El gesto propio: de rectángulo a píldora. Con tres elegidas, el resto queda inactivo.</figcaption></figure> <figure><img loading=\"lazy\" alt=\"Componente Dónde verla de ELOJO con sus estados\" data-src=\"images/elojo/ds/dondever.webp\"><figcaption><b>Dónde verla</b>Dice antes de salir si la tienes o qué necesitas, y avisa de que se abre fuera.</figcaption></figure> <figure><img loading=\"lazy\" alt=\"Componente Puntuación de ELOJO con sus estados\" data-src=\"images/elojo/ds/puntuacion.webp\"><figcaption><b>Puntuación</b>La nota junto a su reparto, con la fuente y la fecha a la vista.</figcaption></figure> <figure><img loading=\"lazy\" alt=\"Componente Pregunta al volver de ELOJO con sus estados\" data-src=\"images/elojo/ds/avisopregunta.webp\"><figcaption><b>Pregunta al volver</b>Una sola pregunta, sin insistir, cuando vuelves de la plataforma.</figcaption></figure> <figure><img loading=\"lazy\" alt=\"Componente Contenido sensible de ELOJO con sus estados\" data-src=\"images/elojo/ds/contenidosensible.webp\"><figcaption><b>Contenido sensible</b>Avisa sin destripar: se abre solo si quieres leerlo.</figcaption></figure> <figure><img loading=\"lazy\" alt=\"Componente Aviso con deshacer de ELOJO con sus estados\" data-src=\"images/elojo/ds/avisodeshacer.webp\"><figcaption><b>Aviso con deshacer</b>Cada cambio se puede deshacer al momento.</figcaption></figure> <figure><img loading=\"lazy\" alt=\"Componente Pestañas de ELOJO con sus estados\" data-src=\"images/elojo/ds/pestanas.webp\"><figcaption><b>Pestañas</b>Sinopsis, crítica y premios, con cristal sobre el fotograma.</figcaption></figure> <figure><img loading=\"lazy\" alt=\"Componente Casilla de ELOJO con sus estados\" data-src=\"images/elojo/ds/casilla.webp\"><figcaption><b>Casilla</b>Para las plataformas, con el amarillo como marca.</figcaption></figure> <figure><img loading=\"lazy\" alt=\"Componente Etiquetas de ELOJO con sus estados\" data-src=\"images/elojo/ds/etiqueta.webp\"><figcaption><b>Etiquetas</b>Temas con borde; emociones con el color del orden en que se eligen.</figcaption></figure> <figure><img loading=\"lazy\" alt=\"Componente Edad de ELOJO con sus estados\" data-src=\"images/elojo/ds/edad.webp\"><figcaption><b>Edad</b>El rojo solo aparece en +18.</figcaption></figure> <figure class=\"full\"><img loading=\"lazy\" alt=\"Componente Cabecera de ELOJO con sus estados\" data-src=\"images/elojo/ds/cabecera.webp\"><figcaption><b>Cabecera</b>Sobre fotograma, con cristal al desplazar, y con las secciones a la vista en escritorio.</figcaption></figure> <figure><img loading=\"lazy\" alt=\"Componente Campo de ELOJO con sus estados\" data-src=\"images/elojo/ds/campo.webp\"><figcaption><b>Campo</b>Cada error dice cómo se arregla.</figcaption></figure> <figure><img loading=\"lazy\" alt=\"Componente Planes de ELOJO con sus estados\" data-src=\"images/elojo/ds/tarjetaplan.webp\"><figcaption><b>Planes</b>Se paga por el criterio, no por la película. La única superficie amarilla.</figcaption></figure> <figure class=\"full\"><img loading=\"lazy\" alt=\"Componente Iconos de ELOJO con sus estados\" data-src=\"images/elojo/ds/iconos.webp\"><figcaption><b>Iconos</b>19 propios, de línea de 1,5 px. «Fuera» indica siempre que se sale de ELOJO.</figcaption></figure> </div>"
               }
             ]
           },
@@ -767,9 +634,7 @@
                 "big": true
               },
               {
-                "image": "images/elojo/c/s24.webp",
-                "imageMobile": "images/elojo/c/s24-m.webp",
-                "alt": "Qué aparecióQué se cambióCómo quedó En 39 de las 120 combinaciones de emociones, alguna película no coincidía con ningunaLa selección creció con seis títulos y la coincidencia pasó a ser una reglaLas 120 combinaciones dan tres películas que coinciden Los primeros 12 wireframes terminaban al abrir la plataformaSe diseñaron la vuelta, la cuenta al guardar y la salida a la web de cada evento17 pantallas más, revisadas en gris antes de darles color Con la pregunta al volver abierta, el título de la portada bajaba a 4,8:1 de contrasteEl fotograma se oscurece algo más solo en ese estado12,3:1 con lo"
+                "html": "<table class=\"alt\"> <thead><tr><th scope=\"col\">Qué apareció</th><th scope=\"col\">Qué se cambió</th><th scope=\"col\">Cómo quedó</th></tr></thead> <tbody> <tr><th scope=\"row\" data-l=\"Qué apareció\">En 39 de las 120 combinaciones de emociones, alguna película no coincidía con ninguna</th><td data-l=\"Qué se cambió\">La selección creció con seis títulos y la coincidencia pasó a ser una regla</td><td data-l=\"Cómo quedó\">Las 120 combinaciones dan tres películas que coinciden</td></tr> <tr><th scope=\"row\" data-l=\"Qué apareció\">Los primeros 12 wireframes terminaban al abrir la plataforma</th><td data-l=\"Qué se cambió\">Se diseñaron la vuelta, la cuenta al guardar y la salida a la web de cada evento</td><td data-l=\"Cómo quedó\">17 pantallas más, revisadas en gris antes de darles color</td></tr> <tr><th scope=\"row\" data-l=\"Qué apareció\">Con la pregunta al volver abierta, el título de la portada bajaba a 4,8:1 de contraste</th><td data-l=\"Qué se cambió\">El fotograma se oscurece algo más solo en ese estado</td><td data-l=\"Cómo quedó\">12,3:1 con los fotogramas actuales</td></tr> </tbody> </table>"
               }
             ]
           },
@@ -778,9 +643,7 @@
             "title": "El texto se lee sobre cualquier fotograma",
             "blocks": [
               {
-                "image": "images/elojo/c/s25.webp",
-                "imageMobile": "images/elojo/c/s25-m.webp",
-                "alt": "Mommy, dirección10,7:1Canino, año y duración11,6:1Portada con la pregunta al volver, título12,3:1El odio, título12,4:1Old Boy, título13,8:1Portada, título15,6:1La línea blanca marca 4,5:1, el mínimo AA para texto normal. Cada valor es el punto más desfavorable, medido por píxeles en las pantallas móviles. El amarillo, el azul y el verde sobre negro superan 13:1. El reto está en los fotogramas claros, como el de Mommy. El degradado negro protege la zona de lectura sea cual sea la imagen. En la portada y las cuatro fichas de película medidas, el texto que descansa sobre la imagen no baja de 10,7"
+                "html": "<div class=\"g2 b\"> <div><div class=\"bars\" id=\"bars\"><div><span class=\"l\"><span>Mommy, dirección</span><b>10,7:1</b></span><span class=\"t\"><i style=\"width:66.875%\"></i></span></div><div><span class=\"l\"><span>Canino, año y duración</span><b>11,6:1</b></span><span class=\"t\"><i style=\"width:72.5%\"></i></span></div><div><span class=\"l\"><span>Portada con la pregunta al volver, título</span><b>12,3:1</b></span><span class=\"t\"><i style=\"width:76.875%\"></i></span></div><div><span class=\"l\"><span>El odio, título</span><b>12,4:1</b></span><span class=\"t\"><i style=\"width:77.5%\"></i></span></div><div><span class=\"l\"><span>Old Boy, título</span><b>13,8:1</b></span><span class=\"t\"><i style=\"width:86.25%\"></i></span></div><div><span class=\"l\"><span>Portada, título</span><b>15,6:1</b></span><span class=\"t\"><i style=\"width:97.5%\"></i></span></div></div><p class=\"note\" style=\"margin-top:22px\">La línea blanca marca 4,5:1, el mínimo AA para texto normal. Cada valor es el punto más desfavorable, medido por píxeles en las pantallas móviles.</p></div> <div class=\"stackp\"> <p class=\"big\">El amarillo, el azul y el verde sobre negro superan 13:1. El reto está en los fotogramas claros, como el de Mommy.</p> <p>El degradado negro protege la zona de lectura sea cual sea la imagen. En la portada y las cuatro fichas de película medidas, el texto que descansa sobre la imagen no baja de 10,7:1.</p> <p class=\"soft\">Una revisión automática con axe-core no detecta fallos en 34 estados revisados, entre móvil, tableta y escritorio, y ninguno se desborda a 320 px de ancho. Eso no equivale a ser accesible: falta probarla con lector de pantalla y con personas que lo usen a diario.</p> </div> </div>"
               }
             ]
           },
@@ -788,14 +651,10 @@
             "title": "Se paga por el criterio, no por la película",
             "blocks": [
               {
-                "image": "images/elojo/c/s26.webp",
-                "imageMobile": "images/elojo/c/s26-m.webp",
-                "alt": "Si la película se ve fuera, cobrar por reproducirla no tiene sentido. El valor de ELOJO está en elegir bien, así que el plan de pago se presenta por Afinidad.Pagar nunca da más resultados. Afinidad enseña tres películas a todo el mundo, porque el valor está en la selección y no en la cantidad. Guardar películas para otro día también es gratis.Tampoco promete descuentos ni ventajas en eventos, porque exigirían acuerdos que no existen. Gratis, 0 €Sugerencia del díaFicha y enlace para verlaTres películas para otro día, con o sin cuentaLectura de artículosLa primera Afinidad, completa y sin tarjet"
+                "html": "<div class=\"g2\"> <div class=\"stackp\"><p class=\"big\">Si la película se ve fuera, cobrar por reproducirla no tiene sentido. El valor de ELOJO está en elegir bien, así que el plan de pago se presenta por Afinidad.</p><p>Pagar nunca da más resultados. Afinidad enseña tres películas a todo el mundo, porque el valor está en la selección y no en la cantidad. Guardar películas para otro día también es gratis.</p><p>Tampoco promete descuentos ni ventajas en eventos, porque exigirían acuerdos que no existen.</p></div> <div class=\"pl\"><div><h3>Gratis, 0&nbsp;€</h3><ul><li>Sugerencia del día</li><li>Ficha y enlace para verla</li><li>Tres películas para otro día, con o sin cuenta</li><li>Lectura de artículos</li><li>La primera Afinidad, completa y sin tarjeta</li></ul></div><div><h3>Plan de pago, 2,99&nbsp;€ al mes*</h3><ul><li>Todo lo gratuito</li><li>Afinidad siempre que quieras</li><li>Guardar artículos</li></ul></div><p class=\"note\" style=\"grid-column:1/-1\">*Precio de partida para el prototipo. Es una hipótesis sin validar.</p></div> </div>"
               },
               {
-                "image": "images/elojo/c/s27.webp",
-                "imageMobile": "images/elojo/c/s27-m.webp",
-                "alt": "Ruta comparadaA favorEn contra Afinidad de pago (elegida)Cobra por la función que distingue a ELOJO y no depende de acuerdosEs otra cuota, además de la plataforma donde se ve la película Todo abierto, con sociosNadie encuentra un bloqueo en el recorridoNecesita una comunidad que ELOJO aún no tiene Ciclos guiados de pago únicoSin suscripción, y se pueden regalarExige crear contenido de forma continua"
+                "html": "<table class=\"alt\"> <thead><tr><th scope=\"col\">Ruta comparada</th><th scope=\"col\">A favor</th><th scope=\"col\">En contra</th></tr></thead> <tbody> <tr class=\"ok\"><th scope=\"row\" data-l=\"Ruta comparada\">Afinidad de pago (elegida)</th><td data-l=\"A favor\">Cobra por la función que distingue a ELOJO y no depende de acuerdos</td><td data-l=\"En contra\">Es otra cuota, además de la plataforma donde se ve la película</td></tr> <tr><th scope=\"row\" data-l=\"Ruta comparada\">Todo abierto, con socios</th><td data-l=\"A favor\">Nadie encuentra un bloqueo en el recorrido</td><td data-l=\"En contra\">Necesita una comunidad que ELOJO aún no tiene</td></tr> <tr><th scope=\"row\" data-l=\"Ruta comparada\">Ciclos guiados de pago único</th><td data-l=\"A favor\">Sin suscripción, y se pueden regalar</td><td data-l=\"En contra\">Exige crear contenido de forma continua</td></tr> </tbody> </table>"
               }
             ]
           },
@@ -804,9 +663,7 @@
             "title": "Dónde está el proyecto hoy",
             "blocks": [
               {
-                "image": "images/elojo/c/s28.webp",
-                "imageMobile": "images/elojo/c/s28-m.webp",
-                "alt": "HechoConcepto, marca, investigación documental, sitemap, flujos y wireframes. HechoPrototipo navegable en alta fidelidad, en móvil, tableta y escritorio, con una selección de diez películas. HechoSistema de diseño documentado y montado en Figma. PendientePermisos de imagen. Los fotogramas ilustran un concepto y pertenecen a sus titulares. Un producto real necesitaría su licencia. Sin validarTodo lo que depende de personas reales: si se decide antes, si se entiende Afinidad y si 2,99 € parece razonable."
+                "html": "<ul class=\"out\"> <li><span class=\"st a\">Hecho</span><p><b>Concepto, marca, investigación documental, sitemap, flujos y wireframes.</b></p></li> <li><span class=\"st a\">Hecho</span><p><b>Prototipo navegable en alta fidelidad,</b> en móvil, tableta y escritorio, con una selección de diez películas.</p></li> <li><span class=\"st a\">Hecho</span><p><b>Sistema de diseño</b> documentado y montado en Figma.</p></li> <li><span class=\"st b\">Pendiente</span><p><b>Permisos de imagen.</b> Los fotogramas ilustran un concepto y pertenecen a sus titulares. Un producto real necesitaría su licencia.</p></li> <li><span class=\"st c\">Sin validar</span><p><b>Todo lo que depende de personas reales:</b> si se decide antes, si se entiende Afinidad y si 2,99&nbsp;€ parece razonable.</p></li> </ul>"
               }
             ]
           },
@@ -839,8 +696,7 @@
               }
             ]
           }
-        ],
-        "theme": "dark"
+        ]
       }
     },
     {

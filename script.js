@@ -1001,7 +1001,6 @@ function initSite() {
     $('pvYear').textContent = p.year;
 
     const media = $('pvMedia');
-    $('projectView').classList.toggle('is-dark', !!(p.case && p.case.theme === 'dark'));
     stopFlips();
     stopDraws();
     stopBuilds();

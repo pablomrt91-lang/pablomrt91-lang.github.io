@@ -152,9 +152,23 @@ const Version = (() => {
     list.forEach((it) => { const d = el('div'); d.append(el('dt', '', it.t)); [].concat(it.d).forEach((t) => d.append(el('dd', '', t))); l.append(d); });
     return l;
   }
+  // Selector de emociones de muestra: se eligen hasta tres
+  function pills(d) {
+    const db = [...d.querySelectorAll('#demo button')], out = d.querySelector('#cuenta');
+    if (!db.length) return;
+    const hue = ['film', 'event', 'read'], sel = db.filter((b) => b.getAttribute('aria-pressed') === 'true');
+    const pin = (m) => { db.forEach((b) => { const k = sel.indexOf(b); b.setAttribute('aria-pressed', k >= 0); if (k >= 0) b.style.setProperty('--c', `var(--${hue[k]})`); }); if (out) out.textContent = m || `${sel.length} de 3 elegidas`; };
+    db.forEach((b) => { b.onclick = () => { const k = sel.indexOf(b); if (k >= 0) sel.splice(k, 1); else if (sel.length > 2) return pin('Ya tienes 3. Pulsa una de las elegidas para cambiarla.'); else sel.push(b); pin(); }; });
+  }
   function block(x, title) {
     if (x.p) return el('p', `ch-text${x.big ? ' is-big' : ''}`, x.p);
     if (x.items) return items(x.items);
+    if (x.html) {   // fragmento del case study con sus estilos (.ej en portfolio.css)
+      const d = el('div', 'ej'); d.innerHTML = x.html;
+      d.querySelectorAll('img[data-src]').forEach((i) => { i.src = R(i.dataset.src); });
+      pills(d);
+      return d;
+    }
     const f = el('figure', 'ch-fig'); const im = image(x.image, x.alt || title); im.loading = 'lazy';
     if (x.imageMobile) { const pic = el('picture'), so = el('source'); so.media = '(max-width: 700px)'; so.srcset = R(x.imageMobile); pic.append(so, im); f.append(pic); } else f.append(im);
     if (x.caption) f.append(el('figcaption', '', x.caption));
